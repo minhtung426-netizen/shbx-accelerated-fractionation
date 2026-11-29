@@ -617,7 +617,7 @@ BASE_HTML = """
     .formula-box {
       margin-top: 20px;
       padding: 20px 24px;
-      font-size: 14px;
+      font-size: 14.5px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -626,7 +626,7 @@ BASE_HTML = """
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       font-size: 14.5px;
       font-weight: 700;
       color: var(--ink);
@@ -642,27 +642,35 @@ BASE_HTML = """
       color: #fff;
       font: italic 700 15px/1 Georgia, 'Times New Roman', serif;
     }
-    .formula-box ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .formula-box li { position: relative; padding-left: 24px; }
+    .formula-box ul { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .formula-box li { position: relative; padding-left: 24px; overflow-x: auto; }
     .formula-box li::before {
       content: "";
       position: absolute;
-      left: 4px; top: 0.7em;
+      left: 4px; top: 0.75em;
       width: 8px; height: 8px;
       border-radius: 50%;
       background: var(--grad);
     }
-    code {
-      display: inline;
-      padding: 3px 9px;
+    .math-pill {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 6px 14px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--code-bg);
+      border-radius: 10px;
+      background: var(--surface);
       color: var(--ink);
-      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
-      font-size: 12.8px;
-      white-space: normal;
-      overflow-wrap: anywhere;
+    }
+    .nobr { white-space: nowrap; }
+    .mini-eq {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      overflow-x: auto;
     }
     .note, .error-box {
       position: relative;
@@ -989,6 +997,27 @@ BASE_HTML = """
 """
 
 
+def _repop_math_line(label, bed0, k_val, total_time, tk_val, bed_corr):
+    """Tạo chuỗi công thức thay số MathJax đẹp (phân số, dấu nhân, không dùng max(0,...))."""
+    if total_time > tk_val and k_val > 0:
+        return (
+            f"<li><strong>{label}:</strong><br>"
+            f"<span class=\"math-pill\">"
+            f"$\\text{{BED}} = \\text{{BED}}_0 - K \\times (T - T_k) "
+            f"= {bed0:.4f} - {k_val:g} \\times ({total_time:g} - {tk_val:g}) "
+            f"= {bed_corr:.4f}\\text{{ Gy}}$"
+            f"</span></li>"
+        )
+    reason = "K = 0" if k_val == 0 else f"T = {total_time:g} \\le T_k = {tk_val:g}"
+    return (
+        f"<li><strong>{label}:</strong><br>"
+        f"<span class=\"math-pill\">"
+        f"$\\text{{BED}} = \\text{{BED}}_0 = {bed_corr:.4f}\\text{{ Gy}}$ "
+        f"<span style=\"font-size:12.5px;color:var(--muted);\">(không trừ tái sinh vì ${reason}$)</span>"
+        f"</span></li>"
+    )
+
+
 @app.route("/")
 @app.route("/home")
 def home():
@@ -999,26 +1028,30 @@ def home():
     </div>
 
     <p>
-      Trong xạ trị, cùng một tổng liều vật lý $D = n \\times d$ nhưng thay đổi số phân liều $n$, liều mỗi phân liều $d$ và tổng thời gian điều trị $T$
+      Trong xạ trị, cùng một tổng liều vật lý $D = n \\times d$ nhưng thay đổi số phân liều <span class="nobr">$n$,</span> liều mỗi phân liều $d$ và tổng thời gian điều trị $T$
       sẽ tạo ra đáp ứng sinh học khác nhau trên <strong>mô bướu</strong> và <strong>mô lành</strong>. Website triển khai 4 module tính toán thống nhất theo bài giảng và y văn Sinh học bức xạ:
     </p>
 
     <div class="grid-2" style="margin-top:18px;">
       <div class="sub-panel">
         <h4>Module 1 · BED không tính đến tái sinh</h4>
-        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ và $\\text{EQD2}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn theo công thức $\\text{BED} = n \\times d\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$.</p>
+        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ và $\\text{EQD2}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:</p>
+        <div class="mini-eq">$\\text{BED} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$</div>
       </div>
       <div class="sub-panel">
         <h4>Module 2 · BED có tính đến tái sinh</h4>
-        <p style="margin:0;font-size:13.5px;">Hiệu chỉnh yếu tố thời gian xạ $T$, thời gian trì hoãn $T_k$ và hệ số tái sinh $K$: $\\text{BED} = \\text{BED}_0 - K \\times \\max(0, T - T_k)$.</p>
+        <p style="margin:0;font-size:13.5px;">Hiệu chỉnh theo tổng thời gian xạ <span class="nobr">$T$,</span> thời gian trì hoãn $T_k$ và hệ số tái sinh $K$ (khi <span class="nobr">$T &gt; T_k$):</span></p>
+        <div class="mini-eq">$\\text{BED} = \\text{BED}_0 - K \\times (T - T_k)$</div>
       </div>
       <div class="sub-panel">
         <h4>Module 3 · Chuyển đổi phác đồ điều trị</h4>
-        <p style="margin:0;font-size:13.5px;">Chuyển đổi giữa các mức phân liều theo nguyên tắc $\\text{BED}_1 = \\text{BED}_2$, hiển thị cả số phân liều lý thuyết và phương án làm tròn nguyên.</p>
+        <p style="margin:0;font-size:13.5px;">Chuyển đổi giữa các mức phân liều theo nguyên tắc đẳng hiệu quả, kèm số phân liều lý thuyết và làm tròn nguyên:</p>
+        <div class="mini-eq">$\\text{BED}_1 = \\text{BED}_2$</div>
       </div>
       <div class="sub-panel">
         <h4>Module 4 · Sửa sai phân liều</h4>
-        <p style="margin:0;font-size:13.5px;">Xác định tổng liều còn lại $D_c = D_p - D_e$, liều hiệu chỉnh $d_c = \\frac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e}$ và số phân liều hiệu chỉnh $n_c$.</p>
+        <p style="margin:0;font-size:13.5px;">Xác định tổng liều còn lại <span class="nobr">$D_c = D_p - D_e$,</span> liều hiệu chỉnh $d_c$ và số phân liều hiệu chỉnh <span class="nobr">$n_c$:</span></p>
+        <div class="mini-eq">$d_c = \\dfrac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e} \\quad ; \\quad n_c = \\dfrac{D_c}{d_c}$</div>
       </div>
     </div>
 
@@ -1026,8 +1059,8 @@ def home():
       <h4>Nền tảng sinh học & toán học cốt lõi</h4>
       <ul>
         <li><strong>5 chữ R trong sinh học xạ trị:</strong> <em>Repair</em> (sửa chữa), <em>Redistribution</em> (tái phân bố chu kỳ tế bào), <em>Reoxygenation</em> (tái oxy hóa), <em>Repopulation</em> (tái sinh), <em>Radiosensitivity</em> (độ nhạy xạ nội tại).</li>
-        <li><strong>Tỷ lệ sống sót tế bào (LQ):</strong> $S(D) = e^{-(\\alpha D + \\beta D^2)}$, với $n$ phân liều bằng nhau: $S_n = e^{-n(\\alpha d + \\beta d^2)}$.</li>
-        <li><strong>Liều hiệu dụng sinh học:</strong> $\\text{BED} = -\\frac{\\ln S}{\\alpha} = n \\times d\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$.</li>
+        <li><strong>Tỷ lệ sống sót tế bào (LQ):</strong> <span class="nobr">$S(D) = e^{-(\\alpha D + \\beta D^{2})}$;</span> với $n$ phân liều bằng nhau: <span class="nobr">$S_n = e^{-n(\\alpha d + \\beta d^{2})}$.</span></li>
+        <li><strong>Liều hiệu dụng sinh học:</strong> <span class="nobr">$\\text{BED} = -\\dfrac{\\ln S}{\\alpha} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$.</span></li>
       </ul>
     </div>
     """
@@ -1050,28 +1083,28 @@ def references():
       </tr>
       <tr>
         <td>BED cơ bản (Module 1)</td>
-        <td>$\\text{BED} = n \\times d\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$</td>
+        <td>$\\text{BED} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$</td>
         <td>$n$: số phân liều; $d$: liều/phân liều (Gy); $\\alpha/\\beta$ (Gy)</td>
       </tr>
       <tr>
         <td>Liều tương đương 2 Gy</td>
-        <td>$\\text{EQD2} = D \\times \\frac{d + \\alpha/\\beta}{2 + \\alpha/\\beta}$</td>
+        <td>$\\text{EQD2} = D \\times \\dfrac{d + \\alpha/\\beta}{2 + \\alpha/\\beta}$</td>
         <td>$D = n \\times d$: tổng liều vật lý (Gy)</td>
       </tr>
       <tr>
         <td>BED có tái sinh (Module 2)</td>
-        <td>$\\text{BED} = \\text{BED}_0 - K \\times \\max(0, T - T_k)$</td>
+        <td>$\\text{BED} = \\text{BED}_0 - K \\times (T - T_k)$ &nbsp;(khi $T &gt; T_k$)</td>
         <td>$T$: thời gian xạ; $T_k$: thời gian trì hoãn (ngày); $K$ (Gy/ngày)</td>
       </tr>
       <tr>
         <td>Chuyển đổi phác đồ (Module 3)</td>
-        <td>$n_1 \\times d_1\\left(1 + \\frac{d_1}{\\alpha/\\beta}\\right) = n_2 \\times d_2\\left(1 + \\frac{d_2}{\\alpha/\\beta}\\right)$</td>
+        <td>$n_1 \\times d_1\\left(1 + \\dfrac{d_1}{\\alpha/\\beta}\\right) = n_2 \\times d_2\\left(1 + \\dfrac{d_2}{\\alpha/\\beta}\\right)$</td>
         <td>$n_2$ làm tròn số nguyên và kiểm tra lại $\\text{BED}_2$</td>
       </tr>
       <tr>
         <td>Sửa sai phân liều (Module 4)</td>
-        <td>$D_c = D_p - D_e \\quad ; \\quad d_c = \\frac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e}$</td>
-        <td>$p$: kế hoạch; $e$: xạ sai; $c$: hiệu chỉnh; $n_c = D_c / d_c$</td>
+        <td>$D_c = D_p - D_e \\quad ; \\quad d_c = \\dfrac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e} \\quad ; \\quad n_c = \\dfrac{D_c}{d_c}$</td>
+        <td>$p$: kế hoạch; $e$: xạ sai; $c$: hiệu chỉnh</td>
       </tr>
     </table>
 
@@ -1166,7 +1199,7 @@ def module1():
             <tr>
               <th>Đối tượng / Endpoint</th>
               <th>$\\alpha/\\beta$ (Gy)</th>
-              <th>$\\text{{BED}} = n \\times d\\left(1 + \\frac{{d}}{{\\alpha/\\beta}}\\right)$</th>
+              <th>$\\text{{BED}} = n \\times d\\left(1 + \\dfrac{{d}}{{\\alpha/\\beta}}\\right)$</th>
               <th>$\\text{{EQD2}}$ (Gy)</th>
             </tr>
             <tr>
@@ -1190,11 +1223,20 @@ def module1():
           </table>
 
           <div class="formula-box">
-            <h4>Chi tiết thay số (Calculation)</h4>
+            <h4>Chi tiết thay số</h4>
             <ul>
-              <li><strong>Mô bướu:</strong> <code>{res['tumor']['bed_formula']}</code></li>
-              <li><strong>Mô lành đáp ứng sớm:</strong> <code>{res['early']['bed_formula']}</code></li>
-              <li><strong>Mô lành đáp ứng muộn:</strong> <code>{res['late']['bed_formula']}</code></li>
+              <li>
+                <strong>Mô bướu ($\\alpha/\\beta = {res['tumor']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['tumor']['alpha_beta']:g}}}\\right) = {res['tumor']['bed']:.4f}\\text{{ Gy}} \\quad ; \\quad \\text{{EQD2}} = {res['dose_total']:g} \\times \\dfrac{{{d:g} + {res['tumor']['alpha_beta']:g}}}{{2 + {res['tumor']['alpha_beta']:g}}} = {res['tumor']['eqd2']:.4f}\\text{{ Gy}}$</span>
+              </li>
+              <li>
+                <strong>Mô lành đáp ứng sớm ($\\alpha/\\beta = {res['early']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['early']['alpha_beta']:g}}}\\right) = {res['early']['bed']:.4f}\\text{{ Gy}} \\quad ; \\quad \\text{{EQD2}} = {res['dose_total']:g} \\times \\dfrac{{{d:g} + {res['early']['alpha_beta']:g}}}{{2 + {res['early']['alpha_beta']:g}}} = {res['early']['eqd2']:.4f}\\text{{ Gy}}$</span>
+              </li>
+              <li>
+                <strong>Mô lành đáp ứng muộn ($\\alpha/\\beta = {res['late']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['late']['alpha_beta']:g}}}\\right) = {res['late']['bed']:.4f}\\text{{ Gy}} \\quad ; \\quad \\text{{EQD2}} = {res['dose_total']:g} \\times \\dfrac{{{d:g} + {res['late']['alpha_beta']:g}}}{{2 + {res['late']['alpha_beta']:g}}} = {res['late']['eqd2']:.4f}\\text{{ Gy}}$</span>
+              </li>
             </ul>
           </div>
 
@@ -1259,7 +1301,7 @@ def module1():
     content = f"""
     <div class="card-header">
       <h2>Module 1: BED cho mô lành và mô bướu không tính đến tái sinh</h2>
-      <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{ phân liều}}$ ($d = 2\\text{{ Gy}}$), $\\alpha/\\beta = 10\\text{{ Gy}}$ (bướu, đáp ứng sớm) và $3\\text{{ Gy}}$ (đáp ứng muộn)</p>
+      <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{ phân liều}}$ <span class="nobr">($d = 2\\text{{ Gy}}$),</span> $\\alpha/\\beta = 10\\text{{ Gy}}$ (bướu, đáp ứng sớm) và $3\\text{{ Gy}}$ (đáp ứng muộn)</p>
     </div>
 
     <form method="post" action="/module1">
@@ -1333,6 +1375,10 @@ def module2():
     if error_msg:
         detail_html = f'<div class="error-box"><strong>Lỗi dữ liệu:</strong> {error_msg}</div>'
     elif res:
+        f_tumor = _repop_math_line("Mô bướu", res["tumor"]["bed_0"], t_k, total_time, t_tk, res["tumor"]["bed_corrected"])
+        f_early = _repop_math_line("Mô lành đáp ứng sớm", res["early"]["bed_0"], e_k, total_time, e_tk, res["early"]["bed_corrected"])
+        f_late = _repop_math_line("Mô lành đáp ứng muộn", res["late"]["bed_0"], l_k, total_time, l_tk, res["late"]["bed_corrected"])
+
         detail_html = f"""
         <div class="result-section">
           <div class="kpi-grid">
@@ -1361,7 +1407,7 @@ def module2():
               <th>Thời gian trì hoãn $T_k$</th>
               <th>$K$ (Gy/ngày)</th>
               <th>$\\text{{BED}}_0$ (Gy)</th>
-              <th>$\\text{{BED}} = \\text{{BED}}_0 - K \\times \\max(0, T - T_k)$</th>
+              <th>$\\text{{BED}}$ hiệu chỉnh (Gy)</th>
             </tr>
             <tr>
               <td>Mô bướu</td>
@@ -1390,11 +1436,11 @@ def module2():
           </table>
 
           <div class="formula-box">
-            <h4>Chi tiết thay số (Calculation)</h4>
+            <h4>Chi tiết thay số</h4>
             <ul>
-              <li><strong>Mô bướu:</strong> <code>{res['tumor']['bed_corr_formula']}</code></li>
-              <li><strong>Mô lành đáp ứng sớm:</strong> <code>{res['early']['bed_corr_formula']}</code></li>
-              <li><strong>Mô lành đáp ứng muộn:</strong> <code>{res['late']['bed_corr_formula']}</code></li>
+              {f_tumor}
+              {f_early}
+              {f_late}
             </ul>
           </div>
 
@@ -1479,7 +1525,7 @@ def module2():
           </script>
 
           <div class="note">
-            <strong>Diễn giải & lưu ý học thuật:</strong> Với phác đồ 6 tuần trên lớp ($T = 6 \\times 7 - 2 - 1 = 39\\text{{ ngày}}$), $T_k = 28\\text{{ ngày}}$, $K = 0{{,}}9\\text{{ Gy/ngày}}$ cho $\\text{{BED}} = 62{{,}}1\\text{{ Gy}}$. Mô lành đáp ứng sớm cũng có thể tái sinh nên cho phép nhập riêng hệ số $K$ thay vì mặc định bằng $0$.
+            <strong>Diễn giải & lưu ý học thuật:</strong> Với phác đồ 6 tuần trên lớp <span class="nobr">($T = 6 \\times 7 - 2 - 1 = 39\\text{{ ngày}}$),</span> <span class="nobr">$T_k = 28\\text{{ ngày}}$,</span> $K = 0{{,}}9\\text{{ Gy/ngày}}$ cho <span class="nobr">$\\text{{BED}} = 62{{,}}1\\text{{ Gy}}$.</span> Mô lành đáp ứng sớm cũng có thể tái sinh nên cho phép nhập riêng hệ số $K$ thay vì mặc định bằng <span class="nobr">$0$.</span>
           </div>
         </div>
         """
@@ -1487,7 +1533,7 @@ def module2():
     content = f"""
     <div class="card-header">
       <h2>Module 2: BED cho mô lành và mô bướu tính đến tái sinh</h2>
-      <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{F}}$ trong 6 tuần ($T = 39\\text{{ ngày}}$), thời gian trì hoãn $T_k = 28\\text{{ ngày}}$, $K = 0{{,}}9\\text{{ Gy/ngày}} \\rightarrow \\text{{BED}} = 62{{,}}1\\text{{ Gy}}$</p>
+      <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{F}}$ trong 6 tuần <span class="nobr">($T = 39\\text{{ ngày}}$),</span> thời gian trì hoãn <span class="nobr">$T_k = 28\\text{{ ngày}}$,</span> $K = 0{{,}}9\\text{{ Gy/ngày}} \\rightarrow \\text{{BED}} = 62{{,}}1\\text{{ Gy}}$</p>
     </div>
 
     <form method="post" action="/module2">
@@ -1601,6 +1647,20 @@ def module3():
             </tr>
           </table>
 
+          <div class="formula-box">
+            <h4>Chi tiết thay số</h4>
+            <ul>
+              <li>
+                <strong>BED phác đồ gốc:</strong><br>
+                <span class="math-pill">$\\text{{BED}}_1 = {n1} \\times {d1:g} \\left(1 + \\dfrac{{{d1:g}}}{{{ab:g}}}\\right) = {res['bed1']:.4f}\\text{{ Gy}}$</span>
+              </li>
+              <li>
+                <strong>Số phân liều lý thuyết $n_2$ (từ $\\text{{BED}}_2 = \\text{{BED}}_1$):</strong><br>
+                <span class="math-pill">$n_2 = \\dfrac{{\\text{{BED}}_1}}{{d_2\\left(1 + \\dfrac{{d_2}}{{\\alpha/\\beta}}\\right)}} = \\dfrac{{{res['bed1']:.4f}}}{{{res['d2']:g}\\left(1 + \\dfrac{{{res['d2']:g}}}{{{ab:g}}}\\right)}} = {res['n2_exact']:.4f}\\text{{ phân liều}}$</span>
+              </li>
+            </ul>
+          </div>
+
           <!-- ĐỒ THỊ MODULE 3: Đường cong Đẳng hiệu quả (Iso-effect Curve) -->
           <div class="chart-box">
             <h4>Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d</h4>
@@ -1691,7 +1751,7 @@ def module3():
           </script>
 
           <div class="note">
-            <strong>Diễn giải học thuật:</strong> Số phân liều $n_2$ phải là số nguyên nên khi làm tròn lên hoặc xuống cần tính lại $\\text{{BED}}_2$ thực tế và đối chiếu thêm độc tính trên mô lành ($\\alpha/\\beta \\approx 3\\text{{ Gy}}$).
+            <strong>Diễn giải học thuật:</strong> Số phân liều $n_2$ phải là số nguyên nên khi làm tròn lên hoặc xuống cần tính lại $\\text{{BED}}_2$ thực tế và đối chiếu thêm độc tính trên mô lành <span class="nobr">($\\alpha/\\beta \\approx 3\\text{{ Gy}}$).</span>
           </div>
         </div>
         """
@@ -1795,10 +1855,21 @@ def module4():
           </table>
 
           <div class="formula-box">
-            <h4>Đối chiếu BED kế hoạch và sau hiệu chỉnh</h4>
+            <h4>Chi tiết thay số & Đối chiếu BED</h4>
             <ul>
-              <li><strong>Công thức áp dụng:</strong> $D_c = D_p - D_e = {res['d_c_total']:.2f}\\text{{ Gy}}$ ; $d_c = \\frac{{D_p \\times d_p - D_e \\times d_e}}{{D_p - D_e}} = {res['d_c']:.4f}\\text{{ Gy}}$ ; $n_c = \\frac{{D_c}}{{d_c}} = {res['n_c_exact']:.2f}$.</li>
-              <li><strong>BED kế hoạch:</strong> {res['bed_plan']:.4f} Gy | <strong>BED sau sửa ({res['n_c_round']} phân liều hiệu chỉnh):</strong> {res['bed_actual_after_repair']:.4f} Gy.</li>
+              <li>
+                <strong>Tổng liều còn lại $D_c$:</strong><br>
+                <span class="math-pill">$D_c = D_p - D_e = {res['d_p_total']:.2f} - {res['d_e_total']:.2f} = {res['d_c_total']:.2f}\\text{{ Gy}}$</span>
+              </li>
+              <li>
+                <strong>Liều hiệu chỉnh $d_c$ và số phân liều $n_c$:</strong><br>
+                <span class="math-pill">$d_c = \\dfrac{{D_p \\times d_p - D_e \\times d_e}}{{D_p - D_e}} = \\dfrac{{{res['d_p_total']:.2f} \\times {res['d_p']:g} - {res['d_e_total']:.2f} \\times {res['d_e']:g}}}{{{res['d_p_total']:.2f} - {res['d_e_total']:.2f}}} = {res['d_c']:.4f}\\text{{ Gy}} \\quad ; \\quad n_c = \\dfrac{{D_c}}{{d_c}} = \\dfrac{{{res['d_c_total']:.2f}}}{{{res['d_c']:.4f}}} = {res['n_c_exact']:.2f} \\approx {res['n_c_round']}\\text{{ phân liều}}$</span>
+              </li>
+              <li>
+                <strong>Đối chiếu BED ($\\alpha/\\beta = {ab:g}\\text{{ Gy}}$):</strong>
+                $\\text{{BED}}_{{\\text{{kế hoạch}}}} = {res['bed_plan']:.4f}\\text{{ Gy}}$ &nbsp;|&nbsp;
+                $\\text{{BED}}_{{\\text{{sau sửa}}}} = {res['bed_actual_after_repair']:.4f}\\text{{ Gy}}$ <span class="nobr">(chênh lệch ${res['bed_actual_after_repair'] - res['bed_plan']:+.4f}\\text{{ Gy}}$).</span>
+              </li>
             </ul>
           </div>
 
@@ -1899,7 +1970,7 @@ def module4():
     content = f"""
     <div class="card-header">
       <h2>Module 4: Sửa sai phân liều</h2>
-      <p class="subtitle">Ví dụ lớp: Kế hoạch $30 \\times 1{{,}}8\\text{{ Gy}}$ ($D_p = 54\\text{{ Gy}}$), $5$ phân liều đầu xạ sai $2\\text{{ Gy}}$ ($D_e = 10\\text{{ Gy}}$) $\\rightarrow d_c \\approx 1{{,}}7545\\text{{ Gy}}$, $n_c \\approx 25{{,}}1$ (làm tròn $25$ phân liều, $d_c \\approx 1{{,}}76\\text{{ Gy}}$)</p>
+      <p class="subtitle">Ví dụ lớp: Kế hoạch $30 \\times 1{{,}}8\\text{{ Gy}}$ <span class="nobr">($D_p = 54\\text{{ Gy}}$),</span> $5$ phân liều đầu xạ sai $2\\text{{ Gy}}$ ($D_e = 10\\text{{ Gy}}$) $\\rightarrow$ <span class="nobr">$d_c \\approx 1{{,}}7545\\text{{ Gy}}$,</span> $n_c \\approx 25{{,}}1$ (làm tròn $25$ phân liều, $d_c \\approx 1{{,}}76\\text{{ Gy}}$)</p>
     </div>
 
     <form method="post" action="/module4">
