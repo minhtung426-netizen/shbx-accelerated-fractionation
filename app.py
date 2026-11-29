@@ -19,10 +19,10 @@ BASE_HTML = """
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- THÊM THƯ VIỆN VẼ ĐỒ THỊ CHART.JS -->
+
+  <!-- THƯ VIỆN VẼ ĐỒ THỊ CHART.JS -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
+
   <script>
     (function () {
       try {
@@ -205,7 +205,14 @@ BASE_HTML = """
       max-width: 60ch;
       font-size: 16px;
       line-height: 1.65;
-      color: rgba(226, 234, 255, 0.84);
+      color: rgba(226, 234, 255, 0.86);
+    }
+    header.hero p.hero-disclaimer {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-style: italic;
+      line-height: 1.5;
+      color: rgba(203, 219, 255, 0.72);
     }
     .hero-art {
       justify-self: end;
@@ -267,8 +274,6 @@ BASE_HTML = """
       -webkit-backdrop-filter: saturate(180%) blur(16px);
       backdrop-filter: saturate(180%) blur(16px);
       box-shadow: var(--shadow-md);
-      
-      /* FIX THANH TRƯỢT THỦ CÔNG */
       overflow-x: auto;
       cursor: grab;
       scrollbar-width: thin;
@@ -279,7 +284,7 @@ BASE_HTML = """
     nav::-webkit-scrollbar-track { background: transparent; }
     nav::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
     nav::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-    
+
     nav a {
       flex: 0 0 auto;
       display: inline-flex;
@@ -350,9 +355,10 @@ BASE_HTML = """
       color: var(--ink) !important;
     }
 
+    /* Bố cục 2 cột chuẩn (2 trên 2 dưới cho 4 modules) */
     .grid-2, .grid-3 { display: grid; gap: 18px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     /* ============ PANELS ============ */
     .sub-panel {
@@ -582,6 +588,31 @@ BASE_HTML = """
     tr:hover td { background: var(--surface-2); }
     td strong { color: var(--primary); }
 
+    /* ============ CHART BOX ============ */
+    .chart-box {
+      margin-top: 28px;
+      padding: 22px 24px 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .chart-box h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .chart-box .chart-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      height: 330px;
+      width: 100%;
+    }
+
     /* ============ FORMULA / NOTE / ERROR ============ */
     .formula-box {
       margin-top: 20px;
@@ -702,6 +733,10 @@ BASE_HTML = """
       .header-inner { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       header.hero { padding-bottom: 84px; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .container { padding: 18px 12px 40px; }
@@ -739,6 +774,7 @@ BASE_HTML = """
         <div class="badge">RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED</div>
         <h1>Phân liều tăng tốc <span class="hl">(Accelerated Fractionation)</span> & Mô hình hóa BED</h1>
         <p>Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị</p>
+        <p class="hero-disclaimer">* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.</p>
       </div>
 
       <svg class="hero-art" viewBox="0 0 380 270" fill="none" aria-hidden="true">
@@ -828,17 +864,20 @@ BASE_HTML = """
           root.setAttribute('data-theme', next);
           try { localStorage.setItem('theme', next); } catch (e) {}
 
-          /* Đồng bộ màu chữ và lưới của biểu đồ Chart.js khi đổi sáng/tối */
+          /* Đồng bộ màu chữ, tiêu đề trục và lưới của Chart.js */
           if (window.Chart && Chart.instances) {
             var isDark = next === 'dark';
             var textColor = isDark ? '#dfe6f7' : '#18233d';
             var gridColor = isDark ? '#1e2a52' : '#e2e8f4';
             Object.values(Chart.instances).forEach(function (ch) {
-              if (ch.options.scales && ch.options.scales.x && ch.options.scales.x.ticks) {
-                ch.options.scales.x.ticks.color = textColor;
+              if (ch.options.scales && ch.options.scales.x) {
+                if (ch.options.scales.x.ticks) { ch.options.scales.x.ticks.color = textColor; }
+                if (ch.options.scales.x.title) { ch.options.scales.x.title.color = textColor; }
+                if (ch.options.scales.x.grid && ch.options.scales.x.grid.display !== false) { ch.options.scales.x.grid.color = gridColor; }
               }
               if (ch.options.scales && ch.options.scales.y) {
                 if (ch.options.scales.y.ticks) { ch.options.scales.y.ticks.color = textColor; }
+                if (ch.options.scales.y.title) { ch.options.scales.y.title.color = textColor; }
                 if (ch.options.scales.y.grid) { ch.options.scales.y.grid.color = gridColor; }
               }
               if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
@@ -865,7 +904,7 @@ BASE_HTML = """
       var act = navEl && navEl.querySelector('a.active');
       if (act) { navEl.scrollLeft = Math.max(0, act.offsetLeft - 24); }
 
-      /* FIX: Kéo thanh menu thủ công bằng chuột */
+      /* Kéo thanh menu thủ công bằng chuột */
       if (navEl) {
         var isDown = false;
         var startX;
@@ -875,12 +914,8 @@ BASE_HTML = """
           startX = e.pageX - navEl.offsetLeft;
           scrollLeft = navEl.scrollLeft;
         });
-        navEl.addEventListener('mouseleave', function() {
-          isDown = false;
-        });
-        navEl.addEventListener('mouseup', function() {
-          isDown = false;
-        });
+        navEl.addEventListener('mouseleave', function() { isDown = false; });
+        navEl.addEventListener('mouseup', function() { isDown = false; });
         navEl.addEventListener('mousemove', function(e) {
           if (!isDown) return;
           e.preventDefault();
@@ -964,18 +999,18 @@ def home():
     </div>
 
     <p>
-      Trong xạ trị, cùng một tổng liều vật lý $D = n \\cdot d$ nhưng thay đổi số phân liều $n$, liều mỗi phân liều $d$ và tổng thời gian điều trị $T$
+      Trong xạ trị, cùng một tổng liều vật lý $D = n \\times d$ nhưng thay đổi số phân liều $n$, liều mỗi phân liều $d$ và tổng thời gian điều trị $T$
       sẽ tạo ra đáp ứng sinh học khác nhau trên <strong>mô bướu</strong> và <strong>mô lành</strong>. Website triển khai 4 module tính toán thống nhất theo bài giảng và y văn Sinh học bức xạ:
     </p>
 
-    <div class="grid-2" style="margin-top:16px;">
+    <div class="grid-2" style="margin-top:18px;">
       <div class="sub-panel">
         <h4>Module 1 · BED không tính đến tái sinh</h4>
-        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ và $\\text{EQD2}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn theo công thức $\\text{BED} = nd\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$.</p>
+        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ và $\\text{EQD2}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn theo công thức $\\text{BED} = n \\times d\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$.</p>
       </div>
       <div class="sub-panel">
         <h4>Module 2 · BED có tính đến tái sinh</h4>
-        <p style="margin:0;font-size:13.5px;">Hiệu chỉnh yếu tố thời gian xạ $T$, thời gian trì hoãn $T_{\\text{trì hoãn}}$ và hệ số tái sinh $K$: $\\text{BED} = \\text{BED}_0 - K\\max(0, T - T_{\\text{trì hoãn}})$.</p>
+        <p style="margin:0;font-size:13.5px;">Hiệu chỉnh yếu tố thời gian xạ $T$, thời gian trì hoãn $T_k$ và hệ số tái sinh $K$: $\\text{BED} = \\text{BED}_0 - K \\times \\max(0, T - T_k)$.</p>
       </div>
       <div class="sub-panel">
         <h4>Module 3 · Chuyển đổi phác đồ điều trị</h4>
@@ -983,7 +1018,7 @@ def home():
       </div>
       <div class="sub-panel">
         <h4>Module 4 · Sửa sai phân liều</h4>
-        <p style="margin:0;font-size:13.5px;">Xác định tổng liều còn lại $D_c = D_p - D_e$, liều hiệu chỉnh $d_c = \\frac{D_p d_p - D_e d_e}{D_p - D_e}$ và số phân liều hiệu chỉnh $n_c$.</p>
+        <p style="margin:0;font-size:13.5px;">Xác định tổng liều còn lại $D_c = D_p - D_e$, liều hiệu chỉnh $d_c = \\frac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e}$ và số phân liều hiệu chỉnh $n_c$.</p>
       </div>
     </div>
 
@@ -992,12 +1027,8 @@ def home():
       <ul>
         <li><strong>5 chữ R trong sinh học xạ trị:</strong> <em>Repair</em> (sửa chữa), <em>Redistribution</em> (tái phân bố chu kỳ tế bào), <em>Reoxygenation</em> (tái oxy hóa), <em>Repopulation</em> (tái sinh), <em>Radiosensitivity</em> (độ nhạy xạ nội tại).</li>
         <li><strong>Tỷ lệ sống sót tế bào (LQ):</strong> $S(D) = e^{-(\\alpha D + \\beta D^2)}$, với $n$ phân liều bằng nhau: $S_n = e^{-n(\\alpha d + \\beta d^2)}$.</li>
-        <li><strong>Liều hiệu dụng sinh học:</strong> $\\text{BED} = -\\frac{\\ln S}{\\alpha} = nd\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$.</li>
+        <li><strong>Liều hiệu dụng sinh học:</strong> $\\text{BED} = -\\frac{\\ln S}{\\alpha} = n \\times d\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$.</li>
       </ul>
-    </div>
-
-    <div class="note">
-      <strong>Lưu ý phạm vi học thuật:</strong> Công cụ được xây dựng phục vụ học tập, kiểm chứng bài toán và nghiên cứu mô hình sinh học bức xạ; không dùng để kê đơn hay quyết định điều trị lâm sàng.
     </div>
     """
     return render_template_string(BASE_HTML, content=content, active_page="home")
@@ -1019,27 +1050,27 @@ def references():
       </tr>
       <tr>
         <td>BED cơ bản (Module 1)</td>
-        <td>$\\text{BED} = nd\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$</td>
+        <td>$\\text{BED} = n \\times d\\left(1 + \\frac{d}{\\alpha/\\beta}\\right)$</td>
         <td>$n$: số phân liều; $d$: liều/phân liều (Gy); $\\alpha/\\beta$ (Gy)</td>
       </tr>
       <tr>
         <td>Liều tương đương 2 Gy</td>
-        <td>$\\text{EQD2} = D \\cdot \\frac{d + \\alpha/\\beta}{2 + \\alpha/\\beta}$</td>
-        <td>$D = n \\cdot d$: tổng liều vật lý (Gy)</td>
+        <td>$\\text{EQD2} = D \\times \\frac{d + \\alpha/\\beta}{2 + \\alpha/\\beta}$</td>
+        <td>$D = n \\times d$: tổng liều vật lý (Gy)</td>
       </tr>
       <tr>
         <td>BED có tái sinh (Module 2)</td>
-        <td>$\\text{BED} = \\text{BED}_0 - K \\cdot \\max(0, T - T_{\\text{trì hoãn}})$</td>
-        <td>$T, T_{\\text{trì hoãn}}$ (ngày); $K$ (Gy/ngày)</td>
+        <td>$\\text{BED} = \\text{BED}_0 - K \\times \\max(0, T - T_k)$</td>
+        <td>$T$: thời gian xạ; $T_k$: thời gian trì hoãn (ngày); $K$ (Gy/ngày)</td>
       </tr>
       <tr>
         <td>Chuyển đổi phác đồ (Module 3)</td>
-        <td>$n_1 d_1\\left(1 + \\frac{d_1}{\\alpha/\\beta}\\right) = n_2 d_2\\left(1 + \\frac{d_2}{\\alpha/\\beta}\\right)$</td>
+        <td>$n_1 \\times d_1\\left(1 + \\frac{d_1}{\\alpha/\\beta}\\right) = n_2 \\times d_2\\left(1 + \\frac{d_2}{\\alpha/\\beta}\\right)$</td>
         <td>$n_2$ làm tròn số nguyên và kiểm tra lại $\\text{BED}_2$</td>
       </tr>
       <tr>
         <td>Sửa sai phân liều (Module 4)</td>
-        <td>$D_c = D_p - D_e \\quad ; \\quad d_c = \\frac{D_p d_p - D_e d_e}{D_p - D_e}$</td>
+        <td>$D_c = D_p - D_e \\quad ; \\quad d_c = \\frac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e}$</td>
         <td>$p$: kế hoạch; $e$: xạ sai; $c$: hiệu chỉnh; $n_c = D_c / d_c$</td>
       </tr>
     </table>
@@ -1054,7 +1085,7 @@ def references():
       <tr>
         <td>Mô bướu (đáp ứng sớm)</td>
         <td>$10\\text{ Gy}$ (hoặc $4\\text{–}4{,}5\\text{ Gy}$ với u vú)</td>
-        <td>Có thể xuất hiện tái sinh nhanh sau thời gian trễ $T_{\\text{trì hoãn}} \\approx 21\\text{–}28\\text{ ngày}$</td>
+        <td>Có thể xuất hiện tái sinh nhanh sau thời gian trì hoãn $T_k \\approx 21\\text{–}28\\text{ ngày}$</td>
       </tr>
       <tr>
         <td>Mô lành đáp ứng sớm</td>
@@ -1107,9 +1138,8 @@ def module1():
     elif res:
         warn_html = ""
         if res["consistency_warning"]:
-            warn_html = f'<div class="note"><strong>Lưu ý kiểm tra $D = n \\cdot d$:</strong> {res["consistency_warning"]}</div>'
+            warn_html = f'<div class="note"><strong>Lưu ý kiểm tra $D = n \\times d$:</strong> {res["consistency_warning"]}</div>'
 
-        # THÊM ĐỒ THỊ VÀO MODULE 1
         detail_html = f"""
         <div class="result-section">
           {warn_html}
@@ -1136,7 +1166,7 @@ def module1():
             <tr>
               <th>Đối tượng / Endpoint</th>
               <th>$\\alpha/\\beta$ (Gy)</th>
-              <th>$\\text{{BED}} = nd\\left(1 + \\frac{{d}}{{\\alpha/\\beta}}\\right)$</th>
+              <th>$\\text{{BED}} = n \\times d\\left(1 + \\frac{{d}}{{\\alpha/\\beta}}\\right)$</th>
               <th>$\\text{{EQD2}}$ (Gy)</th>
             </tr>
             <tr>
@@ -1168,10 +1198,11 @@ def module1():
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 1 -->
-          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--border-strong);">
-            <h4 style="margin: 0 0 16px; font-size: 16px; color: var(--ink);">Biểu đồ so sánh BED giữa các mô</h4>
-            <div style="position: relative; height: 320px; width: 100%;">
+          <!-- ĐỒ THỊ MODULE 1: Cột nhóm so sánh BED & EQD2 -->
+          <div class="chart-box">
+            <h4>Biểu đồ cột nhóm: So sánh BED và EQD2 giữa các nhóm mô</h4>
+            <p class="chart-sub">Cùng tổng liều vật lý D = {res['dose_total']:.2f} Gy nhưng mô đáp ứng muộn (α/β nhỏ) có BED chênh lệch rõ so với EQD2.</p>
+            <div class="chart-canvas-wrap">
               <canvas id="chartM1"></canvas>
             </div>
           </div>
@@ -1183,26 +1214,36 @@ def module1():
               new Chart(document.getElementById('chartM1'), {{
                   type: 'bar',
                   data: {{
-                      labels: ['Mô bướu', 'Mô lành sớm', 'Mô lành muộn'],
-                      datasets: [{{
-                          label: 'BED (Gy)',
-                          data: [{res['tumor']['bed']:.4f}, {res['early']['bed']:.4f}, {res['late']['bed']:.4f}],
-                          backgroundColor: ['rgba(47, 91, 255, 0.7)', 'rgba(6, 182, 212, 0.7)', 'rgba(124, 92, 255, 0.7)'],
-                          borderColor: ['#2f5bff', '#06b6d4', '#7c5cff'],
-                          borderWidth: 1.5,
-                          borderRadius: 8
-                      }}]
+                      labels: ['Mô bướu (α/β={res['tumor']['alpha_beta']:g})', 'Mô lành sớm (α/β={res['early']['alpha_beta']:g})', 'Mô lành muộn (α/β={res['late']['alpha_beta']:g})'],
+                      datasets: [
+                          {{
+                              label: 'BED (Gy)',
+                              data: [{res['tumor']['bed']:.4f}, {res['early']['bed']:.4f}, {res['late']['bed']:.4f}],
+                              backgroundColor: 'rgba(47, 91, 255, 0.82)',
+                              borderColor: '#2f5bff',
+                              borderWidth: 1.5,
+                              borderRadius: 8
+                          }},
+                          {{
+                              label: 'EQD2 (Gy)',
+                              data: [{res['tumor']['eqd2']:.4f}, {res['early']['eqd2']:.4f}, {res['late']['eqd2']:.4f}],
+                              backgroundColor: 'rgba(6, 182, 212, 0.78)',
+                              borderColor: '#06b6d4',
+                              borderWidth: 1.5,
+                              borderRadius: 8
+                          }}
+                      ]
                   }},
                   options: {{
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ display: false }},
-                          title: {{ display: false }}
+                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Gy'; }} }} }}
                       }},
                       scales: {{
-                          y: {{ beginAtZero: true, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
-                          x: {{ grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: 'bold' }} }} }}
+                          y: {{ beginAtZero: true, title: {{ display: true, text: 'Liều (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
+                          x: {{ grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }}
                       }}
                   }}
               }});
@@ -1292,7 +1333,6 @@ def module2():
     if error_msg:
         detail_html = f'<div class="error-box"><strong>Lỗi dữ liệu:</strong> {error_msg}</div>'
     elif res:
-        # THÊM ĐỒ THỊ VÀO MODULE 2
         detail_html = f"""
         <div class="result-section">
           <div class="kpi-grid">
@@ -1318,10 +1358,10 @@ def module2():
             <tr>
               <th>Đối tượng</th>
               <th>$\\alpha/\\beta$ (Gy)</th>
-              <th>$T_{{\\text{{trì hoãn}}}}$</th>
+              <th>Thời gian trì hoãn $T_k$</th>
               <th>$K$ (Gy/ngày)</th>
               <th>$\\text{{BED}}_0$ (Gy)</th>
-              <th>$\\text{{BED}} = \\text{{BED}}_0 - K\\max(0, T - T_{{\\text{{trì hoãn}}}})$</th>
+              <th>$\\text{{BED}} = \\text{{BED}}_0 - K \\times \\max(0, T - T_k)$</th>
             </tr>
             <tr>
               <td>Mô bướu</td>
@@ -1358,10 +1398,11 @@ def module2():
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 2 -->
-          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--border-strong);">
-            <h4 style="margin: 0 0 16px; font-size: 16px; color: var(--ink);">Biểu đồ so sánh BED trước và sau tái sinh</h4>
-            <div style="position: relative; height: 320px; width: 100%;">
+          <!-- ĐỒ THỊ MODULE 2: Đường cong suy giảm BED bướu theo tổng thời gian điều trị T -->
+          <div class="chart-box">
+            <h4>Biểu đồ đường: Sự suy giảm BED mô bướu theo tổng thời gian điều trị T</h4>
+            <p class="chart-sub">Đường cong gãy khúc sau mốc T<sub>k</sub> = {t_tk:g} ngày (độ dốc −{t_k:g} Gy/ngày). Rút ngắn thời gian T (xạ trị tăng tốc) giúp bảo toàn BED mô bướu.</p>
+            <div class="chart-canvas-wrap">
               <canvas id="chartM2"></canvas>
             </div>
           </div>
@@ -1370,26 +1411,54 @@ def module2():
               const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
               const textColor = isDark ? '#dfe6f7' : '#18233d';
               const gridColor = isDark ? '#1e2a52' : '#e2e8f4';
+
+              const bed0 = {res['tumor']['bed_0']:.6f};
+              const tk = {t_tk:.6f};
+              const kVal = {t_k:.6f};
+              const curT = {res['total_time']:.6f};
+              const curBed = {res['tumor']['bed_corrected']:.6f};
+
+              const minT = Math.max(0, Math.floor(Math.min(14, tk - 14, curT - 10)));
+              const maxT = Math.ceil(Math.max(56, tk + 28, curT + 14));
+              const curvePts = [];
+              const refPts = [];
+              for (let t = minT; t <= maxT; t += 1) {{
+                const b = Math.max(0, bed0 - kVal * Math.max(0, t - tk));
+                curvePts.push({{ x: t, y: b }});
+                refPts.push({{ x: t, y: bed0 }});
+              }}
+
               new Chart(document.getElementById('chartM2'), {{
-                  type: 'bar',
+                  type: 'line',
                   data: {{
-                      labels: ['Mô bướu', 'Mô lành sớm', 'Mô lành muộn'],
                       datasets: [
                           {{
-                              label: 'BED₀ (Trước tái sinh)',
-                              data: [{res['tumor']['bed_0']:.4f}, {res['early']['bed_0']:.4f}, {res['late']['bed_0']:.4f}],
-                              backgroundColor: 'rgba(148, 163, 184, 0.5)',
-                              borderColor: '#94a3b8',
-                              borderWidth: 1.5,
-                              borderRadius: 6
+                              label: 'BED₀ (Không tái sinh)',
+                              data: refPts,
+                              borderColor: 'rgba(148, 163, 184, 0.85)',
+                              borderDash: [6, 6],
+                              borderWidth: 2,
+                              pointRadius: 0,
+                              fill: false
                           }},
                           {{
-                              label: 'BED hiệu chỉnh',
-                              data: [{res['tumor']['bed_corrected']:.4f}, {res['early']['bed_corrected']:.4f}, {res['late']['bed_corrected']:.4f}],
-                              backgroundColor: 'rgba(47, 91, 255, 0.8)',
+                              label: 'BED mô bướu có tái sinh',
+                              data: curvePts,
                               borderColor: '#2f5bff',
-                              borderWidth: 1.5,
-                              borderRadius: 6
+                              backgroundColor: 'rgba(47, 91, 255, 0.12)',
+                              borderWidth: 3,
+                              pointRadius: 0,
+                              tension: 0,
+                              fill: true
+                          }},
+                          {{
+                              label: 'Phác đồ đang tính (T = {res['total_time']:g} ngày)',
+                              data: [{{ x: curT, y: curBed }}],
+                              borderColor: '#e5484d',
+                              backgroundColor: '#e5484d',
+                              pointRadius: 7,
+                              pointHoverRadius: 9,
+                              showLine: false
                           }}
                       ]
                   }},
@@ -1397,11 +1466,12 @@ def module2():
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }}
+                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Gy (T = ' + ctx.parsed.x + ' ngày)'; }} }} }}
                       }},
                       scales: {{
-                          y: {{ beginAtZero: true, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
-                          x: {{ grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: 'bold' }} }} }}
+                          x: {{ type: 'linear', min: minT, max: maxT, title: {{ display: true, text: 'Tổng thời gian điều trị T (ngày)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
+                          y: {{ beginAtZero: false, title: {{ display: true, text: 'BED Mô bướu (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }}
                       }}
                   }}
               }});
@@ -1409,7 +1479,7 @@ def module2():
           </script>
 
           <div class="note">
-            <strong>Diễn giải & lưu ý học thuật:</strong> Với phác đồ 6 tuần trên lớp ($T = 6 \\times 7 - 2 - 1 = 39\\text{{ ngày}}$), $T_{{\\text{{trì hoãn}}}} = 28\\text{{ ngày}}$, $K = 0{{,}}9\\text{{ Gy/ngày}}$ cho $\\text{{BED}} = 62{{,}}1\\text{{ Gy}}$. Mô lành đáp ứng sớm cũng có thể tái sinh nên cho phép nhập riêng hệ số $K$ thay vì mặc định bằng $0$.
+            <strong>Diễn giải & lưu ý học thuật:</strong> Với phác đồ 6 tuần trên lớp ($T = 6 \\times 7 - 2 - 1 = 39\\text{{ ngày}}$), $T_k = 28\\text{{ ngày}}$, $K = 0{{,}}9\\text{{ Gy/ngày}}$ cho $\\text{{BED}} = 62{{,}}1\\text{{ Gy}}$. Mô lành đáp ứng sớm cũng có thể tái sinh nên cho phép nhập riêng hệ số $K$ thay vì mặc định bằng $0$.
           </div>
         </div>
         """
@@ -1417,7 +1487,7 @@ def module2():
     content = f"""
     <div class="card-header">
       <h2>Module 2: BED cho mô lành và mô bướu tính đến tái sinh</h2>
-      <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{F}}$ trong 6 tuần ($T = 39\\text{{ ngày}}$), $T_{{\\text{{trì hoãn}}}} = 28\\text{{ ngày}}$, $K = 0{{,}}9\\text{{ Gy/ngày}} \\rightarrow \\text{{BED}} = 62{{,}}1\\text{{ Gy}}$</p>
+      <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{F}}$ trong 6 tuần ($T = 39\\text{{ ngày}}$), thời gian trì hoãn $T_k = 28\\text{{ ngày}}$, $K = 0{{,}}9\\text{{ Gy/ngày}} \\rightarrow \\text{{BED}} = 62{{,}}1\\text{{ Gy}}$</p>
     </div>
 
     <form method="post" action="/module2">
@@ -1434,24 +1504,24 @@ def module2():
         <div class="sub-panel">
           <h4>1. Mô bướu</h4>
           <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="t_ab" value="{t_ab}" required></div>
-          <div class="field"><label>$T_{{\\text{{trì hoãn}}}}$ (ngày):</label><input type="number" step="any" name="t_tk" value="{t_tk}" required></div>
-          <div class="field"><label>$K$ (Gy/ngày):</label><input type="number" step="any" name="t_k" value="{t_k}" required></div>
+          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="t_tk" value="{t_tk}" required></div>
+          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="t_k" value="{t_k}" required></div>
           <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="t_dp" value="{t_dp}" required></div>
         </div>
 
         <div class="sub-panel">
           <h4>2. Mô lành đáp ứng sớm</h4>
           <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="e_ab" value="{e_ab}" required></div>
-          <div class="field"><label>$T_{{\\text{{trì hoãn}}}}$ (ngày):</label><input type="number" step="any" name="e_tk" value="{e_tk}" required></div>
-          <div class="field"><label>$K$ (Gy/ngày):</label><input type="number" step="any" name="e_k" value="{e_k}" required></div>
+          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="e_tk" value="{e_tk}" required></div>
+          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="e_k" value="{e_k}" required></div>
           <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="e_dp" value="{e_dp}" required></div>
         </div>
 
         <div class="sub-panel">
           <h4>3. Mô lành đáp ứng muộn</h4>
           <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="l_ab" value="{l_ab}" required></div>
-          <div class="field"><label>$T_{{\\text{{trì hoãn}}}}$ (ngày):</label><input type="number" step="any" name="l_tk" value="{l_tk}" required></div>
-          <div class="field"><label>$K$ (Gy/ngày):</label><input type="number" step="any" name="l_k" value="{l_k}" required></div>
+          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="l_tk" value="{l_tk}" required></div>
+          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="l_k" value="{l_k}" required></div>
           <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="l_dp" value="{l_dp}" required></div>
         </div>
       </div>
@@ -1486,7 +1556,6 @@ def module3():
     if error_msg:
         detail_html = f'<div class="error-box"><strong>Lỗi dữ liệu:</strong> {error_msg}</div>'
     elif res:
-        # THÊM ĐỒ THỊ VÀO MODULE 3
         detail_html = f"""
         <div class="result-section">
           <div class="kpi-grid">
@@ -1512,7 +1581,7 @@ def module3():
             <tr>
               <th>Phương án làm tròn số phân liều</th>
               <th>Số phân liều ($n_2$)</th>
-              <th>Tổng liều mới ($n_2 \\cdot d_2$)</th>
+              <th>Tổng liều mới ($n_2 \\times d_2$)</th>
               <th>$\\text{{BED}}_2$ thực tế (Gy)</th>
               <th>Chênh lệch so với $\\text{{BED}}_1$</th>
             </tr>
@@ -1532,10 +1601,11 @@ def module3():
             </tr>
           </table>
 
-          <!-- ĐỒ THỊ MODULE 3 -->
-          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--border-strong);">
-            <h4 style="margin: 0 0 16px; font-size: 16px; color: var(--ink);">Biểu đồ so sánh BED phác đồ gốc và phác đồ chuyển đổi</h4>
-            <div style="position: relative; height: 320px; width: 100%;">
+          <!-- ĐỒ THỊ MODULE 3: Đường cong Đẳng hiệu quả (Iso-effect Curve) -->
+          <div class="chart-box">
+            <h4>Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d</h4>
+            <p class="chart-sub">Mọi điểm trên đường cong đều cho cùng BED = {res['bed1']:.2f} Gy (với α/β = {ab:g} Gy). Khi tăng d, tổng liều D cần thiết giảm xuống.</p>
+            <div class="chart-canvas-wrap">
               <canvas id="chartM3"></canvas>
             </div>
           </div>
@@ -1544,28 +1614,76 @@ def module3():
               const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
               const textColor = isDark ? '#dfe6f7' : '#18233d';
               const gridColor = isDark ? '#1e2a52' : '#e2e8f4';
+
+              const bed1 = {res['bed1']:.6f};
+              const abVal = {ab:.6f};
+              const d1Val = {d1:.6f};
+              const D1Val = {n1 * d1:.6f};
+              const d2Val = {res['d2']:.6f};
+              const D2Floor = {res['n2_floor'] * res['d2']:.6f};
+              const D2Ceil = {res['n2_ceil'] * res['d2']:.6f};
+
+              const minD = Math.max(0.5, Math.min(1.0, d1Val - 0.5, d2Val - 0.5));
+              const maxD = Math.max(6.0, d1Val + 1.5, d2Val + 1.5);
+              const isoPts = [];
+              for (let dv = minD; dv <= maxD + 0.001; dv += 0.2) {{
+                const Dval = bed1 / (1 + dv / abVal);
+                isoPts.push({{ x: Number(dv.toFixed(2)), y: Dval }});
+              }}
+
               new Chart(document.getElementById('chartM3'), {{
-                  type: 'bar',
+                  type: 'line',
                   data: {{
-                      labels: ['BED phác đồ gốc', 'BED làm tròn xuống', 'BED làm tròn lên'],
-                      datasets: [{{
-                          label: 'BED (Gy)',
-                          data: [{res['bed1']:.4f}, {res['bed2_floor']:.4f}, {res['bed2_ceil']:.4f}],
-                          backgroundColor: ['rgba(47, 91, 255, 0.7)', 'rgba(245, 165, 36, 0.7)', 'rgba(16, 185, 129, 0.7)'],
-                          borderColor: ['#2f5bff', '#f5a524', '#10b981'],
-                          borderWidth: 1.5,
-                          borderRadius: 8
-                      }}]
+                      datasets: [
+                          {{
+                              label: 'Đường đẳng hiệu quả (BED = {res['bed1']:.2f} Gy)',
+                              data: isoPts,
+                              borderColor: '#7c5cff',
+                              backgroundColor: 'rgba(124, 92, 255, 0.10)',
+                              borderWidth: 3,
+                              pointRadius: 0,
+                              tension: 0.25,
+                              fill: true
+                          }},
+                          {{
+                              label: 'Phác đồ gốc ({n1}×{d1:g} Gy = {n1 * d1:.1f} Gy)',
+                              data: [{{ x: d1Val, y: D1Val }}],
+                              borderColor: '#2f5bff',
+                              backgroundColor: '#2f5bff',
+                              pointRadius: 7,
+                              pointHoverRadius: 9,
+                              showLine: false
+                          }},
+                          {{
+                              label: 'Làm tròn xuống ({res['n2_floor']}×{res['d2']:g} Gy = {res['n2_floor'] * res['d2']:.1f} Gy)',
+                              data: [{{ x: d2Val, y: D2Floor }}],
+                              borderColor: '#f5a524',
+                              backgroundColor: '#f5a524',
+                              pointRadius: 7,
+                              pointHoverRadius: 9,
+                              showLine: false
+                          }},
+                          {{
+                              label: 'Làm tròn lên ({res['n2_ceil']}×{res['d2']:g} Gy = {res['n2_ceil'] * res['d2']:.1f} Gy)',
+                              data: [{{ x: d2Val, y: D2Ceil }}],
+                              borderColor: '#10b981',
+                              backgroundColor: '#10b981',
+                              pointRadius: 7,
+                              pointHoverRadius: 9,
+                              showLine: false
+                          }}
+                      ]
                   }},
                   options: {{
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ display: false }}
+                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': D = ' + ctx.parsed.y.toFixed(2) + ' Gy tại d = ' + ctx.parsed.x + ' Gy'; }} }} }}
                       }},
                       scales: {{
-                          y: {{ beginAtZero: true, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
-                          x: {{ grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: 'bold' }} }} }}
+                          x: {{ type: 'linear', min: minD, max: maxD, title: {{ display: true, text: 'Liều mỗi phân liều d (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
+                          y: {{ beginAtZero: false, title: {{ display: true, text: 'Tổng liều vật lý D (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }}
                       }}
                   }}
               }});
@@ -1628,7 +1746,6 @@ def module4():
     if error_msg:
         detail_html = f'<div class="error-box"><strong>Lỗi dữ liệu:</strong> {error_msg}</div>'
     elif res:
-        # THÊM ĐỒ THỊ VÀO MODULE 4
         detail_html = f"""
         <div class="result-section">
           <div class="kpi-grid">
@@ -1680,15 +1797,16 @@ def module4():
           <div class="formula-box">
             <h4>Đối chiếu BED kế hoạch và sau hiệu chỉnh</h4>
             <ul>
-              <li><strong>Công thức áp dụng:</strong> $D_c = D_p - D_e = {res['d_c_total']:.2f}\\text{{ Gy}}$ ; $d_c = \\frac{{D_p d_p - D_e d_e}}{{D_p - D_e}} = {res['d_c']:.4f}\\text{{ Gy}}$ ; $n_c = \\frac{{D_c}}{{d_c}} = {res['n_c_exact']:.2f}$.</li>
+              <li><strong>Công thức áp dụng:</strong> $D_c = D_p - D_e = {res['d_c_total']:.2f}\\text{{ Gy}}$ ; $d_c = \\frac{{D_p \\times d_p - D_e \\times d_e}}{{D_p - D_e}} = {res['d_c']:.4f}\\text{{ Gy}}$ ; $n_c = \\frac{{D_c}}{{d_c}} = {res['n_c_exact']:.2f}$.</li>
               <li><strong>BED kế hoạch:</strong> {res['bed_plan']:.4f} Gy | <strong>BED sau sửa ({res['n_c_round']} phân liều hiệu chỉnh):</strong> {res['bed_actual_after_repair']:.4f} Gy.</li>
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 4 -->
-          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--border-strong);">
-            <h4 style="margin: 0 0 16px; font-size: 16px; color: var(--ink);">Biểu đồ đối chiếu BED kế hoạch và BED thực tế</h4>
-            <div style="position: relative; height: 320px; width: 100%;">
+          <!-- ĐỒ THỊ MODULE 4: Quỹ đạo tích lũy BED qua từng phân liều -->
+          <div class="chart-box">
+            <h4>Biểu đồ quỹ đạo tích lũy BED qua từng phân liều (Kế hoạch vs. Sau sửa sai)</h4>
+            <p class="chart-sub">Hiển thị độ lệch BED trong {res['n_e']} phân liều xạ sai đầu tiên (màu cam) và quá trình điều chỉnh {res['n_c_round']} phân liều còn lại (màu xanh ngọc) để hội tụ về đúng BED mục tiêu.</p>
+            <div class="chart-canvas-wrap">
               <canvas id="chartM4"></canvas>
             </div>
           </div>
@@ -1697,28 +1815,79 @@ def module4():
               const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
               const textColor = isDark ? '#dfe6f7' : '#18233d';
               const gridColor = isDark ? '#1e2a52' : '#e2e8f4';
+
+              const np = {res['n_p']};
+              const dp = {res['d_p']:.6f};
+              const ne = {res['n_e']};
+              const de = {res['d_e']:.6f};
+              const nc = {res['n_c_round']};
+              const dc = {res['d_c']:.6f};
+              const abVal = {ab:.6f};
+
+              const bedPerP = dp * (1 + dp / abVal);
+              const bedPerE = de * (1 + de / abVal);
+              const bedPerC = dc * (1 + dc / abVal);
+
+              const maxF = Math.max(np, ne + nc);
+              const planPts = [];
+              for (let i = 0; i <= np; i++) {{
+                planPts.push({{ x: i, y: i * bedPerP }});
+              }}
+
+              const errPts = [];
+              for (let i = 0; i <= ne; i++) {{
+                errPts.push({{ x: i, y: i * bedPerE }});
+              }}
+
+              const corrPts = [];
+              const bedAtErrEnd = ne * bedPerE;
+              for (let j = 0; j <= nc; j++) {{
+                corrPts.push({{ x: ne + j, y: bedAtErrEnd + j * bedPerC }});
+              }}
+
               new Chart(document.getElementById('chartM4'), {{
-                  type: 'bar',
+                  type: 'line',
                   data: {{
-                      labels: ['Kế hoạch ban đầu', 'Sau khi sửa sai'],
-                      datasets: [{{
-                          label: 'BED (Gy)',
-                          data: [{res['bed_plan']:.4f}, {res['bed_actual_after_repair']:.4f}],
-                          backgroundColor: ['rgba(47, 91, 255, 0.7)', 'rgba(16, 185, 129, 0.7)'],
-                          borderColor: ['#2f5bff', '#10b981'],
-                          borderWidth: 1.5,
-                          borderRadius: 8
-                      }}]
+                      datasets: [
+                          {{
+                              label: 'Kế hoạch ban đầu ({res['n_p']}×{res['d_p']:g} Gy)',
+                              data: planPts,
+                              borderColor: 'rgba(47, 91, 255, 0.85)',
+                              borderDash: [6, 5],
+                              borderWidth: 2.5,
+                              pointRadius: 0,
+                              fill: false
+                          }},
+                          {{
+                              label: 'Giai đoạn xạ sai ({res['n_e']}×{res['d_e']:g} Gy)',
+                              data: errPts,
+                              borderColor: '#f59e0b',
+                              backgroundColor: 'rgba(245, 158, 11, 0.14)',
+                              borderWidth: 3.2,
+                              pointRadius: 3.5,
+                              fill: false
+                          }},
+                          {{
+                              label: 'Giai đoạn hiệu chỉnh ({res['n_c_round']}×{res['d_c']:.2f} Gy)',
+                              data: corrPts,
+                              borderColor: '#10b981',
+                              backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                              borderWidth: 3.2,
+                              pointRadius: 2.5,
+                              fill: false
+                          }}
+                      ]
                   }},
                   options: {{
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ display: false }}
+                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Gy (Buổi ' + ctx.parsed.x + ')'; }} }} }}
                       }},
                       scales: {{
-                          y: {{ beginAtZero: true, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
-                          x: {{ grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: 'bold' }} }} }}
+                          x: {{ type: 'linear', min: 0, max: maxF, title: {{ display: true, text: 'Thứ tự phân liều (buổi)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ stepSize: 5, color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
+                          y: {{ beginAtZero: true, title: {{ display: true, text: 'BED tích lũy (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }}
                       }}
                   }}
               }});
