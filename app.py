@@ -827,6 +827,26 @@ BASE_HTML = """
           var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
           try { localStorage.setItem('theme', next); } catch (e) {}
+
+          /* Đồng bộ màu chữ và lưới của biểu đồ Chart.js khi đổi sáng/tối */
+          if (window.Chart && Chart.instances) {
+            var isDark = next === 'dark';
+            var textColor = isDark ? '#dfe6f7' : '#18233d';
+            var gridColor = isDark ? '#1e2a52' : '#e2e8f4';
+            Object.values(Chart.instances).forEach(function (ch) {
+              if (ch.options.scales && ch.options.scales.x && ch.options.scales.x.ticks) {
+                ch.options.scales.x.ticks.color = textColor;
+              }
+              if (ch.options.scales && ch.options.scales.y) {
+                if (ch.options.scales.y.ticks) { ch.options.scales.y.ticks.color = textColor; }
+                if (ch.options.scales.y.grid) { ch.options.scales.y.grid.color = gridColor; }
+              }
+              if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+                ch.options.plugins.legend.labels.color = textColor;
+              }
+              ch.update();
+            });
+          }
         });
       }
 
@@ -865,7 +885,7 @@ BASE_HTML = """
           if (!isDown) return;
           e.preventDefault();
           var x = e.pageX - navEl.offsetLeft;
-          var walk = (x - startX) * 2; 
+          var walk = (x - startX) * 2;
           navEl.scrollLeft = scrollLeft - walk;
         });
       }
@@ -1051,7 +1071,7 @@ def references():
     <div class="formula-box">
       <h4>Tài liệu tham khảo</h4>
       <ul>
-        <li>Slide bài giảng & ghi chép môn Sinh học Bức xạ (Chương Liễu hiệu dụng sinh học & Phân liều).</li>
+        <li>Slide bài giảng & ghi chép môn Sinh học Bức xạ (Chương Liều hiệu dụng sinh học & Phân liều).</li>
         <li>Hall EJ, Giaccia AJ — <em>Radiobiology for the Radiologist</em> (Chương 3 & Chương 23).</li>
         <li>Joiner MC, van der Kogel AJ — <em>Basic Clinical Radiobiology</em> (Chương 9–12 & Chương 16).</li>
       </ul>
@@ -1078,7 +1098,7 @@ def module1():
             raw_d_total = request.form.get("d_total", "").strip()
             d_total_in = float(raw_d_total) if raw_d_total else n * d
             res = calc_bed_no_repop(n, d, ab_tumor, ab_early, ab_late, d_total_in)
-        except ValueError as exc:
+        except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
 
     detail_html = ""
@@ -1265,7 +1285,7 @@ def module2():
                 early_cfg={"ab": e_ab, "tk": e_tk, "k": e_k, "d_prolif": e_dp},
                 late_cfg={"ab": l_ab, "tk": l_tk, "k": l_k, "d_prolif": l_dp},
             )
-        except ValueError as exc:
+        except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
 
     detail_html = ""
@@ -1459,7 +1479,7 @@ def module3():
             d2 = float(request.form["d2"])
             ab = float(request.form["ab"])
             res = convert_regimen(n1, d1, d2, ab)
-        except ValueError as exc:
+        except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
 
     detail_html = ""
@@ -1601,7 +1621,7 @@ def module4():
             d_e = float(request.form["d_e"])
             ab = float(request.form["ab"])
             res = repair_schedule(n_p, d_p, n_e, d_e, ab)
-        except ValueError as exc:
+        except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
 
     detail_html = ""
