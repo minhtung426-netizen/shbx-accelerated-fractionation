@@ -32,6 +32,224 @@ BASE_HTML = """
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
+
+      /* ============ ĐĂNG NHẬP & LỊCH SỬ TÍNH TOÁN (LOCALSTORAGE) ============ */
+      var USERS_KEY = 'radiobio.users.v1';
+      var CUR_USER_KEY = 'radiobio.currentUser.v1';
+      var REPLAY_KEY = 'radiobio.replay.v1';
+      var MODULE_NAMES = {
+        '/module1': 'BED cơ bản',
+        '/module2': 'BED có tái tăng sinh',
+        '/module3': 'Quy đổi phác đồ',
+        '/module4': 'Sửa sai phân liều'
+      };
+
+      var authBtn = d.getElementById('authBtn');
+      var authBtnLabel = d.getElementById('authBtnLabel');
+      var authBackdrop = d.getElementById('authBackdrop');
+      var authClose = d.getElementById('authClose');
+      var authForm = d.getElementById('authForm');
+      var authUserIn = d.getElementById('authUser');
+      var authPassIn = d.getElementById('authPass');
+      var authMsg = d.getElementById('authMsg');
+      var authSubmitBtn = d.getElementById('authSubmitBtn');
+      var authTabs = d.querySelectorAll('.auth-tab');
+      var authMode = 'login';
+
+      var historyBtn = d.getElementById('historyBtn');
+      var historyDropdown = d.getElementById('historyDropdown');
+      var historyList = d.getElementById('historyList');
+      var historyCount = d.getElementById('historyCount');
+      var clearHistoryBtn = d.getElementById('clearHistoryBtn');
+
+      function getCurrentUser() {
+        try { return localStorage.getItem(CUR_USER_KEY) || ''; } catch (e) { return ''; }
+      }
+      function getUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function getHistory(user) {
+        if (!user) return [];
+        try { return JSON.parse(localStorage.getItem('radiobio.history.v1.' + user) || '[]'); } catch (e) { return []; }
+      }
+      function saveHistory(user, list) {
+        if (!user) return;
+        try { localStorage.setItem('radiobio.history.v1.' + user, JSON.stringify(list.slice(0, 30))); } catch (e) {}
+      }
+      function formatNow() {
+        var now = new Date();
+        var pad = function (x) { return String(x).padStart(2, '0'); };
+        return pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear() + ', ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+      }
+
+      function renderAuthAndHistory() {
+        var user = getCurrentUser();
+        if (authBtnLabel) {
+          authBtnLabel.textContent = user ? (user + ' · Đăng xuất') : 'Đăng nhập';
+        }
+        if (authBtn) {
+          authBtn.title = user ? ('Đang đăng nhập: ' + user + ' (bấm để đăng xuất)') : 'Đăng nhập tài khoản để lưu lịch sử';
+        }
+
+        if (!historyList || !historyCount || !clearHistoryBtn) return;
+        if (!user) {
+          historyCount.style.display = 'none';
+          clearHistoryBtn.style.display = 'none';
+          historyList.innerHTML = '<div class="history-empty">Đăng nhập tài khoản để lưu và xem lại lịch sử tính toán trước đó.</div>';
+          return;
+        }
+        var items = getHistory(user);
+        historyCount.textContent = String(items.length);
+        historyCount.style.display = items.length ? 'inline-grid' : 'none';
+        clearHistoryBtn.style.display = items.length ? 'inline' : 'none';
+
+        if (!items.length) {
+          historyList.innerHTML = '<div class="history-empty">Chưa có phép tính nào được lưu cho tài khoản <strong>' + user + '</strong>.</div>';
+          return;
+        }
+        historyList.innerHTML = '';
+        items.forEach(function (it) {
+          var btn = d.createElement('button');
+          btn.type = 'button';
+          btn.className = 'history-item';
+          btn.innerHTML =
+            '<span class="history-item-left">' +
+              '<span class="history-dot"></span>' +
+              '<span class="history-item-text"><strong>' + it.title + '</strong> <span class="history-item-time">– ' + it.time + '</span></span>' +
+            '</span>' +
+            '<span class="history-chevron">›</span>';
+          btn.addEventListener('click', function () {
+            try {
+              sessionStorage.setItem(REPLAY_KEY, JSON.stringify({ path: it.path, params: it.params }));
+            } catch (e) {}
+            window.location.href = it.path;
+          });
+          historyList.appendChild(btn);
+        });
+      }
+
+      function openAuthModal() {
+        if (!authBackdrop) return;
+        authMsg.textContent = '';
+        authUserIn.value = '';
+        authPassIn.value = '';
+        authBackdrop.classList.add('open');
+        authBackdrop.setAttribute('aria-hidden', 'false');
+        setTimeout(function () { authUserIn.focus(); }, 60);
+      }
+      function closeAuthModal() {
+        if (!authBackdrop) return;
+        authBackdrop.classList.remove('open');
+        authBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      if (authBtn) {
+        authBtn.addEventListener('click', function () {
+          if (getCurrentUser()) {
+            try { localStorage.removeItem(CUR_USER_KEY); } catch (e) {}
+            renderAuthAndHistory();
+          } else {
+            openAuthModal();
+          }
+        });
+      }
+      if (authClose) authClose.addEventListener('click', closeAuthModal);
+      if (authBackdrop) {
+        authBackdrop.addEventListener('click', function (e) {
+          if (e.target === authBackdrop) closeAuthModal();
+        });
+      }
+      authTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          authMode = tab.getAttribute('data-auth-mode');
+          authTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+          authSubmitBtn.textContent = authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
+          authMsg.textContent = '';
+        });
+      });
+      if (authForm) {
+        authForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var u = authUserIn.value.trim();
+          var p = authPassIn.value;
+          if (!u || !p) { authMsg.textContent = 'Vui lòng nhập đầy đủ tên tài khoản và mật khẩu.'; return; }
+          var users = getUsers();
+          if (authMode === 'register') {
+            if (users[u]) { authMsg.textContent = 'Tên tài khoản này đã tồn tại.'; return; }
+            users[u] = { pass: p };
+            try {
+              localStorage.setItem(USERS_KEY, JSON.stringify(users));
+              localStorage.setItem(CUR_USER_KEY, u);
+            } catch (err) {}
+            closeAuthModal();
+            renderAuthAndHistory();
+          } else {
+            if (!users[u] || users[u].pass !== p) {
+              authMsg.textContent = 'Sai tên tài khoản hoặc mật khẩu (nếu chưa có hãy chuyển sang Tạo tài khoản).';
+              return;
+            }
+            try { localStorage.setItem(CUR_USER_KEY, u); } catch (err) {}
+            closeAuthModal();
+            renderAuthAndHistory();
+          }
+        });
+      }
+
+      if (historyBtn && historyDropdown) {
+        historyBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var opened = historyDropdown.classList.toggle('open');
+          historyBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        });
+        d.addEventListener('click', function (e) {
+          if (!historyDropdown.contains(e.target) && e.target !== historyBtn) {
+            historyDropdown.classList.remove('open');
+            historyBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+      if (clearHistoryBtn) {
+        clearHistoryBtn.addEventListener('click', function () {
+          var user = getCurrentUser();
+          if (user) { saveHistory(user, []); renderAuthAndHistory(); }
+        });
+      }
+
+      /* Tự động lưu lịch sử mỗi khi bấm Tính trên các trang tính toán */
+      d.querySelectorAll('form[action^="/module"]').forEach(function (f) {
+        f.addEventListener('submit', function () {
+          var user = getCurrentUser();
+          if (!user) return;
+          var actionPath = f.getAttribute('action');
+          var title = MODULE_NAMES[actionPath] || 'Phép tính BED';
+          var params = {};
+          f.querySelectorAll('input[name]').forEach(function (inp) { params[inp.name] = inp.value; });
+          var list = getHistory(user);
+          list.unshift({ path: actionPath, title: title, time: formatNow(), params: params });
+          saveHistory(user, list);
+        });
+      });
+
+      /* Tự điền & tính lại khi bấm chọn một mục từ Lịch sử tính toán */
+      try {
+        var replayRaw = sessionStorage.getItem(REPLAY_KEY);
+        if (replayRaw) {
+          var replay = JSON.parse(replayRaw);
+          if (replay && cleanPath(replay.path) === cleanPath(window.location.pathname)) {
+            sessionStorage.removeItem(REPLAY_KEY);
+            var targetForm = d.querySelector('form[action="' + replay.path + '"]');
+            if (targetForm && replay.params) {
+              Object.keys(replay.params).forEach(function (k) {
+                var inp = targetForm.querySelector('input[name="' + k + '"]');
+                if (inp) inp.value = replay.params[k];
+              });
+              targetForm.submit();
+            }
+          }
+        }
+      } catch (e) {}
+
+      renderAuthAndHistory();
     })();
   </script>
   <script>
@@ -1223,6 +1441,229 @@ BASE_HTML = """
       header.hero::after { display: none !important; }
     }
 
+
+    /* ============ ĐĂNG NHẬP & LỊCH SỬ TÍNH TOÁN ============ */
+    .history-wrap { position: relative; }
+    .hdr-btn {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      border: 1px solid #d9e8f5;
+      border-radius: 13px;
+      background: #f2f8fd;
+      color: #155f9d;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hdr-btn:hover {
+      transform: translateY(-1px);
+      background: #e4f2fd;
+      box-shadow: 0 6px 16px rgba(23, 94, 151, 0.13);
+    }
+    .hdr-btn svg { width: 17px; height: 17px; flex: none; }
+    .hdr-btn.btn-auth-primary {
+      background: linear-gradient(115deg, #1264a8 0%, #2388c8 100%);
+      border-color: #1e7cba;
+      color: #ffffff;
+    }
+    .hdr-btn.btn-auth-primary:hover { filter: brightness(1.06); }
+    .hist-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #2f5bff;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+    }
+    .history-dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(350px, 88vw);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      padding: 14px;
+      z-index: 120;
+      display: none;
+    }
+    .history-dropdown.open { display: block; animation: rise 0.22s ease both; }
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-head-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .history-head-title svg { width: 18px; height: 18px; color: var(--primary); }
+    .history-clear {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .history-clear:hover { text-decoration: underline; }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .history-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .history-item:hover { background: var(--surface-2); }
+    .history-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .history-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f5bff; flex: none; }
+    .history-item-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-item-text strong { color: var(--ink); font-weight: 700; }
+    .history-item-time { color: var(--muted); font-size: 12px; }
+    .history-chevron { color: var(--muted); font-weight: 700; flex: none; }
+    .history-empty {
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Modal Đăng nhập / Đăng ký */
+    .auth-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(7, 16, 36, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+    }
+    .auth-backdrop.open { display: grid; }
+    .auth-modal {
+      width: min(410px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-lg);
+      animation: rise 0.25s ease both;
+    }
+    .auth-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .auth-modal-head h3 { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); }
+    .auth-close {
+      width: 32px; height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .auth-tab {
+      padding: 8px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .auth-msg { font-size: 12.5px; margin: 8px 0 0; min-height: 18px; color: var(--err-text); }
+
+    /* Biểu đồ mini D(1) trong Hero Banner */
+    .hero-mini-chart {
+      margin-top: 16px;
+      width: min(275px, 100%);
+      padding: 10px 12px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(196, 232, 255, 0.30);
+      background: rgba(6, 26, 56, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(2, 16, 44, 0.25);
+    }
+    .hero-mini-chart svg { display: block; width: 100%; height: auto; }
+
+    /* Danh sách 5 chữ R dạng gạch đầu dòng */
+    .r5-list {
+      margin: 8px 0 2px;
+      padding-left: 18px;
+      list-style: disc !important;
+      display: grid !important;
+      gap: 5px !important;
+    }
+    .r5-list li { padding-left: 2px !important; }
+    .r5-list li::before { display: none !important; }
+
+    [data-theme="dark"] .hdr-btn {
+      border-color: #285378;
+      background: #102f4e;
+      color: #d7edff;
+    }
+    [data-theme="dark"] .hdr-btn:hover { background: #17436b; }
+    [data-theme="dark"] .hdr-btn.btn-auth-primary {
+      background: linear-gradient(115deg, #07568f 0%, #087bb4 100%);
+      border-color: #1682bd;
+      color: #ffffff;
+    }
+    @media (max-width: 640px) {
+      .hdr-btn span.hdr-label { display: none; }
+      .hdr-btn { padding: 0 11px; height: 40px; }
+    }
   </style>
 </head>
 <body>
@@ -1250,6 +1691,29 @@ BASE_HTML = """
         </div>
       </div>
       <div class="header-actions">
+        <div class="history-wrap">
+          <button class="hdr-btn" id="historyBtn" type="button" aria-expanded="false" title="Lịch sử tính toán">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+            <span class="hdr-label">Lịch sử</span>
+            <span class="hist-badge" id="historyCount" style="display:none;">0</span>
+          </button>
+          <div class="history-dropdown" id="historyDropdown" role="region" aria-label="Lịch sử tính toán">
+            <div class="history-head">
+              <span class="history-head-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                Lịch sử tính toán
+              </span>
+              <button type="button" class="history-clear" id="clearHistoryBtn">Xóa tất cả</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+        </div>
+
+        <button class="hdr-btn btn-auth-primary" id="authBtn" type="button" title="Đăng nhập tài khoản để lưu lịch sử">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="hdr-label" id="authBtnLabel">Đăng nhập</span>
+        </button>
+
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển giao diện sáng / tối" title="Sáng / Tối">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1257,6 +1721,34 @@ BASE_HTML = """
       </div>
     </div>
   </header>
+
+  <!-- Modal Đăng nhập / Đăng ký -->
+  <div class="auth-backdrop" id="authBackdrop" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="auth-modal-head">
+        <h3 id="authModalTitle">Tài khoản lưu lịch sử</h3>
+        <button type="button" class="auth-close" id="authClose" aria-label="Đóng">×</button>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Đăng nhập</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Tạo tài khoản</button>
+      </div>
+      <form id="authForm">
+        <div class="field">
+          <label>Tên tài khoản</label>
+          <input type="text" id="authUser" placeholder="Ví dụ: nhom8" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Mật khẩu</label>
+          <input type="password" id="authPass" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+        </div>
+        <div class="auth-msg" id="authMsg"></div>
+        <div class="btn-row" style="margin-top:14px;">
+          <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%;justify-content:center;">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <div class="workspace">
     <aside class="sidebar-shell" aria-label="Thanh điều hướng">
@@ -1270,19 +1762,19 @@ BASE_HTML = """
             </a>
             <a href="/module1" class="{{ 'active' if active_page == 'm1' else '' }}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01M16 14v4"/></svg>
-              Module 1: BED (Không tái sinh)
+              BED (Không tái sinh)
             </a>
             <a href="/module2" class="{{ 'active' if active_page == 'm2' else '' }}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
-              Module 2: BED (Có tái sinh)
+              BED (Có tái sinh)
             </a>
             <a href="/module3" class="{{ 'active' if active_page == 'm3' else '' }}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
-              Module 3: Chuyển đổi phác đồ
+              Chuyển đổi phác đồ
             </a>
             <a href="/module4" class="{{ 'active' if active_page == 'm4' else '' }}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
-              Module 4: Sửa sai phân liều
+              Sửa sai phân liều
             </a>
             <a href="/references" class="{{ 'active' if active_page == 'ref' else '' }}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
@@ -1311,11 +1803,50 @@ BASE_HTML = """
         <div class="header-inner">
           <div class="hero-copy">
             <div class="badge">RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED</div>
-            <h1>Phân liều tăng tốc <span class="hl">(Accelerated Fractionation)</span> & Mô hình hóa BED</h1>
+            <h1><span class="hl">Accelerated Fractionation</span></h1>
             <p>Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị</p>
             <p class="hero-disclaimer">* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.</p>
+
+            <!-- Biểu đồ minh họa Biological Effect vs Dose (Conventional vs Accelerated) -->
+            <div class="hero-mini-chart" aria-label="Biểu đồ minh họa Biological Effect theo liều xạ">
+              <svg viewBox="0 0 260 125" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(220,240,255,0.16)" stroke-width="0.8" stroke-dasharray="2 2">
+                  <line x1="42" y1="16" x2="246" y2="16"/>
+                  <line x1="42" y1="36" x2="246" y2="36"/>
+                  <line x1="42" y1="56" x2="246" y2="56"/>
+                  <line x1="42" y1="76" x2="246" y2="76"/>
+                  <line x1="110" y1="12" x2="110" y2="96"/>
+                  <line x1="178" y1="12" x2="178" y2="96"/>
+                </g>
+                <line x1="42" y1="12" x2="42" y2="96" stroke="rgba(220,242,255,0.65)" stroke-width="1.2"/>
+                <line x1="42" y1="96" x2="246" y2="96" stroke="rgba(220,242,255,0.65)" stroke-width="1.2"/>
+                <path d="M42 96 C78 60, 122 32, 178 21 C206 16, 226 15, 244 14" stroke="#60a5fa" stroke-width="2.2" fill="none"/>
+                <g fill="#60a5fa">
+                  <circle cx="42" cy="96" r="2.6"/><circle cx="76" cy="68" r="2.6"/><circle cx="110" cy="48" r="2.6"/>
+                  <circle cx="144" cy="33" r="2.6"/><circle cx="178" cy="23" r="2.6"/><circle cx="212" cy="17" r="2.6"/><circle cx="244" cy="14" r="2.6"/>
+                </g>
+                <path d="M42 96 C82 82, 128 60, 178 39 C206 28, 226 22, 244 19" stroke="#5de3df" stroke-width="2.2" stroke-dasharray="4 3" fill="none"/>
+                <g fill="#5de3df">
+                  <circle cx="42" cy="96" r="2.6"/><circle cx="76" cy="84" r="2.6"/><circle cx="110" cy="70" r="2.6"/>
+                  <circle cx="144" cy="54" r="2.6"/><circle cx="178" cy="39" r="2.6"/><circle cx="212" cy="27" r="2.6"/><circle cx="244" cy="19" r="2.6"/>
+                </g>
+                <rect x="50" y="13" width="90" height="28" rx="5" fill="rgba(4,22,48,0.68)" stroke="rgba(196,232,255,0.22)" stroke-width="0.8"/>
+                <line x1="56" y1="22" x2="70" y2="22" stroke="#60a5fa" stroke-width="2"/>
+                <text x="74" y="25" fill="#e6f4ff" font-size="8" font-family="Be Vietnam Pro, sans-serif">Conventional</text>
+                <line x1="56" y1="33" x2="70" y2="33" stroke="#5de3df" stroke-width="2" stroke-dasharray="3 2"/>
+                <text x="74" y="36" fill="#e6f4ff" font-size="8" font-family="Be Vietnam Pro, sans-serif">Accelerated</text>
+                <text x="36" y="19" text-anchor="end" fill="#cce7ff" font-size="7.5">1.0</text>
+                <text x="36" y="59" text-anchor="end" fill="#cce7ff" font-size="7.5">0.5</text>
+                <text x="36" y="98" text-anchor="end" fill="#cce7ff" font-size="7.5">0.0</text>
+                <text x="42" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">0</text>
+                <text x="110" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">20</text>
+                <text x="178" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">40</text>
+                <text x="242" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">60</text>
+                <text x="144" y="120" text-anchor="middle" fill="#e4f5ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Dose (Gy)</text>
+                <text x="13" y="56" text-anchor="middle" fill="#e4f5ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-90 13 56)">Biological Effect</text>
+              </svg>
+            </div>
           </div>
-          
         </div>
       </header>
 
@@ -1333,6 +1864,7 @@ BASE_HTML = """
             <circle cx="6" cy="9" r="2.4" fill="#fff"/>
           </svg>
           <span>Công cụ mô phỏng học thuật môn Sinh học Bức xạ — Khoa Vật lý – Vật lý Kỹ thuật (Chuyên ngành Vật lý Y khoa)</span>
+          <span style="font-weight:700;color:var(--ink);">Nhóm thực hiện: Nhóm 8</span>
         </div>
       </footer>
     </main>
@@ -1552,33 +2084,33 @@ def _repop_math_line(label, bed0, k_val, total_time, tk_val, bed_corr):
 def home():
     content = """
     <div class="card-header">
-      <h2>Tổng quan đề tài & Khung liên kết 4 Modules</h2>
+      <h2>Tổng quan đề tài</h2>
       <p class="subtitle">Mô hình hóa tác dụng sinh học của phân liều xạ trị dựa trên phương trình Tuyến tính – Bậc hai (LQ)</p>
     </div>
 
     <p>
       Trong xạ trị, cùng một tổng liều vật lý $D = n \\times d$ nhưng thay đổi số phân liều <span class="nobr">$n$,</span> liều mỗi phân liều $d$ và tổng thời gian điều trị $T$
-      sẽ tạo ra đáp ứng sinh học khác nhau trên <strong>mô bướu</strong> và <strong>mô lành</strong>. Website triển khai 4 module tính toán thống nhất theo bài giảng và y văn Sinh học bức xạ:
+      sẽ tạo ra đáp ứng sinh học khác nhau trên <strong>mô bướu</strong> và <strong>mô lành</strong>. Website triển khai 4 phần tính toán thống nhất và phát triển từ giáo trình giảng viên cung cấp (Nguyễn Thị Cẩm Thu):
     </p>
 
     <div class="grid-2" style="margin-top:18px;">
       <div class="sub-panel">
-        <h4>Module 1 · BED không tính đến tái sinh</h4>
-        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ và $\\text{EQD2}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:</p>
+        <h4>BED không tính đến tái sinh</h4>
+        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:</p>
         <div class="mini-eq">$\\text{BED} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$</div>
       </div>
       <div class="sub-panel">
-        <h4>Module 2 · BED có tính đến tái sinh</h4>
+        <h4>BED có tính đến tái sinh</h4>
         <p style="margin:0;font-size:13.5px;">Hiệu chỉnh theo tổng thời gian xạ <span class="nobr">$T$,</span> thời gian trì hoãn $T_k$ và hệ số tái sinh $K$ (khi <span class="nobr">$T &gt; T_k$):</span></p>
-        <div class="mini-eq">$\\text{BED} = \\text{BED}_0 - K \\times (T - T_k)$</div>
+        <div class="mini-eq">$\\text{BED} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right) - K \\times (T - T_k)$</div>
       </div>
       <div class="sub-panel">
-        <h4>Module 3 · Chuyển đổi phác đồ điều trị</h4>
+        <h4>Chuyển đổi phác đồ điều trị</h4>
         <p style="margin:0;font-size:13.5px;">Chuyển đổi giữa các mức phân liều theo nguyên tắc đẳng hiệu quả, kèm số phân liều lý thuyết và làm tròn nguyên:</p>
         <div class="mini-eq">$\\text{BED}_1 = \\text{BED}_2$</div>
       </div>
       <div class="sub-panel">
-        <h4>Module 4 · Sửa sai phân liều</h4>
+        <h4>Sửa sai phân liều</h4>
         <p style="margin:0;font-size:13.5px;">Xác định tổng liều còn lại <span class="nobr">$D_c = D_p - D_e$,</span> liều hiệu chỉnh $d_c$ và số phân liều hiệu chỉnh <span class="nobr">$n_c$:</span></p>
         <div class="mini-eq">$d_c = \\dfrac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e} \\quad ; \\quad n_c = \\dfrac{D_c}{d_c}$</div>
       </div>
@@ -1587,7 +2119,16 @@ def home():
     <div class="formula-box">
       <h4>Nền tảng sinh học & toán học cốt lõi</h4>
       <ul>
-        <li><strong>5 chữ R trong sinh học xạ trị:</strong> <em>Repair</em> (sửa chữa), <em>Redistribution</em> (tái phân bố chu kỳ tế bào), <em>Reoxygenation</em> (tái oxy hóa), <em>Repopulation</em> (tái sinh), <em>Radiosensitivity</em> (độ nhạy xạ nội tại).</li>
+        <li>
+          <strong>5 chữ R trong sinh học xạ trị:</strong>
+          <ul class="r5-list">
+            <li><em>Repair</em> (Sửa chữa)</li>
+            <li><em>Reoxygenation</em> (Tái tạo lại oxy)</li>
+            <li><em>Redistribution</em> (Tái phân bố)</li>
+            <li><em>Repopulation</em> (Tái dân số tế bào)</li>
+            <li><em>Radiosensitivity</em> (Sự nhạy xạ)</li>
+          </ul>
+        </li>
         <li><strong>Tỷ lệ sống sót tế bào (LQ):</strong> <span class="nobr">$S(D) = e^{-(\\alpha D + \\beta D^{2})}$;</span> với $n$ phân liều bằng nhau: <span class="nobr">$S_n = e^{-n(\\alpha d + \\beta d^{2})}$.</span></li>
         <li><strong>Liều hiệu dụng sinh học:</strong> <span class="nobr">$\\text{BED} = -\\dfrac{\\ln S}{\\alpha} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$.</span></li>
       </ul>
