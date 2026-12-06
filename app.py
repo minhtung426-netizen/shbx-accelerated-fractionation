@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template_string, request
 from modules.bed_no_repop import calc_bed_no_repop
 from modules.bed_repop import calc_bed_repop
@@ -5,6 +6,10 @@ from modules.regimen_convert import convert_regimen
 from modules.schedule_repair import repair_schedule
 
 app = Flask(__name__)
+
+@app.context_processor
+def inject_auth_config():
+    return {'google_client_id': os.environ.get('GOOGLE_CLIENT_ID', '').strip()}
 
 BASE_HTML = """
 <!doctype html>
@@ -32,226 +37,11 @@ BASE_HTML = """
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
-
-      /* ============ ĐĂNG NHẬP & LỊCH SỬ TÍNH TOÁN (LOCALSTORAGE) ============ */
-      var USERS_KEY = 'radiobio.users.v1';
-      var CUR_USER_KEY = 'radiobio.currentUser.v1';
-      var REPLAY_KEY = 'radiobio.replay.v1';
-      var MODULE_NAMES = {
-        '/module1': 'BED cơ bản',
-        '/module2': 'BED có tái tăng sinh',
-        '/module3': 'Quy đổi phác đồ',
-        '/module4': 'Sửa sai phân liều'
-      };
-
-      var authBtn = d.getElementById('authBtn');
-      var authBtnLabel = d.getElementById('authBtnLabel');
-      var authBackdrop = d.getElementById('authBackdrop');
-      var authClose = d.getElementById('authClose');
-      var authForm = d.getElementById('authForm');
-      var authUserIn = d.getElementById('authUser');
-      var authPassIn = d.getElementById('authPass');
-      var authMsg = d.getElementById('authMsg');
-      var authSubmitBtn = d.getElementById('authSubmitBtn');
-      var authTabs = d.querySelectorAll('.auth-tab');
-      var authMode = 'login';
-
-      var historyBtn = d.getElementById('historyBtn');
-      var historyDropdown = d.getElementById('historyDropdown');
-      var historyList = d.getElementById('historyList');
-      var historyCount = d.getElementById('historyCount');
-      var clearHistoryBtn = d.getElementById('clearHistoryBtn');
-
-      function getCurrentUser() {
-        try { return localStorage.getItem(CUR_USER_KEY) || ''; } catch (e) { return ''; }
-      }
-      function getUsers() {
-        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
-      }
-      function getHistory(user) {
-        if (!user) return [];
-        try { return JSON.parse(localStorage.getItem('radiobio.history.v1.' + user) || '[]'); } catch (e) { return []; }
-      }
-      function saveHistory(user, list) {
-        if (!user) return;
-        try { localStorage.setItem('radiobio.history.v1.' + user, JSON.stringify(list.slice(0, 30))); } catch (e) {}
-      }
-      function formatNow() {
-        var now = new Date();
-        var pad = function (x) { return String(x).padStart(2, '0'); };
-        return pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear() + ', ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
-      }
-
-      function renderAuthAndHistory() {
-        var user = getCurrentUser();
-        if (authBtnLabel) {
-          authBtnLabel.textContent = user ? (user + ' · Đăng xuất') : 'Đăng nhập';
-        }
-        if (authBtn) {
-          authBtn.title = user ? ('Đang đăng nhập: ' + user + ' (bấm để đăng xuất)') : 'Đăng nhập tài khoản để lưu lịch sử';
-        }
-
-        if (!historyList || !historyCount || !clearHistoryBtn) return;
-        if (!user) {
-          historyCount.style.display = 'none';
-          clearHistoryBtn.style.display = 'none';
-          historyList.innerHTML = '<div class="history-empty">Đăng nhập tài khoản để lưu và xem lại lịch sử tính toán trước đó.</div>';
-          return;
-        }
-        var items = getHistory(user);
-        historyCount.textContent = String(items.length);
-        historyCount.style.display = items.length ? 'inline-grid' : 'none';
-        clearHistoryBtn.style.display = items.length ? 'inline' : 'none';
-
-        if (!items.length) {
-          historyList.innerHTML = '<div class="history-empty">Chưa có phép tính nào được lưu cho tài khoản <strong>' + user + '</strong>.</div>';
-          return;
-        }
-        historyList.innerHTML = '';
-        items.forEach(function (it) {
-          var btn = d.createElement('button');
-          btn.type = 'button';
-          btn.className = 'history-item';
-          btn.innerHTML =
-            '<span class="history-item-left">' +
-              '<span class="history-dot"></span>' +
-              '<span class="history-item-text"><strong>' + it.title + '</strong> <span class="history-item-time">– ' + it.time + '</span></span>' +
-            '</span>' +
-            '<span class="history-chevron">›</span>';
-          btn.addEventListener('click', function () {
-            try {
-              sessionStorage.setItem(REPLAY_KEY, JSON.stringify({ path: it.path, params: it.params }));
-            } catch (e) {}
-            window.location.href = it.path;
-          });
-          historyList.appendChild(btn);
-        });
-      }
-
-      function openAuthModal() {
-        if (!authBackdrop) return;
-        authMsg.textContent = '';
-        authUserIn.value = '';
-        authPassIn.value = '';
-        authBackdrop.classList.add('open');
-        authBackdrop.setAttribute('aria-hidden', 'false');
-        setTimeout(function () { authUserIn.focus(); }, 60);
-      }
-      function closeAuthModal() {
-        if (!authBackdrop) return;
-        authBackdrop.classList.remove('open');
-        authBackdrop.setAttribute('aria-hidden', 'true');
-      }
-
-      if (authBtn) {
-        authBtn.addEventListener('click', function () {
-          if (getCurrentUser()) {
-            try { localStorage.removeItem(CUR_USER_KEY); } catch (e) {}
-            renderAuthAndHistory();
-          } else {
-            openAuthModal();
-          }
-        });
-      }
-      if (authClose) authClose.addEventListener('click', closeAuthModal);
-      if (authBackdrop) {
-        authBackdrop.addEventListener('click', function (e) {
-          if (e.target === authBackdrop) closeAuthModal();
-        });
-      }
-      authTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          authMode = tab.getAttribute('data-auth-mode');
-          authTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
-          authSubmitBtn.textContent = authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
-          authMsg.textContent = '';
-        });
-      });
-      if (authForm) {
-        authForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var u = authUserIn.value.trim();
-          var p = authPassIn.value;
-          if (!u || !p) { authMsg.textContent = 'Vui lòng nhập đầy đủ tên tài khoản và mật khẩu.'; return; }
-          var users = getUsers();
-          if (authMode === 'register') {
-            if (users[u]) { authMsg.textContent = 'Tên tài khoản này đã tồn tại.'; return; }
-            users[u] = { pass: p };
-            try {
-              localStorage.setItem(USERS_KEY, JSON.stringify(users));
-              localStorage.setItem(CUR_USER_KEY, u);
-            } catch (err) {}
-            closeAuthModal();
-            renderAuthAndHistory();
-          } else {
-            if (!users[u] || users[u].pass !== p) {
-              authMsg.textContent = 'Sai tên tài khoản hoặc mật khẩu (nếu chưa có hãy chuyển sang Tạo tài khoản).';
-              return;
-            }
-            try { localStorage.setItem(CUR_USER_KEY, u); } catch (err) {}
-            closeAuthModal();
-            renderAuthAndHistory();
-          }
-        });
-      }
-
-      if (historyBtn && historyDropdown) {
-        historyBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var opened = historyDropdown.classList.toggle('open');
-          historyBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
-        });
-        d.addEventListener('click', function (e) {
-          if (!historyDropdown.contains(e.target) && e.target !== historyBtn) {
-            historyDropdown.classList.remove('open');
-            historyBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-      if (clearHistoryBtn) {
-        clearHistoryBtn.addEventListener('click', function () {
-          var user = getCurrentUser();
-          if (user) { saveHistory(user, []); renderAuthAndHistory(); }
-        });
-      }
-
-      /* Tự động lưu lịch sử mỗi khi bấm Tính trên các trang tính toán */
-      d.querySelectorAll('form[action^="/module"]').forEach(function (f) {
-        f.addEventListener('submit', function () {
-          var user = getCurrentUser();
-          if (!user) return;
-          var actionPath = f.getAttribute('action');
-          var title = MODULE_NAMES[actionPath] || 'Phép tính BED';
-          var params = {};
-          f.querySelectorAll('input[name]').forEach(function (inp) { params[inp.name] = inp.value; });
-          var list = getHistory(user);
-          list.unshift({ path: actionPath, title: title, time: formatNow(), params: params });
-          saveHistory(user, list);
-        });
-      });
-
-      /* Tự điền & tính lại khi bấm chọn một mục từ Lịch sử tính toán */
-      try {
-        var replayRaw = sessionStorage.getItem(REPLAY_KEY);
-        if (replayRaw) {
-          var replay = JSON.parse(replayRaw);
-          if (replay && cleanPath(replay.path) === cleanPath(window.location.pathname)) {
-            sessionStorage.removeItem(REPLAY_KEY);
-            var targetForm = d.querySelector('form[action="' + replay.path + '"]');
-            if (targetForm && replay.params) {
-              Object.keys(replay.params).forEach(function (k) {
-                var inp = targetForm.querySelector('input[name="' + k + '"]');
-                if (inp) inp.value = replay.params[k];
-              });
-              targetForm.submit();
-            }
-          }
-        }
-      } catch (e) {}
-
-      renderAuthAndHistory();
     })();
   </script>
+  {% if google_client_id %}
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  {% endif %}
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\\\(', '\\\\)']] }
@@ -1444,6 +1234,104 @@ BASE_HTML = """
 
     /* ============ ĐĂNG NHẬP & LỊCH SỬ TÍNH TOÁN ============ */
     .history-wrap { position: relative; }
+    .auth-avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      flex: none;
+    }
+    .auth-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .google-signin-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+      min-height: 40px;
+    }
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .auth-account-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px 12px 6px;
+    }
+    .auth-account-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--grad);
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(47, 91, 255, 0.25);
+    }
+    .auth-account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .auth-account-name { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .auth-account-email { font-size: 13px; color: var(--muted); word-break: break-all; }
+    .auth-account-meta {
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .btn-logout {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+    .btn-logout:hover { filter: brightness(0.97); transform: translateY(-1px); }
+    .history-login-cta {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(115deg, #1264a8 0%, #2388c8 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .history-login-cta:hover { filter: brightness(1.06); }
+
     .hdr-btn {
       height: 44px;
       display: inline-flex;
@@ -1709,8 +1597,9 @@ BASE_HTML = """
           </div>
         </div>
 
-        <button class="hdr-btn btn-auth-primary" id="authBtn" type="button" title="Đăng nhập tài khoản để lưu lịch sử">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <button class="hdr-btn btn-auth-primary" id="authBtn" type="button" title="Đăng nhập bằng Gmail để lưu lịch sử">
+          <svg id="authUserIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="auth-avatar" id="authAvatar" style="display:none;"></span>
           <span class="hdr-label" id="authBtnLabel">Đăng nhập</span>
         </button>
 
@@ -1722,31 +1611,53 @@ BASE_HTML = """
     </div>
   </header>
 
-  <!-- Modal Đăng nhập / Đăng ký -->
-  <div class="auth-backdrop" id="authBackdrop" aria-hidden="true">
+  <!-- Modal Đăng nhập bằng Gmail / Google -->
+  <div class="auth-backdrop" id="authBackdrop" aria-hidden="true" data-google-client-id="{{ google_client_id }}">
     <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
       <div class="auth-modal-head">
-        <h3 id="authModalTitle">Tài khoản lưu lịch sử</h3>
+        <h3 id="authModalTitle">Đăng nhập bằng Gmail</h3>
         <button type="button" class="auth-close" id="authClose" aria-label="Đóng">×</button>
       </div>
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" data-auth-mode="login">Đăng nhập</button>
-        <button type="button" class="auth-tab" data-auth-mode="register">Tạo tài khoản</button>
+
+      <div id="authGuestView">
+        {% if google_client_id %}
+        <div class="google-signin-wrap" id="gSignInBtn"></div>
+        <div class="auth-divider">hoặc nhập địa chỉ Gmail</div>
+        {% endif %}
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Đăng nhập</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Tạo tài khoản</button>
+        </div>
+        <form id="authForm">
+          <div class="field">
+            <label for="authEmail">Địa chỉ Gmail</label>
+            <input type="email" id="authEmail" placeholder="tenban@gmail.com" required autocomplete="email">
+          </div>
+          <div class="field" id="authNameWrap" style="display:none;">
+            <label for="authName">Tên hiển thị (không bắt buộc)</label>
+            <input type="text" id="authName" placeholder="Ví dụ: Minh Tùng" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="authPass">Mật khẩu</label>
+            <input type="password" id="authPass" placeholder="Nhập mật khẩu (tối thiểu 4 ký tự)" required autocomplete="current-password">
+          </div>
+          <div class="auth-msg" id="authMsg"></div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%;justify-content:center;">Đăng nhập bằng Gmail</button>
+          </div>
+        </form>
       </div>
-      <form id="authForm">
-        <div class="field">
-          <label>Tên tài khoản</label>
-          <input type="text" id="authUser" placeholder="Ví dụ: nhom8" required autocomplete="username">
+
+      <div id="authUserView" style="display:none;">
+        <div class="auth-account-card">
+          <div class="auth-account-avatar" id="accountAvatar"></div>
+          <div class="auth-account-name" id="accountName"></div>
+          <div class="auth-account-email" id="accountEmail"></div>
+          <div class="auth-account-meta" id="accountMeta"></div>
+          <button type="button" class="btn-logout" id="authLogoutBtn">Đăng xuất</button>
         </div>
-        <div class="field">
-          <label>Mật khẩu</label>
-          <input type="password" id="authPass" placeholder="Nhập mật khẩu" required autocomplete="current-password">
-        </div>
-        <div class="auth-msg" id="authMsg"></div>
-        <div class="btn-row" style="margin-top:14px;">
-          <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%;justify-content:center;">Đăng nhập</button>
-        </div>
-      </form>
+      </div>
     </div>
   </div>
 
@@ -1803,7 +1714,7 @@ BASE_HTML = """
         <div class="header-inner">
           <div class="hero-copy">
             <div class="badge">RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED</div>
-            <h1><span class="hl">Accelerated Fractionation</span></h1>
+            <h1><span class="hl">Accelerated Fractionation</span><br>&amp; BED Modeling</h1>
             <p>Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị</p>
             <p class="hero-disclaimer">* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.</p>
 
@@ -1832,18 +1743,20 @@ BASE_HTML = """
                 </g>
                 <rect x="50" y="13" width="90" height="28" rx="5" fill="rgba(4,22,48,0.68)" stroke="rgba(196,232,255,0.22)" stroke-width="0.8"/>
                 <line x1="56" y1="22" x2="70" y2="22" stroke="#60a5fa" stroke-width="2"/>
-                <text x="74" y="25" fill="#e6f4ff" font-size="8" font-family="Be Vietnam Pro, sans-serif">Conventional</text>
+                <text x="74" y="25" fill="#e6f4ff" font-size="8.2" font-family="Be Vietnam Pro, sans-serif">Conventional</text>
                 <line x1="56" y1="33" x2="70" y2="33" stroke="#5de3df" stroke-width="2" stroke-dasharray="3 2"/>
-                <text x="74" y="36" fill="#e6f4ff" font-size="8" font-family="Be Vietnam Pro, sans-serif">Accelerated</text>
-                <text x="36" y="19" text-anchor="end" fill="#cce7ff" font-size="7.5">1.0</text>
-                <text x="36" y="59" text-anchor="end" fill="#cce7ff" font-size="7.5">0.5</text>
-                <text x="36" y="98" text-anchor="end" fill="#cce7ff" font-size="7.5">0.0</text>
-                <text x="42" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">0</text>
-                <text x="110" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">20</text>
-                <text x="178" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">40</text>
-                <text x="242" y="107" text-anchor="middle" fill="#cce7ff" font-size="7.5">60</text>
-                <text x="144" y="120" text-anchor="middle" fill="#e4f5ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Dose (Gy)</text>
-                <text x="13" y="56" text-anchor="middle" fill="#e4f5ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-90 13 56)">Biological Effect</text>
+                <text x="74" y="36" fill="#e6f4ff" font-size="8.2" font-family="Be Vietnam Pro, sans-serif">Accelerated</text>
+                <g fill="rgba(220,242,255,0.82)" font-size="7.8" font-family="JetBrains Mono, monospace">
+                  <text x="36" y="19" text-anchor="end">1.0</text>
+                  <text x="36" y="59" text-anchor="end">0.5</text>
+                  <text x="36" y="99" text-anchor="end">0.0</text>
+                  <text x="42" y="108" text-anchor="middle">0</text>
+                  <text x="110" y="108" text-anchor="middle">20</text>
+                  <text x="178" y="108" text-anchor="middle">40</text>
+                  <text x="244" y="108" text-anchor="middle">60</text>
+                </g>
+                <text x="144" y="121" text-anchor="middle" fill="#e6f4ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Dose (Gy)</text>
+                <text x="11" y="56" text-anchor="middle" fill="#e6f4ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-90 11 56)">Biological Effect</text>
               </svg>
             </div>
           </div>
@@ -2051,6 +1964,411 @@ BASE_HTML = """
       if (target && !reduce && navType === 'navigate' && !restoredFromSidebar) {
         setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
       }
+
+      /* ============ ĐĂNG NHẬP BẰNG GMAIL & LỊCH SỬ TÍNH TOÁN ============ */
+      var USERS_KEY = 'radiobio.gmail.users.v2';
+      var CUR_USER_KEY = 'radiobio.gmail.current.v2';
+      var REPLAY_KEY = 'radiobio.replay.v2';
+      var MODULE_NAMES = {
+        '/module1': 'BED cơ bản',
+        '/module2': 'BED có tái tăng sinh',
+        '/module3': 'Quy đổi phác đồ',
+        '/module4': 'Sửa sai phân liều'
+      };
+
+      var authBtn = d.getElementById('authBtn');
+      var authBtnLabel = d.getElementById('authBtnLabel');
+      var authAvatar = d.getElementById('authAvatar');
+      var authUserIcon = d.getElementById('authUserIcon');
+      var authBackdrop = d.getElementById('authBackdrop');
+      var authModalTitle = d.getElementById('authModalTitle');
+      var authClose = d.getElementById('authClose');
+      var authGuestView = d.getElementById('authGuestView');
+      var authUserView = d.getElementById('authUserView');
+      var authForm = d.getElementById('authForm');
+      var authEmailIn = d.getElementById('authEmail');
+      var authNameWrap = d.getElementById('authNameWrap');
+      var authNameIn = d.getElementById('authName');
+      var authPassIn = d.getElementById('authPass');
+      var authMsg = d.getElementById('authMsg');
+      var authSubmitBtn = d.getElementById('authSubmitBtn');
+      var authTabs = d.querySelectorAll('.auth-tab');
+      var authLogoutBtn = d.getElementById('authLogoutBtn');
+      var accountAvatar = d.getElementById('accountAvatar');
+      var accountName = d.getElementById('accountName');
+      var accountEmail = d.getElementById('accountEmail');
+      var accountMeta = d.getElementById('accountMeta');
+      var authMode = 'login';
+
+      var historyBtn = d.getElementById('historyBtn');
+      var historyDropdown = d.getElementById('historyDropdown');
+      var historyList = d.getElementById('historyList');
+      var historyCount = d.getElementById('historyCount');
+      var clearHistoryBtn = d.getElementById('clearHistoryBtn');
+
+      function normalizePath(p) {
+        return (p || '/').replace(/\/+$/, '') || '/';
+      }
+      function getCurrentUser() {
+        try {
+          var raw = localStorage.getItem(CUR_USER_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          return parsed && parsed.email ? parsed : null;
+        } catch (e) { return null; }
+      }
+      function setCurrentUser(userObj) {
+        try {
+          if (userObj) { localStorage.setItem(CUR_USER_KEY, JSON.stringify(userObj)); }
+          else { localStorage.removeItem(CUR_USER_KEY); }
+        } catch (e) {}
+      }
+      function getUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function saveUsers(users) {
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch (e) {}
+      }
+      function getHistory(email) {
+        if (!email) return [];
+        try { return JSON.parse(localStorage.getItem('radiobio.history.v2.' + email.toLowerCase()) || '[]'); } catch (e) { return []; }
+      }
+      function saveHistory(email, list) {
+        if (!email) return;
+        try { localStorage.setItem('radiobio.history.v2.' + email.toLowerCase(), JSON.stringify(list.slice(0, 30))); } catch (e) {}
+      }
+      function formatNow() {
+        var now = new Date();
+        var pad = function (x) { return String(x).padStart(2, '0'); };
+        return pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear() + ', ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+      }
+      function isValidGmail(email) {
+        return /^[a-z0-9._%+\-]+@gmail\.com$/i.test(email);
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+      function setAvatarEl(el, user) {
+        if (!el) return;
+        if (user && user.picture) {
+          el.innerHTML = '<img src="' + escapeHtml(user.picture) + '" alt="" referrerpolicy="no-referrer">';
+        } else {
+          var ch = ((user && (user.name || user.email)) || 'U').trim().charAt(0).toUpperCase();
+          el.textContent = ch;
+        }
+      }
+      function decodeJwtPayload(token) {
+        try {
+          var base64Url = token.split('.')[1];
+          var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+          var binStr = atob(base64);
+          var bytes = new Uint8Array(binStr.length);
+          for (var i = 0; i < binStr.length; i++) { bytes[i] = binStr.charCodeAt(i); }
+          var jsonStr = new TextDecoder('utf-8').decode(bytes);
+          return JSON.parse(jsonStr);
+        } catch (e) { return null; }
+      }
+
+      function fillAndSubmitForm(formEl, params) {
+        if (!formEl || !params) return;
+        Object.keys(params).forEach(function (k) {
+          var inp = formEl.querySelector('[name="' + k + '"]');
+          if (inp) inp.value = params[k];
+        });
+        formEl.submit();
+      }
+
+      function renderAuthAndHistory() {
+        var user = getCurrentUser();
+        if (user) {
+          var shortName = user.name || user.email.split('@')[0];
+          if (shortName.length > 16) shortName = shortName.slice(0, 15) + '…';
+          if (authBtnLabel) authBtnLabel.textContent = shortName;
+          if (authBtn) authBtn.title = 'Tài khoản: ' + user.email;
+          if (authUserIcon) authUserIcon.style.display = 'none';
+          if (authAvatar) {
+            setAvatarEl(authAvatar, user);
+            authAvatar.style.display = 'inline-grid';
+          }
+        } else {
+          if (authBtnLabel) authBtnLabel.textContent = 'Đăng nhập';
+          if (authBtn) authBtn.title = 'Đăng nhập bằng Gmail để lưu lịch sử';
+          if (authUserIcon) authUserIcon.style.display = '';
+          if (authAvatar) authAvatar.style.display = 'none';
+        }
+
+        if (!historyList) return;
+        if (!user) {
+          if (historyCount) historyCount.style.display = 'none';
+          if (clearHistoryBtn) clearHistoryBtn.style.display = 'none';
+          historyList.innerHTML =
+            '<div class="history-empty">' +
+              'Đăng nhập bằng Gmail để tự động lưu và xem lại các phép tính trước đó.<br>' +
+              '<button type="button" class="history-login-cta" id="historyLoginCta">Đăng nhập bằng Gmail</button>' +
+            '</div>';
+          var cta = d.getElementById('historyLoginCta');
+          if (cta) {
+            cta.addEventListener('click', function () {
+              closeHistory();
+              openAuthModal('login');
+            });
+          }
+          return;
+        }
+
+        var items = getHistory(user.email);
+        if (historyCount) {
+          historyCount.textContent = String(items.length);
+          historyCount.style.display = items.length ? 'inline-grid' : 'none';
+        }
+        if (clearHistoryBtn) clearHistoryBtn.style.display = items.length ? 'inline-block' : 'none';
+
+        if (!items.length) {
+          historyList.innerHTML = '<div class="history-empty">Chưa có phép tính nào được lưu cho <strong>' + escapeHtml(user.email) + '</strong>.<br>Hãy thực hiện tính toán ở một trong 4 mục bên trái.</div>';
+          return;
+        }
+
+        historyList.innerHTML = '';
+        items.forEach(function (it) {
+          var row = d.createElement('button');
+          row.type = 'button';
+          row.className = 'history-item';
+          row.innerHTML =
+            '<span class="hist-dot"></span>' +
+            '<span class="hist-text"><strong>' + escapeHtml(it.title) + '</strong> – ' + escapeHtml(it.time) + '</span>' +
+            '<span class="hist-arrow">›</span>';
+          row.addEventListener('click', function () {
+            closeHistory();
+            if (normalizePath(it.path) === normalizePath(window.location.pathname)) {
+              var curForm = d.querySelector('form[action="' + it.path + '"]');
+              if (curForm) { fillAndSubmitForm(curForm, it.params); return; }
+            }
+            try { sessionStorage.setItem(REPLAY_KEY, JSON.stringify(it)); } catch (e) {}
+            window.location.href = it.path;
+          });
+          historyList.appendChild(row);
+        });
+      }
+
+      function closeHistory() {
+        if (historyDropdown) historyDropdown.classList.remove('open');
+        if (historyBtn) historyBtn.setAttribute('aria-expanded', 'false');
+      }
+      function openAuthModal(mode) {
+        if (!authBackdrop) return;
+        var user = getCurrentUser();
+        if (user) {
+          if (authModalTitle) authModalTitle.textContent = 'Tài khoản của bạn';
+          if (authGuestView) authGuestView.style.display = 'none';
+          if (authUserView) authUserView.style.display = 'block';
+          setAvatarEl(accountAvatar, user);
+          if (accountName) accountName.textContent = user.name || user.email.split('@')[0];
+          if (accountEmail) accountEmail.textContent = user.email;
+          var cnt = getHistory(user.email).length;
+          var providerLabel = user.provider === 'google' ? 'Google OAuth' : 'Gmail';
+          if (accountMeta) accountMeta.textContent = providerLabel + ' · ' + cnt + ' phép tính đã lưu';
+        } else {
+          if (authModalTitle) authModalTitle.textContent = 'Đăng nhập bằng Gmail';
+          if (authGuestView) authGuestView.style.display = 'block';
+          if (authUserView) authUserView.style.display = 'none';
+          setAuthMode(mode || 'login');
+          if (authMsg) { authMsg.textContent = ''; authMsg.style.color = ''; }
+          setTimeout(function () { if (authEmailIn) authEmailIn.focus(); }, 60);
+        }
+        authBackdrop.classList.add('open');
+        authBackdrop.setAttribute('aria-hidden', 'false');
+      }
+      function closeAuthModal() {
+        if (!authBackdrop) return;
+        authBackdrop.classList.remove('open');
+        authBackdrop.setAttribute('aria-hidden', 'true');
+      }
+      function setAuthMode(mode) {
+        authMode = mode;
+        authTabs.forEach(function (tb) { tb.classList.toggle('active', tb.getAttribute('data-auth-mode') === mode); });
+        if (authNameWrap) authNameWrap.style.display = mode === 'register' ? 'block' : 'none';
+        if (authPassIn) authPassIn.setAttribute('autocomplete', mode === 'register' ? 'new-password' : 'current-password');
+        if (authSubmitBtn) authSubmitBtn.textContent = mode === 'register' ? 'Tạo tài khoản Gmail' : 'Đăng nhập bằng Gmail';
+        if (authMsg) { authMsg.textContent = ''; authMsg.style.color = ''; }
+      }
+
+      authTabs.forEach(function (tb) {
+        tb.addEventListener('click', function () { setAuthMode(tb.getAttribute('data-auth-mode')); });
+      });
+      if (authBtn) {
+        authBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeHistory();
+          openAuthModal('login');
+        });
+      }
+      if (authClose) authClose.addEventListener('click', closeAuthModal);
+      if (authBackdrop) {
+        authBackdrop.addEventListener('click', function (e) { if (e.target === authBackdrop) closeAuthModal(); });
+      }
+      if (authLogoutBtn) {
+        authLogoutBtn.addEventListener('click', function () {
+          setCurrentUser(null);
+          closeAuthModal();
+          renderAuthAndHistory();
+        });
+      }
+      if (authForm) {
+        authForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = (authEmailIn.value || '').trim().toLowerCase();
+          var name = authNameIn ? (authNameIn.value || '').trim() : '';
+          var p = (authPassIn.value || '').trim();
+          if (!isValidGmail(email)) {
+            authMsg.style.color = 'var(--err-text)';
+            authMsg.textContent = 'Vui lòng nhập đúng địa chỉ Gmail (ví dụ: tenban@gmail.com).';
+            return;
+          }
+          if (p.length < 4) {
+            authMsg.style.color = 'var(--err-text)';
+            authMsg.textContent = 'Mật khẩu cần tối thiểu 4 ký tự.';
+            return;
+          }
+          var users = getUsers();
+          if (authMode === 'register') {
+            if (users[email]) {
+              authMsg.style.color = 'var(--err-text)';
+              authMsg.textContent = 'Gmail này đã có tài khoản. Hãy chuyển sang tab Đăng nhập.';
+              return;
+            }
+            var displayName = name || email.split('@')[0];
+            users[email] = { pass: p, name: displayName, provider: 'gmail' };
+            saveUsers(users);
+            setCurrentUser({ email: email, name: displayName, provider: 'gmail' });
+            authForm.reset();
+            closeAuthModal();
+            renderAuthAndHistory();
+          } else {
+            if (!users[email]) {
+              authMsg.style.color = 'var(--err-text)';
+              authMsg.textContent = 'Gmail chưa đăng ký. Hãy bấm tab "Tạo tài khoản" để tạo nhanh.';
+              return;
+            }
+            if (users[email].pass !== p) {
+              authMsg.style.color = 'var(--err-text)';
+              authMsg.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+              return;
+            }
+            setCurrentUser({ email: email, name: users[email].name || email.split('@')[0], provider: 'gmail' });
+            authForm.reset();
+            closeAuthModal();
+            renderAuthAndHistory();
+          }
+        });
+      }
+
+      /* Khởi tạo Google Identity Services (khi đã cấu hình GOOGLE_CLIENT_ID trên Render) */
+      var gClientId = authBackdrop ? (authBackdrop.getAttribute('data-google-client-id') || '').trim() : '';
+      if (gClientId) {
+        function initGoogleSignIn() {
+          if (!window.google || !window.google.accounts || !window.google.accounts.id) return false;
+          var btnWrap = d.getElementById('gSignInBtn');
+          if (!btnWrap || btnWrap.getAttribute('data-rendered') === '1') return true;
+          window.google.accounts.id.initialize({
+            client_id: gClientId,
+            callback: function (resp) {
+              var payload = resp && resp.credential ? decodeJwtPayload(resp.credential) : null;
+              if (payload && payload.email) {
+                setCurrentUser({
+                  email: payload.email.toLowerCase(),
+                  name: payload.name || payload.email.split('@')[0],
+                  picture: payload.picture || '',
+                  provider: 'google'
+                });
+                closeAuthModal();
+                renderAuthAndHistory();
+              }
+            }
+          });
+          window.google.accounts.id.renderButton(btnWrap, {
+            theme: 'outline',
+            size: 'large',
+            text: 'signin_with',
+            shape: 'rectangular',
+            locale: 'vi',
+            width: 310
+          });
+          btnWrap.setAttribute('data-rendered', '1');
+          return true;
+        }
+        if (!initGoogleSignIn()) {
+          window.addEventListener('load', initGoogleSignIn);
+          var gTries = 0;
+          var gTimer = setInterval(function () {
+            gTries += 1;
+            if (initGoogleSignIn() || gTries > 25) clearInterval(gTimer);
+          }, 300);
+        }
+      }
+
+      if (historyBtn && historyDropdown) {
+        historyBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isOpen = historyDropdown.classList.toggle('open');
+          historyBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (isOpen) renderAuthAndHistory();
+        });
+        d.addEventListener('click', function (e) {
+          if (historyDropdown.classList.contains('open') && !historyDropdown.contains(e.target) && !historyBtn.contains(e.target)) {
+            closeHistory();
+          }
+        });
+      }
+      d.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAuthModal();
+          closeHistory();
+        }
+      });
+      if (clearHistoryBtn) {
+        clearHistoryBtn.addEventListener('click', function () {
+          var user = getCurrentUser();
+          if (!user) return;
+          saveHistory(user.email, []);
+          renderAuthAndHistory();
+        });
+      }
+
+      /* Tự động lưu lịch sử khi bấm Tính toán trên các trang module */
+      d.querySelectorAll('form[action^="/module"]').forEach(function (f) {
+        f.addEventListener('submit', function () {
+          var user = getCurrentUser();
+          if (!user) return;
+          var actionPath = f.getAttribute('action');
+          var title = MODULE_NAMES[actionPath] || 'Phép tính BED';
+          var params = {};
+          f.querySelectorAll('input[name], select[name], textarea[name]').forEach(function (inp) {
+            params[inp.name] = inp.value;
+          });
+          var list = getHistory(user.email);
+          list.unshift({ path: actionPath, title: title, time: formatNow(), params: params });
+          saveHistory(user.email, list);
+        });
+      });
+
+      /* Tự điền & tính lại khi bấm chọn một mục từ Lịch sử tính toán */
+      try {
+        var replayRaw = sessionStorage.getItem(REPLAY_KEY);
+        if (replayRaw) {
+          var replay = JSON.parse(replayRaw);
+          if (replay && normalizePath(replay.path) === normalizePath(window.location.pathname)) {
+            sessionStorage.removeItem(REPLAY_KEY);
+            var targetForm = d.querySelector('form[action="' + replay.path + '"]');
+            if (targetForm && replay.params) {
+              fillAndSubmitForm(targetForm, replay.params);
+            }
+          }
+        }
+      } catch (e) {}
+
+      renderAuthAndHistory();
     })();
   </script>
 </body>
