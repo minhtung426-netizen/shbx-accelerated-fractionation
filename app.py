@@ -1144,6 +1144,17 @@ BASE_HTML = """
       margin-top: 4px;
       line-height: 1.5;
     }
+    .shared-regimen-vals .math-sym {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08em;
+      font-weight: 500;
+    }
+    .shared-regimen-vals .math-sep {
+      margin: 0 7px;
+      color: var(--muted);
+      font-weight: 700;
+    }
     .shared-module-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3163,10 +3174,14 @@ BASE_HTML = """
           var totD = +(reg.n * reg.d).toFixed(2);
           var valsEl = d.getElementById('sharedRegimenVals');
           if (valsEl) {
-            valsEl.innerHTML = '$D = ' + totD + '\\text{ Gy} \\;\\cdot\\; n = ' + reg.n + ' \\;\\cdot\\; d = ' + reg.d + '\\text{ Gy} \\;\\cdot\\; \\alpha/\\beta = ' + reg.ab_tumor + '\\text{ Gy}$';
-            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-              window.MathJax.typesetPromise([valsEl]).catch(function () {});
-            }
+            valsEl.innerHTML =
+              '<span class="math-sym">D</span> = ' + totD + ' Gy' +
+              '<span class="math-sep">·</span>' +
+              '<span class="math-sym">n</span> = ' + reg.n +
+              '<span class="math-sep">·</span>' +
+              '<span class="math-sym">d</span> = ' + reg.d + ' Gy' +
+              '<span class="math-sep">·</span>' +
+              '<span class="math-sym">α/β</span> = ' + reg.ab_tumor + ' Gy';
           }
         }
         refreshSharedSummary();
@@ -3347,7 +3362,7 @@ def home():
 
 @app.route("/references")
 def references():
-    content = """
+    content = r"""
     <div class="card-header">
       <h2>Công thức, Tham số & Tài liệu</h2>
       <p class="subtitle">Chuẩn hóa ký hiệu theo bài giảng trên lớp, Hall & Giaccia và Basic Clinical Radiobiology</p>
@@ -3408,7 +3423,7 @@ def references():
     <div class="formula-box">
       <h4>Tài liệu tiêu biểu</h4>
       <ul>
-        <li>Slide bài giảng & ghi chép môn Sinh học Bức xạ (Chương 6: Mô hình tuyến tính bậc hai; Chương 7: Thời gian, liều, phân liều trong xạ trị).</li>
+        <li>Slide bài giảng & ghi chép môn Sinh học Bức xạ (Chương 6: Mô hình tuyến tính bậc hai và Chương 7: Thời gian, liều, phân liều trong xạ trị).</li>
         <li>Hall EJ, Giaccia AJ — <em>Radiobiology for the Radiologist</em> (Chương 3 & Chương 23).</li>
         <li>Joiner MC, van der Kogel AJ — <em>Basic Clinical Radiobiology</em> (Chương 9–12 & Chương 16).</li>
       </ul>
