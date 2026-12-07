@@ -1016,14 +1016,269 @@ BASE_HTML = """
     }
     .nobr { white-space: nowrap; }
     .mini-eq {
-      margin-top: 10px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      margin-top: 12px;
+      padding: 14px 16px;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
+      font-size: 13px;
+      overflow: visible;
+    }
+    .mini-eq mjx-container {
+      margin: 0 !important;
+      max-width: 100%;
+      overflow: visible !important;
+    }
+    @media (max-width: 640px) {
+      .mini-eq { font-size: 11.5px; overflow-x: auto; justify-content: flex-start; }
+    }
+
+    /* ============ VALIDATION, SHARED DATASET & REPORT EXPORT ============ */
+    .field input.input-invalid {
+      border-color: var(--err-border) !important;
+      background: var(--err-bg) !important;
+      box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.14);
+    }
+    .field-error {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      color: var(--err-text);
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+    .form-error-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
       font-size: 13.5px;
-      overflow-x: auto;
+      font-weight: 700;
+    }
+    .form-error-banner.show { display: flex; }
+    .form-error-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--err-border);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+      flex: none;
+    }
+    .btn-primary.btn-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(0.15);
+    }
+
+    .shared-regimen-card {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .shared-regimen-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      color: #0f8a5f;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    [data-theme="dark"] .shared-regimen-pill { color: #6ee7b7; }
+    .shared-regimen-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      background: rgba(16, 185, 129, 0.08);
+      margin-bottom: 14px;
+    }
+    .shared-check-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .shared-check-ico svg { width: 16px; height: 16px; }
+    .shared-regimen-title { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+    .shared-regimen-vals {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .shared-module-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 780px) {
+      .shared-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .shared-mod-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 13px 10px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .shared-mod-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px -12px rgba(47, 91, 255, 0.45);
+    }
+    .shared-mod-btn.is-current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .shared-mod-btn svg { width: 20px; height: 20px; color: var(--primary); }
+
+    .report-export-box {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .report-export-label {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .report-export-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-export {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 0;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-export:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-export svg { width: 16px; height: 16px; }
+    .btn-export-pdf { background: #dc2626; }
+    .btn-export-csv { background: #16a34a; }
+    .btn-export-print { background: #1e293b; }
+    .kpi-label .var-paren {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 700;
+      margin-left: 3px;
+      white-space: nowrap;
+    }
+    .kpi-label .var-paren em { font-style: italic; }
+    .kpi-label .var-paren sub { font-size: 0.72em; margin-right: 1px; }
+
+    .tissue-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .tissue-selector-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tissue-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tissue-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tissue-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .tissue-pill.active {
+      background: var(--grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px -8px rgba(47, 91, 255, 0.55);
+    }
+    .tissue-grid-single {
+      display: grid;
+      grid-template-columns: minmax(0, 560px);
+      gap: 16px;
+    }
+    .tissue-panel.is-hidden { display: none !important; }
+
+
+    @media print {
+      .institution-header, .sidebar-shell, .hero, .progress, .auth-backdrop,
+      form, .shared-regimen-card, .report-export-box, footer { display: none !important; }
+      .workspace { display: block !important; padding: 0 !important; margin: 0 !important; }
+      .container, .card { box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .chart-canvas-wrap { height: 280px !important; }
     }
     .note, .error-box {
       position: relative;
@@ -2365,7 +2620,34 @@ BASE_HTML = """
                   apiPost('/api/history/sync', { items: localHist }).catch(function () {});
                 }
               }
-              renderAuthAndHistory();
+              /* ============ CHỌN MÔ TÍNH TOÁN (BED CÓ TÁI SINH) ============ */
+      var tissueInput = d.getElementById('tissueModeInput');
+      var tissueGrid = d.getElementById('tissuePanelsGrid');
+      var tissuePills = d.querySelectorAll('.tissue-pill');
+      if (tissueInput && tissueGrid && tissuePills.length) {
+        function applyTissueMode(mode) {
+          tissueInput.value = mode;
+          tissuePills.forEach(function (p) { p.classList.toggle('active', p.getAttribute('data-tissue') === mode); });
+          var panels = tissueGrid.querySelectorAll('.tissue-panel');
+          if (mode === 'all') {
+            tissueGrid.className = 'grid-3';
+            panels.forEach(function (pn) { pn.classList.remove('is-hidden'); });
+          } else {
+            tissueGrid.className = 'tissue-grid-single';
+            panels.forEach(function (pn) {
+              pn.classList.toggle('is-hidden', pn.getAttribute('data-tissue-panel') !== mode);
+            });
+          }
+        }
+        tissuePills.forEach(function (p) {
+          p.addEventListener('click', function () {
+            applyTissueMode(p.getAttribute('data-tissue') || 'tumor');
+          });
+        });
+        applyTissueMode(tissueInput.value || 'tumor');
+      }
+
+      renderAuthAndHistory();
             } else {
               var localCur = getCurrentUser();
               var localUsers = getUsers();
@@ -2665,6 +2947,303 @@ BASE_HTML = """
         }
       } catch (e) {}
 
+      /* ============ KIỂM TRA SỐ DƯƠNG / NGUYÊN DƯƠNG TRỰC TIẾP ============ */
+      var INT_FIELDS = { n: 'Số phân liều', n1: 'Số phân liều gốc', n_p: 'Số phân liều kế hoạch', n_e: 'Số phân liều đã xạ sai' };
+      var POS_FIELDS = {
+        d: 'Liều mỗi phân liều', d1: 'Liều mỗi phân liều gốc', d2: 'Liều mỗi phân liều mới',
+        d_p: 'Liều kế hoạch', d_e: 'Liều đã xạ sai',
+        ab: 'Tỷ số α/β', ab_tumor: 'Tỷ số α/β Mô bướu', ab_early: 'Tỷ số α/β Mô lành đáp ứng sớm', ab_late: 'Tỷ số α/β Mô lành đáp ứng muộn',
+        t_ab: 'Tỷ số α/β Mô bướu', e_ab: 'Tỷ số α/β Mô lành sớm', l_ab: 'Tỷ số α/β Mô lành muộn',
+        total_time: 'Tổng thời gian điều trị T'
+      };
+      var OPT_POS_FIELDS = { d_total: 'Tổng liều đối chiếu' };
+
+      d.querySelectorAll('form[action^="/module"]').forEach(function (modForm) {
+        var submitBtn = modForm.querySelector('button[type="submit"]');
+        var banner = modForm.querySelector('.form-error-banner');
+        if (!banner) {
+          banner = d.createElement('div');
+          banner.className = 'form-error-banner';
+          banner.setAttribute('role', 'alert');
+          banner.innerHTML = '<span class="form-error-dot">!</span><span>Vui lòng kiểm tra lại các thông số đầu vào.</span>';
+          modForm.appendChild(banner);
+        }
+
+        function validateInput(inp) {
+          if (inp.offsetParent === null) {
+            inp.classList.remove('input-invalid');
+            var hw = inp.closest('.field') || inp.parentElement;
+            var he = hw ? hw.querySelector('.field-error') : null;
+            if (he) he.remove();
+            return true;
+          }
+          var name = inp.name;
+          var rule = inp.getAttribute('data-validate');
+          if (!rule) {
+            if (INT_FIELDS[name]) rule = 'pos-int';
+            else if (POS_FIELDS[name]) rule = 'pos-num';
+            else if (OPT_POS_FIELDS[name]) rule = 'pos-num-opt';
+            else if (/_(tk|k|dp)$/.test(name)) rule = 'non-neg';
+            else return true;
+          }
+          var label = inp.getAttribute('data-label') || INT_FIELDS[name] || POS_FIELDS[name] || OPT_POS_FIELDS[name] || 'Giá trị';
+          var raw = String(inp.value || '').trim();
+          var err = '';
+          if (rule === 'pos-num-opt' && raw === '') {
+            err = '';
+          } else {
+            var num = Number(raw);
+            if (raw === '' || isNaN(num)) {
+              err = label + ' không được để trống và phải là số hợp lệ.';
+            } else if (rule === 'pos-int') {
+              if (num <= 0 || !Number.isInteger(num)) {
+                err = label + ' phải là số nguyên dương.';
+              }
+            } else if (rule === 'non-neg') {
+              if (num < 0) {
+                err = label + ' không được là số âm (≥ 0).';
+              }
+            } else if (num <= 0) {
+              err = label + ' phải là số dương (> 0).';
+            }
+          }
+
+          var wrap = inp.closest('.field') || inp.parentElement;
+          var errEl = wrap ? wrap.querySelector('.field-error') : null;
+          if (err) {
+            inp.classList.add('input-invalid');
+            if (!errEl && wrap) {
+              errEl = d.createElement('div');
+              errEl.className = 'field-error';
+              wrap.appendChild(errEl);
+            }
+            if (errEl) errEl.textContent = '⚠ ' + err;
+            return false;
+          } else {
+            inp.classList.remove('input-invalid');
+            if (errEl) errEl.remove();
+            return true;
+          }
+        }
+
+        function validateAll() {
+          var ok = true;
+          modForm.querySelectorAll('input[type="number"]').forEach(function (inp) {
+            if (!validateInput(inp)) ok = false;
+          });
+          if (banner) banner.classList.toggle('show', !ok);
+          if (submitBtn) submitBtn.classList.toggle('btn-disabled', !ok);
+          return ok;
+        }
+
+        modForm.querySelectorAll('input[type="number"]').forEach(function (inp) {
+          inp.addEventListener('input', validateAll);
+          inp.addEventListener('blur', validateAll);
+        });
+        modForm.addEventListener('submit', function (e) {
+          if (!validateAll()) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (submitBtn) submitBtn.classList.remove('loading');
+            var firstBad = modForm.querySelector('.input-invalid');
+            if (firstBad) firstBad.focus();
+          }
+        }, true);
+      });
+
+      /* ============ DÙNG CHUNG BỘ DỮ LIỆU LIÊN KẾT 4 MODULE ============ */
+      var SHARED_KEY = 'radiobio.sharedRegimen.v1';
+      var curPath = normalizePath(window.location.pathname);
+      var modFormEl = d.querySelector('form[action^="/module"]');
+
+      if (window.location.search.indexOf('reset=1') !== -1) {
+        try { localStorage.removeItem(SHARED_KEY); } catch (e) {}
+      }
+
+      function readSharedRegimen() {
+        try { return JSON.parse(localStorage.getItem(SHARED_KEY) || 'null'); } catch (e) { return null; }
+      }
+      function writeSharedRegimen(obj) {
+        try { localStorage.setItem(SHARED_KEY, JSON.stringify(obj)); } catch (e) {}
+      }
+      function extractRegimenFromForm(formEl) {
+        var existing = readSharedRegimen() || { n: 30, d: 2, ab_tumor: 10, ab_early: 10, ab_late: 3 };
+        if (!formEl) return existing;
+        var val = function (name) {
+          var el = formEl.querySelector('[name="' + name + '"]');
+          if (!el || el.value === '') return null;
+          var num = Number(el.value);
+          return (!isNaN(num) && num > 0) ? num : null;
+        };
+        var nVal = val('n') || val('n1') || val('n_p') || existing.n;
+        var dVal = val('d') || val('d1') || val('d_p') || existing.d;
+        var abT = val('ab_tumor') || val('t_ab') || val('ab') || existing.ab_tumor;
+        var abE = val('ab_early') || val('e_ab') || existing.ab_early;
+        var abL = val('ab_late') || val('l_ab') || existing.ab_late;
+        return { n: nVal, d: dVal, ab_tumor: abT, ab_early: abE, ab_late: abL };
+      }
+
+      if (modFormEl) {
+        /* Khi mở từ liên kết dùng chung dữ liệu, tự điền thông số vào form */
+        try {
+          var applyFlag = sessionStorage.getItem('radiobio.applyShared.v1');
+          if (applyFlag === '1') {
+            sessionStorage.removeItem('radiobio.applyShared.v1');
+            var sh = readSharedRegimen();
+            if (sh) {
+              var setIf = function (name, v) {
+                var el = modFormEl.querySelector('[name="' + name + '"]');
+                if (el && v !== null && v !== undefined) el.value = v;
+              };
+              if (curPath === '/module1') {
+                setIf('n', sh.n); setIf('d', sh.d); setIf('d_total', +(sh.n * sh.d).toFixed(2));
+                setIf('ab_tumor', sh.ab_tumor); setIf('ab_early', sh.ab_early); setIf('ab_late', sh.ab_late);
+              } else if (curPath === '/module2') {
+                setIf('n', sh.n); setIf('d', sh.d);
+                setIf('t_ab', sh.ab_tumor); setIf('e_ab', sh.ab_early); setIf('l_ab', sh.ab_late);
+              } else if (curPath === '/module3') {
+                setIf('n1', sh.n); setIf('d1', sh.d); setIf('ab', sh.ab_tumor);
+              } else if (curPath === '/module4') {
+                setIf('n_p', sh.n); setIf('d_p', sh.d); setIf('ab', sh.ab_tumor);
+              }
+            }
+          }
+        } catch (e) {}
+
+        var sharedCard = d.createElement('div');
+        sharedCard.className = 'shared-regimen-card';
+        sharedCard.innerHTML =
+          '<div class="shared-regimen-pill">Dùng chung bộ dữ liệu</div>' +
+          '<div class="shared-regimen-summary">' +
+            '<span class="shared-check-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+            '<div>' +
+              '<div class="shared-regimen-title">Bộ dữ liệu phác đồ hiện tại</div>' +
+              '<div class="shared-regimen-vals" id="sharedRegimenVals"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="shared-module-grid">' +
+            '<button type="button" class="shared-mod-btn' + (curPath === '/module1' ? ' is-current' : '') + '" data-target="/module1">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M12 10v8M8 14h8"/></svg>' +
+              '<span>BED cơ bản</span>' +
+            '</button>' +
+            '<button type="button" class="shared-mod-btn' + (curPath === '/module2' ? ' is-current' : '') + '" data-target="/module2">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>' +
+              '<span>BED có tái tăng sinh</span>' +
+            '</button>' +
+            '<button type="button" class="shared-mod-btn' + (curPath === '/module3' ? ' is-current' : '') + '" data-target="/module3">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>' +
+              '<span>Quy đổi phác đồ</span>' +
+            '</button>' +
+            '<button type="button" class="shared-mod-btn' + (curPath === '/module4' ? ' is-current' : '') + '" data-target="/module4">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' +
+              '<span>Hiệu chỉnh sai lệch</span>' +
+            '</button>' +
+          '</div>';
+
+        var resultSec = d.querySelector('.result-section');
+        if (resultSec) {
+          resultSec.appendChild(sharedCard);
+        } else {
+          modFormEl.insertAdjacentElement('afterend', sharedCard);
+        }
+
+        function refreshSharedSummary() {
+          var reg = extractRegimenFromForm(modFormEl);
+          writeSharedRegimen(reg);
+          var totD = +(reg.n * reg.d).toFixed(2);
+          var valsEl = d.getElementById('sharedRegimenVals');
+          if (valsEl) {
+            valsEl.textContent = 'D = ' + totD + ' Gy  •  n = ' + reg.n + '  •  d = ' + reg.d + ' Gy  •  α/β = ' + reg.ab_tumor + ' Gy';
+          }
+        }
+        refreshSharedSummary();
+        modFormEl.querySelectorAll('input[type="number"]').forEach(function (inp) {
+          inp.addEventListener('input', refreshSharedSummary);
+        });
+        sharedCard.querySelectorAll('.shared-mod-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            refreshSharedSummary();
+            var tgt = btn.getAttribute('data-target');
+            if (tgt && tgt !== curPath) {
+              try { sessionStorage.setItem('radiobio.applyShared.v1', '1'); } catch (e) {}
+              window.location.href = tgt;
+            }
+          });
+        });
+      }
+
+      /* ============ XUẤT BẢNG BÁO CÁO (PDF / CSV / IN BÁO CÁO) ============ */
+      var resSection = d.querySelector('.result-section');
+      if (resSection) {
+        var exportBox = d.createElement('div');
+        exportBox.className = 'report-export-box';
+        exportBox.innerHTML =
+          '<span class="report-export-label">Xuất bảng báo cáo</span>' +
+          '<div class="report-export-actions">' +
+            '<button type="button" class="btn-export btn-export-pdf" id="exportPdfBtn">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>' +
+              'Tải PDF' +
+            '</button>' +
+            '<button type="button" class="btn-export btn-export-csv" id="exportCsvBtn">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>' +
+              'Xuất CSV' +
+            '</button>' +
+            '<button type="button" class="btn-export btn-export-print" id="exportPrintBtn">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>' +
+              'In báo cáo' +
+            '</button>' +
+          '</div>';
+        resSection.appendChild(exportBox);
+
+        var pdfBtn = d.getElementById('exportPdfBtn');
+        var printBtn = d.getElementById('exportPrintBtn');
+        var csvBtn = d.getElementById('exportCsvBtn');
+        if (pdfBtn) pdfBtn.addEventListener('click', function () { window.print(); });
+        if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+        if (csvBtn) {
+          csvBtn.addEventListener('click', function () {
+            var rows = [];
+            var h2 = d.querySelector('.card-header h2');
+            rows.push(['Báo cáo tính toán', h2 ? h2.textContent.trim() : 'BED Calculator']);
+            rows.push(['Thời gian xuất', formatNow()]);
+            rows.push([]);
+            if (modFormEl) {
+              rows.push(['Thông số đầu vào', 'Giá trị']);
+              modFormEl.querySelectorAll('.field').forEach(function (fld) {
+                var lb = fld.querySelector('label');
+                var ip = fld.querySelector('input');
+                if (lb && ip) rows.push([lb.textContent.replace(/\\s+/g, ' ').trim(), ip.value]);
+              });
+              rows.push([]);
+            }
+            var tbl = resSection.querySelector('table');
+            if (tbl) {
+              tbl.querySelectorAll('tr').forEach(function (tr) {
+                var cells = [];
+                tr.querySelectorAll('th, td').forEach(function (cell) {
+                  cells.push(cell.textContent.replace(/\\s+/g, ' ').trim());
+                });
+                if (cells.length) rows.push(cells);
+              });
+            }
+            var csv = '\\uFEFF' + rows.map(function (r) {
+              return r.map(function (v) {
+                var s = String(v === undefined || v === null ? '' : v).replace(/"/g, '""');
+                return '"' + s + '"';
+              }).join(',');
+            }).join('\\r\\n');
+            var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            var a = d.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            var slug = curPath.replace(/[^a-z0-9]/gi, '') || 'baocao';
+            a.download = 'bao-cao-' + slug + '.csv';
+            d.body.appendChild(a);
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+          });
+        }
+      }
+
       renderAuthAndHistory();
       syncSessionWithServer();
     })();
@@ -2840,13 +3419,18 @@ def module1():
 
     if request.method == "POST":
         try:
-            n = int(request.form["n"])
+            raw_n = request.form.get("n", "").strip()
+            if not raw_n or float(raw_n) <= 0 or not float(raw_n).is_integer():
+                raise ValueError("Số phân liều (n) phải là số nguyên dương.")
+            n = int(float(raw_n))
             d = float(request.form["d"])
             ab_tumor = float(request.form["ab_tumor"])
             ab_early = float(request.form["ab_early"])
             ab_late = float(request.form["ab_late"])
             raw_d_total = request.form.get("d_total", "").strip()
             d_total_in = float(raw_d_total) if raw_d_total else n * d
+            if d <= 0 or ab_tumor <= 0 or ab_early <= 0 or ab_late <= 0 or d_total_in <= 0:
+                raise ValueError("Tất cả thông số đầu vào phải là số dương (> 0).")
             res = calc_bed_no_repop(n, d, ab_tumor, ab_early, ab_late, d_total_in)
         except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
@@ -2860,7 +3444,7 @@ def module1():
             warn_html = f'<div class="note"><strong>Lưu ý kiểm tra $D = n \\times d$:</strong> {res["consistency_warning"]}</div>'
 
         detail_html = f"""
-        <div class="result-section">
+        <div class="result-section" data-report-title="BED khong tai sinh">
           {warn_html}
           <div class="kpi-grid">
             <div class="kpi">
@@ -2886,50 +3470,46 @@ def module1():
               <th>Đối tượng / Endpoint</th>
               <th>$\\alpha/\\beta$ (Gy)</th>
               <th>$\\text{{BED}} = n \\times d\\left(1 + \\dfrac{{d}}{{\\alpha/\\beta}}\\right)$</th>
-              <th>$\\text{{EQD2}}$ (Gy)</th>
             </tr>
             <tr>
               <td>Mô bướu (Tumor)</td>
               <td>{res['tumor']['alpha_beta']:g}</td>
               <td><strong>{res['tumor']['bed']:.4f} Gy</strong></td>
-              <td><strong>{res['tumor']['eqd2']:.4f} Gy</strong></td>
             </tr>
             <tr>
               <td>Mô lành đáp ứng sớm (niêm mạc, da)</td>
               <td>{res['early']['alpha_beta']:g}</td>
               <td><strong>{res['early']['bed']:.4f} Gy</strong></td>
-              <td><strong>{res['early']['eqd2']:.4f} Gy</strong></td>
             </tr>
             <tr>
               <td>Mô lành đáp ứng muộn (tủy sống, xương)</td>
               <td>{res['late']['alpha_beta']:g}</td>
               <td><strong>{res['late']['bed']:.4f} Gy</strong></td>
-              <td><strong>{res['late']['eqd2']:.4f} Gy</strong></td>
             </tr>
           </table>
 
           <div class="formula-box">
-            <h4>Chi tiết thay số</h4>
+            <h4>Quá trình tính toán</h4>
             <ul>
               <li>
                 <strong>Mô bướu ($\\alpha/\\beta = {res['tumor']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
-                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['tumor']['alpha_beta']:g}}}\\right) = {res['tumor']['bed']:.4f}\\text{{ Gy}} \\quad ; \\quad \\text{{EQD2}} = {res['dose_total']:g} \\times \\dfrac{{{d:g} + {res['tumor']['alpha_beta']:g}}}{{2 + {res['tumor']['alpha_beta']:g}}} = {res['tumor']['eqd2']:.4f}\\text{{ Gy}}$</span>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['tumor']['alpha_beta']:g}}}\\right) = {res['tumor']['bed']:.4f}\\text{{ Gy}}$</span>
               </li>
               <li>
                 <strong>Mô lành đáp ứng sớm ($\\alpha/\\beta = {res['early']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
-                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['early']['alpha_beta']:g}}}\\right) = {res['early']['bed']:.4f}\\text{{ Gy}} \\quad ; \\quad \\text{{EQD2}} = {res['dose_total']:g} \\times \\dfrac{{{d:g} + {res['early']['alpha_beta']:g}}}{{2 + {res['early']['alpha_beta']:g}}} = {res['early']['eqd2']:.4f}\\text{{ Gy}}$</span>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['early']['alpha_beta']:g}}}\\right) = {res['early']['bed']:.4f}\\text{{ Gy}}$</span>
               </li>
               <li>
                 <strong>Mô lành đáp ứng muộn ($\\alpha/\\beta = {res['late']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
-                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['late']['alpha_beta']:g}}}\\right) = {res['late']['bed']:.4f}\\text{{ Gy}} \\quad ; \\quad \\text{{EQD2}} = {res['dose_total']:g} \\times \\dfrac{{{d:g} + {res['late']['alpha_beta']:g}}}{{2 + {res['late']['alpha_beta']:g}}} = {res['late']['eqd2']:.4f}\\text{{ Gy}}$</span>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['late']['alpha_beta']:g}}}\\right) = {res['late']['bed']:.4f}\\text{{ Gy}}$</span>
               </li>
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 1: Cột nhóm so sánh BED & EQD2 -->
+          <!-- ĐỒ THỊ: Cột so sánh BED giữa các nhóm mô -->
           <div class="chart-box">
-            <h4>Biểu đồ cột nhóm: So sánh BED và EQD2 giữa các nhóm mô</h4>
-            <p class="chart-sub">Cùng tổng liều vật lý D = {res['dose_total']:.2f} Gy nhưng mô đáp ứng muộn (α/β nhỏ) có BED chênh lệch rõ so với EQD2.</p>
+            <h4>Biểu đồ cột: So sánh BED giữa các nhóm mô</h4>
+            <p class="chart-sub">Cùng tổng liều vật lý D = {res['dose_total']:.2f} Gy nhưng mô đáp ứng muộn (α/β nhỏ) có giá trị BED cao hơn rõ rệt so với mô bướu và mô lành đáp ứng sớm.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM1"></canvas>
             </div>
@@ -2947,18 +3527,11 @@ def module1():
                           {{
                               label: 'BED (Gy)',
                               data: [{res['tumor']['bed']:.4f}, {res['early']['bed']:.4f}, {res['late']['bed']:.4f}],
-                              backgroundColor: 'rgba(47, 91, 255, 0.82)',
+                              backgroundColor: 'rgba(47, 91, 255, 0.84)',
                               borderColor: '#2f5bff',
                               borderWidth: 1.5,
-                              borderRadius: 8
-                          }},
-                          {{
-                              label: 'EQD2 (Gy)',
-                              data: [{res['tumor']['eqd2']:.4f}, {res['early']['eqd2']:.4f}, {res['late']['eqd2']:.4f}],
-                              backgroundColor: 'rgba(6, 182, 212, 0.78)',
-                              borderColor: '#06b6d4',
-                              borderWidth: 1.5,
-                              borderRadius: 8
+                              borderRadius: 8,
+                              maxBarThickness: 78
                           }}
                       ]
                   }},
@@ -2970,7 +3543,7 @@ def module1():
                           tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Gy'; }} }} }}
                       }},
                       scales: {{
-                          y: {{ beginAtZero: true, title: {{ display: true, text: 'Liều (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
+                          y: {{ beginAtZero: true, title: {{ display: true, text: 'BED (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
                           x: {{ grid: {{ display: false }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }}
                       }}
                   }}
@@ -2986,29 +3559,30 @@ def module1():
 
     content = f"""
     <div class="card-header">
-      <h2>Module 1: BED cho mô lành và mô bướu không tính đến tái sinh</h2>
+      <h2>BED cho mô lành và mô bướu không tính đến tái sinh</h2>
       <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{ phân liều}}$ <span class="nobr">($d = 2\\text{{ Gy}}$),</span> $\\alpha/\\beta = 10\\text{{ Gy}}$ (bướu, đáp ứng sớm) và $3\\text{{ Gy}}$ (đáp ứng muộn)</p>
     </div>
 
-    <form method="post" action="/module1">
+    <form method="post" action="/module1" novalidate>
       <div class="grid-2">
         <div class="sub-panel">
           <h4>Thông số phác đồ xạ trị</h4>
-          <div class="field"><label>Số phân liều ($n$):</label><input type="number" name="n" value="{n}" required></div>
-          <div class="field"><label>Liều mỗi phân liều $d$ (Gy):</label><input type="number" step="any" name="d" value="{d}" required></div>
-          <div class="field"><label>Tổng liều đối chiếu $D$ (Gy, tùy chọn):</label><input type="number" step="any" name="d_total" value="{d_total_in}"></div>
+          <div class="field"><label>Số phân liều ($n$):</label><input type="number" name="n" value="{n}" min="1" step="1" data-validate="pos-int" data-label="Số phân liều" required></div>
+          <div class="field"><label>Liều mỗi phân liều $d$ (Gy):</label><input type="number" step="any" name="d" value="{d}" min="0.01" data-validate="pos-num" data-label="Liều mỗi phân liều" required></div>
+          <div class="field"><label>Tổng liều đối chiếu $D$ (Gy, tùy chọn):</label><input type="number" step="any" name="d_total" value="{d_total_in}" min="0.01" data-validate="pos-num-opt" data-label="Tổng liều đối chiếu"></div>
         </div>
         <div class="sub-panel">
           <h4>Tỷ số $\\alpha/\\beta$ theo từng nhóm mô</h4>
-          <div class="field"><label>$\\alpha/\\beta$ Mô bướu (Gy):</label><input type="number" step="any" name="ab_tumor" value="{ab_tumor}" required></div>
-          <div class="field"><label>$\\alpha/\\beta$ Mô lành đáp ứng sớm (Gy):</label><input type="number" step="any" name="ab_early" value="{ab_early}" required></div>
-          <div class="field"><label>$\\alpha/\\beta$ Mô lành đáp ứng muộn (Gy):</label><input type="number" step="any" name="ab_late" value="{ab_late}" required></div>
+          <div class="field"><label>$\\alpha/\\beta$ Mô bướu (Gy):</label><input type="number" step="any" name="ab_tumor" value="{ab_tumor}" min="0.01" data-validate="pos-num" data-label="Tỷ số α/β Mô bướu" required></div>
+          <div class="field"><label>$\\alpha/\\beta$ Mô lành đáp ứng sớm (Gy):</label><input type="number" step="any" name="ab_early" value="{ab_early}" min="0.01" data-validate="pos-num" data-label="Tỷ số α/β Mô lành đáp ứng sớm" required></div>
+          <div class="field"><label>$\\alpha/\\beta$ Mô lành đáp ứng muộn (Gy):</label><input type="number" step="any" name="ab_late" value="{ab_late}" min="0.01" data-validate="pos-num" data-label="Tỷ số α/β Mô lành đáp ứng muộn" required></div>
         </div>
       </div>
       <div class="btn-row">
-        <button type="submit" class="btn-primary">Tính BED & EQD2</button>
-        <a href="/module1" class="btn-secondary">Nạp lại ví dụ lớp (60 Gy/30F)</a>
+        <button type="submit" class="btn-primary">Tính BED</button>
+        <a href="/module1?reset=1" class="btn-secondary">Nạp lại ví dụ lớp (60 Gy/30F)</a>
       </div>
+      <div class="form-error-banner" role="alert"><span class="form-error-dot">!</span><span>Vui lòng kiểm tra lại các thông số đầu vào.</span></div>
     </form>
     {detail_html}
     """
@@ -3021,13 +3595,21 @@ def module2():
     t_ab, t_tk, t_k, t_dp = 10.0, 28.0, 0.9, 0.0
     e_ab, e_tk, e_k, e_dp = 10.0, 28.0, 0.0, 0.0
     l_ab, l_tk, l_k, l_dp = 3.0, 28.0, 0.0, 0.0
+    tissue_mode = "tumor"
 
     res = None
     error_msg = None
 
     if request.method == "POST":
         try:
-            n = int(request.form["n"])
+            tissue_mode = request.form.get("tissue_mode", "tumor").strip()
+            if tissue_mode not in ("tumor", "early", "late", "all"):
+                tissue_mode = "tumor"
+
+            raw_n = request.form.get("n", "").strip()
+            if not raw_n or float(raw_n) <= 0 or not float(raw_n).is_integer():
+                raise ValueError("Số phân liều (n) phải là số nguyên dương.")
+            n = int(float(raw_n))
             d = float(request.form["d"])
             total_time = float(request.form["total_time"])
 
@@ -3046,6 +3628,11 @@ def module2():
             l_k = float(request.form["l_k"])
             l_dp = float(request.form["l_dp"])
 
+            if d <= 0 or total_time <= 0:
+                raise ValueError("Liều mỗi phân liều (d) và thời gian xạ (T) phải là số dương (> 0).")
+            if (tissue_mode in ("tumor", "all") and t_ab <= 0) or (tissue_mode in ("early", "all") and e_ab <= 0) or (tissue_mode in ("late", "all") and l_ab <= 0):
+                raise ValueError("Tỷ số α/β phải là số dương (> 0).")
+
             res = calc_bed_repop(
                 n=n,
                 d=d,
@@ -3061,28 +3648,48 @@ def module2():
     if error_msg:
         detail_html = f'<div class="error-box"><strong>Lỗi dữ liệu:</strong> {error_msg}</div>'
     elif res:
-        f_tumor = _repop_math_line("Mô bướu", res["tumor"]["bed_0"], t_k, total_time, t_tk, res["tumor"]["bed_corrected"])
-        f_early = _repop_math_line("Mô lành đáp ứng sớm", res["early"]["bed_0"], e_k, total_time, e_tk, res["early"]["bed_corrected"])
-        f_late = _repop_math_line("Mô lành đáp ứng muộn", res["late"]["bed_0"], l_k, total_time, l_tk, res["late"]["bed_corrected"])
+        tissue_meta = {
+            "tumor": ("Mô bướu", t_ab, t_tk, t_k, res["tumor"]),
+            "early": ("Mô lành đáp ứng sớm", e_ab, e_tk, e_k, res["early"]),
+            "late": ("Mô lành đáp ứng muộn", l_ab, l_tk, l_k, res["late"]),
+        }
+        selected_keys = ["tumor", "early", "late"] if tissue_mode == "all" else [tissue_mode]
+        primary_key = "tumor" if tissue_mode == "all" else tissue_mode
+        p_label, p_ab, p_tk, p_k, p_res = tissue_meta[primary_key]
+
+        rows_html = ""
+        formulas_html = ""
+        for k_name in selected_keys:
+            lbl, ab_v, tk_v, k_v, r_v = tissue_meta[k_name]
+            rows_html += f"""
+            <tr>
+              <td>{lbl}</td>
+              <td>{ab_v:g}</td>
+              <td>{tk_v:g} ngày</td>
+              <td>{k_v:g}</td>
+              <td>{r_v['bed_0']:.4f}</td>
+              <td><strong>{r_v['bed_corrected']:.4f} Gy</strong></td>
+            </tr>"""
+            formulas_html += _repop_math_line(lbl, r_v["bed_0"], k_v, total_time, tk_v, r_v["bed_corrected"])
 
         detail_html = f"""
         <div class="result-section">
           <div class="kpi-grid">
             <div class="kpi">
-              <div class="kpi-label">Thời gian xạ (T)</div>
+              <div class="kpi-label">Thời gian xạ <span class="var-paren">(<em>T</em>)</span></div>
               <div class="kpi-value">{res['total_time']:g} ngày</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">BED₀ Mô bướu</div>
-              <div class="kpi-value">{res['tumor']['bed_0']:.2f} Gy</div>
+              <div class="kpi-label">BED₀ {p_label}</div>
+              <div class="kpi-value">{p_res['bed_0']:.2f} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Hao hụt do tái sinh</div>
-              <div class="kpi-value">-{res['tumor']['repop_loss_bed']:.2f} Gy</div>
+              <div class="kpi-value">-{p_res['repop_loss_bed']:.2f} Gy</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">BED Mô bướu (hiệu chỉnh)</div>
-              <div class="kpi-value">{res['tumor']['bed_corrected']:.2f} Gy</div>
+              <div class="kpi-label">BED {p_label} (hiệu chỉnh)</div>
+              <div class="kpi-value">{p_res['bed_corrected']:.2f} Gy</div>
             </div>
           </div>
 
@@ -3095,45 +3702,20 @@ def module2():
               <th>$\\text{{BED}}_0$ (Gy)</th>
               <th>$\\text{{BED}}$ hiệu chỉnh (Gy)</th>
             </tr>
-            <tr>
-              <td>Mô bướu</td>
-              <td>{t_ab:g}</td>
-              <td>{t_tk:g} ngày</td>
-              <td>{t_k:g}</td>
-              <td>{res['tumor']['bed_0']:.4f}</td>
-              <td><strong>{res['tumor']['bed_corrected']:.4f} Gy</strong></td>
-            </tr>
-            <tr>
-              <td>Mô lành đáp ứng sớm</td>
-              <td>{e_ab:g}</td>
-              <td>{e_tk:g} ngày</td>
-              <td>{e_k:g}</td>
-              <td>{res['early']['bed_0']:.4f}</td>
-              <td><strong>{res['early']['bed_corrected']:.4f} Gy</strong></td>
-            </tr>
-            <tr>
-              <td>Mô lành đáp ứng muộn</td>
-              <td>{l_ab:g}</td>
-              <td>{l_tk:g} ngày</td>
-              <td>{l_k:g}</td>
-              <td>{res['late']['bed_0']:.4f}</td>
-              <td><strong>{res['late']['bed_corrected']:.4f} Gy</strong></td>
-            </tr>
+            {rows_html}
           </table>
 
           <div class="formula-box">
-            <h4>Chi tiết thay số</h4>
+            <h4>Quá trình tính toán</h4>
             <ul>
-              {f_tumor}
-              {f_early}
-              {f_late}
+              {formulas_html}
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 2: Đường cong suy giảm BED bướu theo tổng thời gian điều trị T -->
+          <!-- ĐỒ THỊ: Đường cong suy giảm BED theo tổng thời gian điều trị T -->
           <div class="chart-box">
-            <h4>Biểu đồ đường: Sự suy giảm BED mô bướu theo tổng thời gian điều trị T</h4>
-            <p class="chart-sub">Đường cong gãy khúc sau mốc T<sub>k</sub> = {t_tk:g} ngày (độ dốc −{t_k:g} Gy/ngày). Rút ngắn thời gian T (xạ trị tăng tốc) giúp bảo toàn BED mô bướu.</p>
+            <h4>Biểu đồ đường: Sự suy giảm BED {p_label.lower()} theo tổng thời gian điều trị T</h4>
+            <p class="chart-sub">Đường cong gãy khúc sau mốc T<sub>k</sub> = {p_tk:g} ngày (độ dốc −{p_k:g} Gy/ngày). Rút ngắn thời gian T (xạ trị tăng tốc) giúp bảo toàn BED.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM2"></canvas>
             </div>
@@ -3144,11 +3726,11 @@ def module2():
               const textColor = isDark ? '#dfe6f7' : '#18233d';
               const gridColor = isDark ? '#1e2a52' : '#e2e8f4';
 
-              const bed0 = {res['tumor']['bed_0']:.6f};
-              const tk = {t_tk:.6f};
-              const kVal = {t_k:.6f};
+              const bed0 = {p_res['bed_0']:.6f};
+              const tk = {p_tk:.6f};
+              const kVal = {p_k:.6f};
               const curT = {res['total_time']:.6f};
-              const curBed = {res['tumor']['bed_corrected']:.6f};
+              const curBed = {p_res['bed_corrected']:.6f};
 
               const minT = Math.max(0, Math.floor(Math.min(14, tk - 14, curT - 10)));
               const maxT = Math.ceil(Math.max(56, tk + 28, curT + 14));
@@ -3167,19 +3749,21 @@ def module2():
                           {{
                               label: 'BED₀ (Không tái sinh)',
                               data: refPts,
-                              borderColor: 'rgba(148, 163, 184, 0.85)',
-                              borderDash: [6, 6],
+                              borderColor: 'rgba(148, 163, 184, 0.90)',
+                              borderDash: [6, 5],
                               borderWidth: 2,
                               pointRadius: 0,
+                              pointStyle: 'line',
                               fill: false
                           }},
                           {{
-                              label: 'BED mô bướu có tái sinh',
+                              label: 'BED {p_label.lower()} có tái sinh',
                               data: curvePts,
                               borderColor: '#2f5bff',
                               backgroundColor: 'rgba(47, 91, 255, 0.12)',
-                              borderWidth: 3,
+                              borderWidth: 2.6,
                               pointRadius: 0,
+                              pointStyle: 'line',
                               tension: 0,
                               fill: true
                           }},
@@ -3188,8 +3772,9 @@ def module2():
                               data: [{{ x: curT, y: curBed }}],
                               borderColor: '#e5484d',
                               backgroundColor: '#e5484d',
-                              pointRadius: 7,
-                              pointHoverRadius: 9,
+                              pointRadius: 4.5,
+                              pointHoverRadius: 6.5,
+                              pointStyle: 'circle',
                               showLine: false
                           }}
                       ]
@@ -3198,12 +3783,22 @@ def module2():
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          legend: {{
+                              position: 'top',
+                              labels: {{
+                                  usePointStyle: true,
+                                  boxWidth: 24,
+                                  boxHeight: 6,
+                                  padding: 16,
+                                  color: textColor,
+                                  font: {{ family: 'Be Vietnam Pro', weight: '600' }}
+                              }}
+                          }},
                           tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Gy (T = ' + ctx.parsed.x + ' ngày)'; }} }} }}
                       }},
                       scales: {{
                           x: {{ type: 'linear', min: minT, max: maxT, title: {{ display: true, text: 'Tổng thời gian điều trị T (ngày)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }},
-                          y: {{ beginAtZero: false, title: {{ display: true, text: 'BED Mô bướu (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }}
+                          y: {{ beginAtZero: false, title: {{ display: true, text: 'BED {p_label} (Gy)', color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }}, grid: {{ color: gridColor }}, ticks: {{ color: textColor, font: {{ family: 'Be Vietnam Pro' }} }} }}
                       }}
                   }}
               }});
@@ -3218,50 +3813,63 @@ def module2():
 
     content = f"""
     <div class="card-header">
-      <h2>Module 2: BED cho mô lành và mô bướu tính đến tái sinh</h2>
+      <h2>BED cho mô lành và mô bướu tính đến tái sinh</h2>
       <p class="subtitle">Ví dụ lớp: $60\\text{{ Gy}} / 30\\text{{F}}$ trong 6 tuần <span class="nobr">($T = 39\\text{{ ngày}}$),</span> thời gian trì hoãn <span class="nobr">$T_k = 28\\text{{ ngày}}$,</span> $K = 0{{,}}9\\text{{ Gy/ngày}} \\rightarrow \\text{{BED}} = 62{{,}}1\\text{{ Gy}}$</p>
     </div>
 
-    <form method="post" action="/module2">
+    <form method="post" action="/module2" novalidate>
+      <input type="hidden" name="tissue_mode" id="tissueModeInput" value="{tissue_mode}">
+
       <div class="sub-panel" style="margin-bottom:16px;">
         <h4>Thông số phác đồ & thời gian điều trị chung</h4>
         <div class="grid-3">
-          <div class="field"><label>Số phân liều ($n$):</label><input type="number" name="n" value="{n}" required></div>
-          <div class="field"><label>Liều mỗi phân liều $d$ (Gy):</label><input type="number" step="any" name="d" value="{d}" required></div>
-          <div class="field"><label>Thời gian xạ $T$ (ngày):</label><input type="number" step="any" name="total_time" value="{total_time}" required></div>
+          <div class="field"><label>Số phân liều ($n$):</label><input type="number" name="n" value="{n}" min="1" step="1" data-validate="pos-int" data-label="Số phân liều" required></div>
+          <div class="field"><label>Liều mỗi phân liều $d$ (Gy):</label><input type="number" step="any" name="d" value="{d}" min="0.01" data-validate="pos-num" data-label="Liều mỗi phân liều" required></div>
+          <div class="field"><label>Thời gian xạ $T$ (ngày):</label><input type="number" step="any" name="total_time" value="{total_time}" min="0.01" data-validate="pos-num" data-label="Thời gian xạ T" required></div>
         </div>
       </div>
 
-      <div class="grid-3">
-        <div class="sub-panel">
+      <div class="tissue-selector-bar">
+        <span class="tissue-selector-label">Chọn nhóm mô cần tính:</span>
+        <div class="tissue-pills">
+          <button type="button" class="tissue-pill {'active' if tissue_mode == 'tumor' else ''}" data-tissue="tumor">Mô bướu</button>
+          <button type="button" class="tissue-pill {'active' if tissue_mode == 'early' else ''}" data-tissue="early">Mô lành sớm</button>
+          <button type="button" class="tissue-pill {'active' if tissue_mode == 'late' else ''}" data-tissue="late">Mô lành muộn</button>
+          <button type="button" class="tissue-pill {'active' if tissue_mode == 'all' else ''}" data-tissue="all">Cả ba</button>
+        </div>
+      </div>
+
+      <div class="{'grid-3' if tissue_mode == 'all' else 'tissue-grid-single'}" id="tissuePanelsGrid">
+        <div class="sub-panel tissue-panel {'' if tissue_mode in ('tumor', 'all') else 'is-hidden'}" data-tissue-panel="tumor">
           <h4>1. Mô bướu</h4>
-          <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="t_ab" value="{t_ab}" required></div>
-          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="t_tk" value="{t_tk}" required></div>
-          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="t_k" value="{t_k}" required></div>
-          <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="t_dp" value="{t_dp}" required></div>
+          <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="t_ab" value="{t_ab}" data-validate="pos-num" data-label="Tỷ số α/β Mô bướu" required></div>
+          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="t_tk" value="{t_tk}" data-validate="non-neg" data-label="Thời gian trì hoãn Tk" required></div>
+          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="t_k" value="{t_k}" data-validate="non-neg" data-label="Hệ số tái sinh K" required></div>
+          <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="t_dp" value="{t_dp}" data-validate="non-neg" data-label="D_prolif" required></div>
         </div>
 
-        <div class="sub-panel">
+        <div class="sub-panel tissue-panel {'' if tissue_mode in ('early', 'all') else 'is-hidden'}" data-tissue-panel="early">
           <h4>2. Mô lành đáp ứng sớm</h4>
-          <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="e_ab" value="{e_ab}" required></div>
-          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="e_tk" value="{e_tk}" required></div>
-          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="e_k" value="{e_k}" required></div>
-          <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="e_dp" value="{e_dp}" required></div>
+          <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="e_ab" value="{e_ab}" data-validate="pos-num" data-label="Tỷ số α/β Mô lành sớm" required></div>
+          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="e_tk" value="{e_tk}" data-validate="non-neg" data-label="Thời gian trì hoãn Tk" required></div>
+          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="e_k" value="{e_k}" data-validate="non-neg" data-label="Hệ số tái sinh K" required></div>
+          <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="e_dp" value="{e_dp}" data-validate="non-neg" data-label="D_prolif" required></div>
         </div>
 
-        <div class="sub-panel">
+        <div class="sub-panel tissue-panel {'' if tissue_mode in ('late', 'all') else 'is-hidden'}" data-tissue-panel="late">
           <h4>3. Mô lành đáp ứng muộn</h4>
-          <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="l_ab" value="{l_ab}" required></div>
-          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="l_tk" value="{l_tk}" required></div>
-          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="l_k" value="{l_k}" required></div>
-          <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="l_dp" value="{l_dp}" required></div>
+          <div class="field"><label>$\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="l_ab" value="{l_ab}" data-validate="pos-num" data-label="Tỷ số α/β Mô lành muộn" required></div>
+          <div class="field"><label>Thời gian trì hoãn $T_k$ (ngày):</label><input type="number" step="any" name="l_tk" value="{l_tk}" data-validate="non-neg" data-label="Thời gian trì hoãn Tk" required></div>
+          <div class="field"><label>Hệ số tái sinh $K$ (Gy/ngày):</label><input type="number" step="any" name="l_k" value="{l_k}" data-validate="non-neg" data-label="Hệ số tái sinh K" required></div>
+          <div class="field"><label>$D_{{\\text{{prolif}}}}$ (Gy/ngày, tùy chọn):</label><input type="number" step="any" name="l_dp" value="{l_dp}" data-validate="non-neg" data-label="D_prolif" required></div>
         </div>
       </div>
 
       <div class="btn-row">
         <button type="submit" class="btn-primary">Tính BED có tái sinh</button>
-        <a href="/module2" class="btn-secondary">Nạp lại ví dụ lớp (60 Gy/30F, T=39)</a>
+        <a href="/module2?reset=1" class="btn-secondary">Nạp lại ví dụ lớp (60 Gy/30F, T=39)</a>
       </div>
+      <div class="form-error-banner" role="alert"><span class="form-error-dot">!</span><span>Vui lòng kiểm tra lại các thông số đầu vào.</span></div>
     </form>
     {detail_html}
     """
@@ -3276,10 +3884,15 @@ def module3():
 
     if request.method == "POST":
         try:
-            n1 = int(request.form["n1"])
+            raw_n1 = request.form.get("n1", "").strip()
+            if not raw_n1 or float(raw_n1) <= 0 or not float(raw_n1).is_integer():
+                raise ValueError("Số phân liều gốc (n1) phải là số nguyên dương.")
+            n1 = int(float(raw_n1))
             d1 = float(request.form["d1"])
             d2 = float(request.form["d2"])
             ab = float(request.form["ab"])
+            if d1 <= 0 or d2 <= 0 or ab <= 0:
+                raise ValueError("Tất cả thông số đầu vào phải là số dương (> 0).")
             res = convert_regimen(n1, d1, d2, ab)
         except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
@@ -3296,7 +3909,7 @@ def module3():
               <div class="kpi-value">{res['bed1']:.2f} Gy</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">Số phân liều lý thuyết (n₂)</div>
+              <div class="kpi-label">Số phân liều lý thuyết <span class="var-paren">(<em>n</em><sub>2</sub>)</span></div>
               <div class="kpi-value">{res['n2_exact']:.2f} F</div>
             </div>
             <div class="kpi">
@@ -3334,7 +3947,7 @@ def module3():
           </table>
 
           <div class="formula-box">
-            <h4>Chi tiết thay số</h4>
+            <h4>Quá trình tính toán</h4>
             <ul>
               <li>
                 <strong>BED phác đồ gốc:</strong><br>
@@ -3347,7 +3960,7 @@ def module3():
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 3: Đường cong Đẳng hiệu quả (Iso-effect Curve) -->
+          <!-- ĐỒ THỊ: Đường cong Đẳng hiệu quả (Iso-effect Curve) -->
           <div class="chart-box">
             <h4>Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d</h4>
             <p class="chart-sub">Mọi điểm trên đường cong đều cho cùng BED = {res['bed1']:.2f} Gy (với α/β = {ab:g} Gy). Khi tăng d, tổng liều D cần thiết giảm xuống.</p>
@@ -3386,8 +3999,9 @@ def module3():
                               data: isoPts,
                               borderColor: '#7c5cff',
                               backgroundColor: 'rgba(124, 92, 255, 0.10)',
-                              borderWidth: 3,
+                              borderWidth: 2.6,
                               pointRadius: 0,
+                              pointStyle: 'line',
                               tension: 0.25,
                               fill: true
                           }},
@@ -3396,8 +4010,9 @@ def module3():
                               data: [{{ x: d1Val, y: D1Val }}],
                               borderColor: '#2f5bff',
                               backgroundColor: '#2f5bff',
-                              pointRadius: 7,
-                              pointHoverRadius: 9,
+                              pointRadius: 4.5,
+                              pointHoverRadius: 6.5,
+                              pointStyle: 'circle',
                               showLine: false
                           }},
                           {{
@@ -3405,8 +4020,9 @@ def module3():
                               data: [{{ x: d2Val, y: D2Floor }}],
                               borderColor: '#f5a524',
                               backgroundColor: '#f5a524',
-                              pointRadius: 7,
-                              pointHoverRadius: 9,
+                              pointRadius: 4.5,
+                              pointHoverRadius: 6.5,
+                              pointStyle: 'circle',
                               showLine: false
                           }},
                           {{
@@ -3414,8 +4030,9 @@ def module3():
                               data: [{{ x: d2Val, y: D2Ceil }}],
                               borderColor: '#10b981',
                               backgroundColor: '#10b981',
-                              pointRadius: 7,
-                              pointHoverRadius: 9,
+                              pointRadius: 4.5,
+                              pointHoverRadius: 6.5,
+                              pointStyle: 'circle',
                               showLine: false
                           }}
                       ]
@@ -3424,7 +4041,17 @@ def module3():
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          legend: {{
+                              position: 'top',
+                              labels: {{
+                                  usePointStyle: true,
+                                  boxWidth: 24,
+                                  boxHeight: 6,
+                                  padding: 16,
+                                  color: textColor,
+                                  font: {{ family: 'Be Vietnam Pro', weight: '600' }}
+                              }}
+                          }},
                           tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': D = ' + ctx.parsed.y.toFixed(2) + ' Gy tại d = ' + ctx.parsed.x + ' Gy'; }} }} }}
                       }},
                       scales: {{
@@ -3444,27 +4071,28 @@ def module3():
 
     content = f"""
     <div class="card-header">
-      <h2>Module 3: Chuyển đổi phác đồ điều trị</h2>
+      <h2>Chuyển đổi phác đồ điều trị</h2>
       <p class="subtitle">Ví dụ lớp: Chuyển $50\\text{{ Gy}} / 25\\text{{F}}$ ($d_1 = 2\\text{{ Gy}}$) sang $d_2 = 3\\text{{ Gy}}$ cho mô bướu vú ($\\alpha/\\beta = 4{{,}}5\\text{{ Gy}}$) $\\rightarrow n_2 \\approx 14{{,}}44$ (làm tròn $14$ phân liều)</p>
     </div>
 
-    <form method="post" action="/module3">
+    <form method="post" action="/module3" novalidate>
       <div class="grid-2">
         <div class="sub-panel">
           <h4>Phác đồ chuẩn ban đầu (1)</h4>
-          <div class="field"><label>Số phân liều $n_1$:</label><input type="number" name="n1" value="{n1}" required></div>
-          <div class="field"><label>Liều mỗi phân liều $d_1$ (Gy):</label><input type="number" step="any" name="d1" value="{d1}" required></div>
+          <div class="field"><label>Số phân liều $n_1$:</label><input type="number" name="n1" value="{n1}" min="1" step="1" data-validate="pos-int" data-label="Số phân liều gốc" required></div>
+          <div class="field"><label>Liều mỗi phân liều $d_1$ (Gy):</label><input type="number" step="any" name="d1" value="{d1}" min="0.01" data-validate="pos-num" data-label="Liều mỗi phân liều gốc" required></div>
         </div>
         <div class="sub-panel">
           <h4>Phác đồ mục tiêu (2) & đặc tính mô</h4>
-          <div class="field"><label>Liều mỗi phân liều mới $d_2$ (Gy):</label><input type="number" step="any" name="d2" value="{d2}" required></div>
-          <div class="field"><label>Tỷ số $\\alpha/\\beta$ của mô duy trì BED (Gy):</label><input type="number" step="any" name="ab" value="{ab}" required></div>
+          <div class="field"><label>Liều mỗi phân liều mới $d_2$ (Gy):</label><input type="number" step="any" name="d2" value="{d2}" min="0.01" data-validate="pos-num" data-label="Liều mỗi phân liều mới" required></div>
+          <div class="field"><label>Tỷ số $\\alpha/\\beta$ của mô duy trì BED (Gy):</label><input type="number" step="any" name="ab" value="{ab}" min="0.01" data-validate="pos-num" data-label="Tỷ số α/β" required></div>
         </div>
       </div>
       <div class="btn-row">
         <button type="submit" class="btn-primary">Chuyển đổi phác đồ</button>
-        <a href="/module3" class="btn-secondary">Nạp lại ví dụ lớp (50 Gy/25F → 3 Gy)</a>
+        <a href="/module3?reset=1" class="btn-secondary">Nạp lại ví dụ lớp (50 Gy/25F → 3 Gy)</a>
       </div>
+      <div class="form-error-banner" role="alert"><span class="form-error-dot">!</span><span>Vui lòng kiểm tra lại các thông số đầu vào.</span></div>
     </form>
     {detail_html}
     """
@@ -3479,11 +4107,19 @@ def module4():
 
     if request.method == "POST":
         try:
-            n_p = int(request.form["n_p"])
+            raw_np = request.form.get("n_p", "").strip()
+            raw_ne = request.form.get("n_e", "").strip()
+            if not raw_np or float(raw_np) <= 0 or not float(raw_np).is_integer():
+                raise ValueError("Số phân liều kế hoạch (n_p) phải là số nguyên dương.")
+            if not raw_ne or float(raw_ne) <= 0 or not float(raw_ne).is_integer():
+                raise ValueError("Số phân liều xạ sai (n_e) phải là số nguyên dương.")
+            n_p = int(float(raw_np))
             d_p = float(request.form["d_p"])
-            n_e = int(request.form["n_e"])
+            n_e = int(float(raw_ne))
             d_e = float(request.form["d_e"])
             ab = float(request.form["ab"])
+            if d_p <= 0 or d_e <= 0 or ab <= 0:
+                raise ValueError("Tất cả thông số đầu vào phải là số dương (> 0).")
             res = repair_schedule(n_p, d_p, n_e, d_e, ab)
         except (ValueError, KeyError, ZeroDivisionError) as exc:
             error_msg = str(exc)
@@ -3496,19 +4132,19 @@ def module4():
         <div class="result-section">
           <div class="kpi-grid">
             <div class="kpi">
-              <div class="kpi-label">Tổng liều kế hoạch ($D_p$)</div>
+              <div class="kpi-label">Tổng liều kế hoạch <span class="var-paren">(<em>D</em><sub>p</sub>)</span></div>
               <div class="kpi-value">{res['d_p_total']:.2f} Gy</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">Tổng liều còn lại ($D_c$)</div>
+              <div class="kpi-label">Tổng liều còn lại <span class="var-paren">(<em>D</em><sub>c</sub>)</span></div>
               <div class="kpi-value">{res['d_c_total']:.2f} Gy</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">Mức phân liều mới ($d_c$)</div>
+              <div class="kpi-label">Mức phân liều mới <span class="var-paren">(<em>d</em><sub>c</sub>)</span></div>
               <div class="kpi-value">{res['d_c']:.4f} Gy</div>
             </div>
             <div class="kpi">
-              <div class="kpi-label">Số phân liều hiệu chỉnh ($n_c$)</div>
+              <div class="kpi-label">Số phân liều hiệu chỉnh <span class="var-paren">(<em>n</em><sub>c</sub>)</span></div>
               <div class="kpi-value">{res['n_c_round']} F ({res['n_c_exact']:.2f})</div>
             </div>
           </div>
@@ -3541,7 +4177,7 @@ def module4():
           </table>
 
           <div class="formula-box">
-            <h4>Chi tiết thay số & Đối chiếu BED</h4>
+            <h4>Quá trình tính toán</h4>
             <ul>
               <li>
                 <strong>Tổng liều còn lại $D_c$:</strong><br>
@@ -3559,7 +4195,7 @@ def module4():
             </ul>
           </div>
 
-          <!-- ĐỒ THỊ MODULE 4: Quỹ đạo tích lũy BED qua từng phân liều -->
+          <!-- ĐỒ THỊ: Quỹ đạo tích lũy BED qua từng phân liều -->
           <div class="chart-box">
             <h4>Biểu đồ quỹ đạo tích lũy BED qua từng phân liều (Kế hoạch vs. Sau sửa sai)</h4>
             <p class="chart-sub">Hiển thị độ lệch BED trong {res['n_e']} phân liều xạ sai đầu tiên (màu cam) và quá trình điều chỉnh {res['n_c_round']} phân liều còn lại (màu xanh ngọc) để hội tụ về đúng BED mục tiêu.</p>
@@ -3611,8 +4247,9 @@ def module4():
                               data: planPts,
                               borderColor: 'rgba(47, 91, 255, 0.85)',
                               borderDash: [6, 5],
-                              borderWidth: 2.5,
+                              borderWidth: 2.2,
                               pointRadius: 0,
+                              pointStyle: 'line',
                               fill: false
                           }},
                           {{
@@ -3620,8 +4257,10 @@ def module4():
                               data: errPts,
                               borderColor: '#f59e0b',
                               backgroundColor: 'rgba(245, 158, 11, 0.14)',
-                              borderWidth: 3.2,
-                              pointRadius: 3.5,
+                              borderWidth: 2.6,
+                              pointRadius: 2.5,
+                              pointHoverRadius: 5,
+                              pointStyle: 'line',
                               fill: false
                           }},
                           {{
@@ -3629,8 +4268,10 @@ def module4():
                               data: corrPts,
                               borderColor: '#10b981',
                               backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                              borderWidth: 3.2,
-                              pointRadius: 2.5,
+                              borderWidth: 2.6,
+                              pointRadius: 2,
+                              pointHoverRadius: 4.5,
+                              pointStyle: 'line',
                               fill: false
                           }}
                       ]
@@ -3639,7 +4280,17 @@ def module4():
                       responsive: true,
                       maintainAspectRatio: false,
                       plugins: {{
-                          legend: {{ position: 'top', labels: {{ color: textColor, font: {{ family: 'Be Vietnam Pro', weight: '600' }} }} }},
+                          legend: {{
+                              position: 'top',
+                              labels: {{
+                                  usePointStyle: true,
+                                  boxWidth: 24,
+                                  boxHeight: 6,
+                                  padding: 16,
+                                  color: textColor,
+                                  font: {{ family: 'Be Vietnam Pro', weight: '600' }}
+                              }}
+                          }},
                           tooltip: {{ callbacks: {{ label: function(ctx) {{ return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' Gy (Buổi ' + ctx.parsed.x + ')'; }} }} }}
                       }},
                       scales: {{
@@ -3655,37 +4306,36 @@ def module4():
 
     content = f"""
     <div class="card-header">
-      <h2>Module 4: Sửa sai phân liều</h2>
+      <h2>Sửa sai phân liều</h2>
       <p class="subtitle">Ví dụ lớp: Kế hoạch $30 \\times 1{{,}}8\\text{{ Gy}}$ <span class="nobr">($D_p = 54\\text{{ Gy}}$),</span> $5$ phân liều đầu xạ sai $2\\text{{ Gy}}$ ($D_e = 10\\text{{ Gy}}$) $\\rightarrow$ <span class="nobr">$d_c \\approx 1{{,}}7545\\text{{ Gy}}$,</span> $n_c \\approx 25{{,}}1$ (làm tròn $25$ phân liều, $d_c \\approx 1{{,}}76\\text{{ Gy}}$)</p>
     </div>
 
-    <form method="post" action="/module4">
+    <form method="post" action="/module4" novalidate>
       <div class="grid-3">
         <div class="sub-panel">
           <h4>Kế hoạch ban đầu (p)</h4>
-          <div class="field"><label>Số phân liều $n_p$:</label><input type="number" name="n_p" value="{n_p}" required></div>
-          <div class="field"><label>Liều/phân liều $d_p$ (Gy):</label><input type="number" step="any" name="d_p" value="{d_p}" required></div>
+          <div class="field"><label>Số phân liều $n_p$:</label><input type="number" name="n_p" value="{n_p}" min="1" step="1" data-validate="pos-int" data-label="Số phân liều kế hoạch" required></div>
+          <div class="field"><label>Liều/phân liều $d_p$ (Gy):</label><input type="number" step="any" name="d_p" value="{d_p}" min="0.01" data-validate="pos-num" data-label="Liều kế hoạch" required></div>
         </div>
         <div class="sub-panel">
           <h4>Phần đã xạ sai (e)</h4>
-          <div class="field"><label>Số phân liều sai $n_e$:</label><input type="number" name="n_e" value="{n_e}" required></div>
-          <div class="field"><label>Liều đã phát sai $d_e$ (Gy):</label><input type="number" step="any" name="d_e" value="{d_e}" required></div>
+          <div class="field"><label>Số phân liều sai $n_e$:</label><input type="number" name="n_e" value="{n_e}" min="1" step="1" data-validate="pos-int" data-label="Số phân liều xạ sai" required></div>
+          <div class="field"><label>Liều đã phát sai $d_e$ (Gy):</label><input type="number" step="any" name="d_e" value="{d_e}" min="0.01" data-validate="pos-num" data-label="Liều đã phát sai" required></div>
         </div>
         <div class="sub-panel">
           <h4>Tham số đối chiếu BED</h4>
-          <div class="field"><label>Tỷ số $\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="ab" value="{ab}" required></div>
+          <div class="field"><label>Tỷ số $\\alpha/\\beta$ (Gy):</label><input type="number" step="any" name="ab" value="{ab}" min="0.01" data-validate="pos-num" data-label="Tỷ số α/β" required></div>
         </div>
       </div>
       <div class="btn-row">
         <button type="submit" class="btn-primary">Tính hiệu chỉnh phân liều</button>
-        <a href="/module4" class="btn-secondary">Nạp lại ví dụ lớp (30×1.8 Gy, sai 5F×2 Gy)</a>
+        <a href="/module4?reset=1" class="btn-secondary">Nạp lại ví dụ lớp (30×1.8 Gy, sai 5F×2 Gy)</a>
       </div>
+      <div class="form-error-banner" role="alert"><span class="form-error-dot">!</span><span>Vui lòng kiểm tra lại các thông số đầu vào.</span></div>
     </form>
     {detail_html}
     """
     return render_template_string(BASE_HTML, content=content, active_page="m4")
-
-
 
 
 # ============ API ĐĂNG KÝ, ĐĂNG NHẬP & LƯU LỊCH SỬ (SQLITE / POSTGRESQL) ============
