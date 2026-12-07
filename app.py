@@ -1,15 +1,131 @@
 import os
-from flask import Flask, render_template_string, request
+import json
+import sqlite3
+from datetime import timedelta
+from flask import Flask, render_template_string, request, jsonify, session
+from werkzeug.security import generate_password_hash, check_password_hash
 from modules.bed_no_repop import calc_bed_no_repop
 from modules.bed_repop import calc_bed_repop
 from modules.regimen_convert import convert_regimen
 from modules.schedule_repair import repair_schedule
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY", "shbx-radiobio-nhom8-secret-key-2026")
+app.permanent_session_lifetime = timedelta(days=30)
 
-@app.context_processor
-def inject_auth_config():
-    return {'google_client_id': os.environ.get('GOOGLE_CLIENT_ID', '').strip()}
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+SQLITE_PATH = os.environ.get(
+    "SQLITE_DB_PATH",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "radiobio_accounts.db"),
+)
+
+_PG_MOD = None
+if DATABASE_URL:
+    if DATABASE_URL.startswith("postgres://"):
+        DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
+    try:
+        import psycopg2 as _PG_MOD
+    except ImportError:
+        _PG_MOD = None
+
+
+def _use_pg():
+    return bool(DATABASE_URL and _PG_MOD is not None)
+
+
+def _db_conn():
+    if _use_pg():
+        return _PG_MOD.connect(DATABASE_URL)
+    conn = sqlite3.connect(SQLITE_PATH, timeout=10)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def _init_db():
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        if _use_pg():
+            cur.execute(
+                '''
+                CREATE TABLE IF NOT EXISTS users (
+                    username_key TEXT PRIMARY KEY,
+                    username TEXT NOT NULL,
+                    display_name TEXT NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                '''
+            )
+            cur.execute(
+                '''
+                CREATE TABLE IF NOT EXISTS calc_history (
+                    id SERIAL PRIMARY KEY,
+                    username_key TEXT NOT NULL,
+                    path TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    calc_time TEXT NOT NULL,
+                    params_json TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                '''
+            )
+        else:
+            cur.execute(
+                '''
+                CREATE TABLE IF NOT EXISTS users (
+                    username_key TEXT PRIMARY KEY,
+                    username TEXT NOT NULL,
+                    display_name TEXT NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                '''
+            )
+            cur.execute(
+                '''
+                CREATE TABLE IF NOT EXISTS calc_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username_key TEXT NOT NULL,
+                    path TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    calc_time TEXT NOT NULL,
+                    params_json TEXT NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                '''
+            )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+_init_db()
+
+
+def _ph():
+    return "%s" if _use_pg() else "?"
+
+
+def _get_user_history(username_key, limit=30):
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            f"SELECT path, title, calc_time, params_json FROM calc_history WHERE username_key = {_ph()} ORDER BY id DESC LIMIT {_ph()}",
+            (username_key, limit),
+        )
+        rows = cur.fetchall()
+        items = []
+        for r in rows:
+            try:
+                params = json.loads(r[3] or "{}")
+            except Exception:
+                params = {}
+            items.append({"path": r[0], "title": r[1], "time": r[2], "params": params})
+        return items
+    finally:
+        conn.close()
 
 BASE_HTML = """
 <!doctype html>
@@ -1315,6 +1431,42 @@ BASE_HTML = """
       cursor: pointer;
       transition: filter 0.18s ease, transform 0.18s ease;
     }
+    
+    .auth-backup-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-backup {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-backup:hover { background: var(--surface-3); border-color: var(--primary); }
+    .auth-restore-link {
+      margin-top: 12px;
+      text-align: center;
+    }
+    .auth-restore-link button {
+      background: none;
+      border: 0;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     .btn-logout:hover { filter: brightness(0.97); transform: translateY(-1px); }
     .history-login-cta {
       margin-top: 10px;
@@ -1628,7 +1780,7 @@ BASE_HTML = """
             <input type="text" id="authUser" placeholder="Ví dụ: nhom8" required minlength="4" autocomplete="username">
           </div>
           <div class="field" id="authNameWrap" style="display:none;">
-            <label for="authName">Tên hiển thị (bắt buộc để xem lịch sử)</label>
+            <label for="authName">Tên hiển thị</label>
             <input type="text" id="authName" placeholder="Ví dụ: abc" autocomplete="name">
           </div>
           <div class="field">
@@ -1640,6 +1792,9 @@ BASE_HTML = """
             <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%;justify-content:center;">Đăng nhập</button>
           </div>
         </form>
+        <div class="auth-restore-link">
+          <button type="button" id="authImportGuestBtn">Khôi phục tài khoản &amp; lịch sử từ tệp sao lưu (.json)</button>
+        </div>
       </div>
 
       <div id="authUserView" style="display:none;">
@@ -1648,9 +1803,15 @@ BASE_HTML = """
           <div class="auth-account-name" id="accountName"></div>
           <div class="auth-account-email" id="accountUser"></div>
           <div class="auth-account-meta" id="accountMeta"></div>
+          <div class="auth-backup-row">
+            <button type="button" class="btn-backup" id="authExportBtn">Sao lưu (.json)</button>
+            <button type="button" class="btn-backup" id="authImportBtn">Khôi phục (.json)</button>
+          </div>
+          <div class="auth-msg" id="accountMsg"></div>
           <button type="button" class="btn-logout" id="authLogoutBtn">Đăng xuất</button>
         </div>
       </div>
+      <input type="file" id="authBackupFile" accept=".json,application/json" style="display:none;">
     </div>
   </div>
   <div class="workspace">
@@ -1957,7 +2118,7 @@ BASE_HTML = """
         setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
       }
 
-      /* ============ ĐĂNG NHẬP & LỊCH SỬ TÍNH TOÁN ============ */
+      /* ============ ĐĂNG NHẬP, LỊCH SỬ & SAO LƯU ĐỒNG BỘ SERVER ============ */
       var USERS_KEY = 'radiobio.users.v3';
       var CUR_USER_KEY = 'radiobio.current.v3';
       var REPLAY_KEY = 'radiobio.replay.v3';
@@ -1983,9 +2144,14 @@ BASE_HTML = """
       var authNameIn = d.getElementById('authName');
       var authPassIn = d.getElementById('authPass');
       var authMsg = d.getElementById('authMsg');
+      var accountMsg = d.getElementById('accountMsg');
       var authSubmitBtn = d.getElementById('authSubmitBtn');
       var authTabs = d.querySelectorAll('.auth-tab');
       var authLogoutBtn = d.getElementById('authLogoutBtn');
+      var authExportBtn = d.getElementById('authExportBtn');
+      var authImportBtn = d.getElementById('authImportBtn');
+      var authImportGuestBtn = d.getElementById('authImportGuestBtn');
+      var authBackupFile = d.getElementById('authBackupFile');
       var accountAvatar = d.getElementById('accountAvatar');
       var accountName = d.getElementById('accountName');
       var accountUser = d.getElementById('accountUser');
@@ -2051,6 +2217,16 @@ BASE_HTML = """
           if (inp) inp.value = params[k];
         });
         formEl.submit();
+      }
+      function apiPost(url, payload) {
+        return fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(payload || {})
+        }).then(function (r) {
+          return r.json().then(function (data) { return { ok: r.ok, status: r.status, data: data }; });
+        });
       }
 
       function renderAuthAndHistory() {
@@ -2141,6 +2317,7 @@ BASE_HTML = """
           if (accountUser) accountUser.textContent = 'Tên đăng nhập: ' + user.username;
           var cnt = getHistory(user.username).length;
           if (accountMeta) accountMeta.textContent = cnt + ' phép tính đã lưu trong lịch sử';
+          if (accountMsg) { accountMsg.textContent = ''; accountMsg.style.color = ''; }
         } else {
           if (authModalTitle) authModalTitle.textContent = 'Tài khoản lưu lịch sử';
           if (authGuestView) authGuestView.style.display = 'block';
@@ -2173,6 +2350,41 @@ BASE_HTML = """
         if (authMsg) { authMsg.textContent = ''; authMsg.style.color = ''; }
       }
 
+      /* Đồng bộ trạng thái đăng nhập từ Server + tự khôi phục nếu server vừa khởi động lại */
+      function syncSessionWithServer() {
+        fetch('/api/auth/me', { credentials: 'same-origin' })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data && data.authenticated && data.user) {
+              setCurrentUser(data.user);
+              if (Array.isArray(data.history)) {
+                var localHist = getHistory(data.user.username);
+                if (data.history.length >= localHist.length) {
+                  saveHistory(data.user.username, data.history);
+                } else if (localHist.length > 0) {
+                  apiPost('/api/history/sync', { items: localHist }).catch(function () {});
+                }
+              }
+              renderAuthAndHistory();
+            } else {
+              var localCur = getCurrentUser();
+              var localUsers = getUsers();
+              if (localCur && localCur.username) {
+                var rec = localUsers[localCur.username.toLowerCase()];
+                if (rec && rec.pass) {
+                  apiPost('/api/auth/restore', {
+                    username: rec.username || localCur.username,
+                    name: rec.name || localCur.name || localCur.username,
+                    password: rec.pass,
+                    history: getHistory(localCur.username)
+                  }).catch(function () {});
+                }
+              }
+            }
+          })
+          .catch(function () {});
+      }
+
       authTabs.forEach(function (tb) {
         tb.addEventListener('click', function () { setAuthMode(tb.getAttribute('data-auth-mode')); });
       });
@@ -2190,10 +2402,92 @@ BASE_HTML = """
       if (authLogoutBtn) {
         authLogoutBtn.addEventListener('click', function () {
           setCurrentUser(null);
+          apiPost('/api/auth/logout', {}).catch(function () {});
           closeAuthModal();
           renderAuthAndHistory();
         });
       }
+
+      /* Sao lưu & Khôi phục tệp JSON */
+      if (authExportBtn) {
+        authExportBtn.addEventListener('click', function () {
+          var user = getCurrentUser();
+          if (!user) return;
+          var users = getUsers();
+          var rec = users[user.username.toLowerCase()] || {};
+          var payload = {
+            version: 1,
+            exported_at: formatNow(),
+            account: {
+              username: user.username,
+              name: user.name || user.username,
+              pass: rec.pass || ''
+            },
+            history: getHistory(user.username)
+          };
+          var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          var a = d.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'radiobio-backup-' + user.username.toLowerCase() + '.json';
+          d.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+          if (accountMsg) {
+            accountMsg.style.color = '#0f8a5f';
+            accountMsg.textContent = 'Đã tải tệp sao lưu tài khoản & lịch sử.';
+          }
+        });
+      }
+      function triggerBackupImport() {
+        if (authBackupFile) { authBackupFile.value = ''; authBackupFile.click(); }
+      }
+      if (authImportBtn) authImportBtn.addEventListener('click', triggerBackupImport);
+      if (authImportGuestBtn) authImportGuestBtn.addEventListener('click', triggerBackupImport);
+      if (authBackupFile) {
+        authBackupFile.addEventListener('change', function () {
+          var file = authBackupFile.files && authBackupFile.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var obj = JSON.parse(String(reader.result || '{}'));
+              var acc = obj && obj.account;
+              if (!acc || !acc.username || String(acc.username).trim().length < 4) {
+                throw new Error('Tệp sao lưu không hợp lệ.');
+              }
+              var u = String(acc.username).trim();
+              var key = u.toLowerCase();
+              var disp = String(acc.name || u).trim();
+              var pass = String(acc.pass || '');
+              var hist = Array.isArray(obj.history) ? obj.history : [];
+              var users = getUsers();
+              if (pass) {
+                users[key] = { username: u, name: disp, pass: pass };
+                saveUsers(users);
+              }
+              saveHistory(u, hist);
+              setCurrentUser({ username: u, name: disp });
+              if (pass) {
+                apiPost('/api/auth/restore', { username: u, name: disp, password: pass, history: hist }).catch(function () {});
+              }
+              renderAuthAndHistory();
+              openAuthModal('login');
+              if (accountMsg) {
+                accountMsg.style.color = '#0f8a5f';
+                accountMsg.textContent = 'Đã khôi phục tài khoản và ' + hist.length + ' mục lịch sử!';
+              }
+            } catch (err) {
+              var targetMsg = getCurrentUser() ? accountMsg : authMsg;
+              if (targetMsg) {
+                targetMsg.style.color = 'var(--err-text)';
+                targetMsg.textContent = 'Không đọc được tệp sao lưu (.json).';
+              }
+            }
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+      }
+
       if (authForm) {
         authForm.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -2214,38 +2508,90 @@ BASE_HTML = """
             return;
           }
           var users = getUsers();
+
           if (authMode === 'register') {
             if (!displayName) {
               authMsg.style.color = 'var(--err-text)';
-              authMsg.textContent = 'Vui lòng nhập Tên hiển thị (bắt buộc để xem lịch sử).';
+              authMsg.textContent = 'Vui lòng nhập Tên hiển thị.';
               return;
             }
-            if (users[key]) {
-              authMsg.style.color = 'var(--err-text)';
-              authMsg.textContent = 'Tên đăng nhập này đã tồn tại. Hãy chọn tên khác hoặc chuyển sang Đăng nhập.';
-              return;
-            }
-            users[key] = { username: rawUser, name: displayName, pass: p };
-            saveUsers(users);
-            setCurrentUser({ username: rawUser, name: displayName });
-            authForm.reset();
-            closeAuthModal();
-            renderAuthAndHistory();
+            apiPost('/api/auth/register', { username: rawUser, name: displayName, password: p })
+              .then(function (res) {
+                if (!res.ok) {
+                  authMsg.style.color = 'var(--err-text)';
+                  authMsg.textContent = (res.data && res.data.error) || 'Không thể tạo tài khoản.';
+                  return;
+                }
+                users[key] = { username: res.data.user.username, name: res.data.user.name, pass: p };
+                saveUsers(users);
+                setCurrentUser(res.data.user);
+                authForm.reset();
+                closeAuthModal();
+                renderAuthAndHistory();
+              })
+              .catch(function () {
+                if (users[key]) {
+                  authMsg.style.color = 'var(--err-text)';
+                  authMsg.textContent = 'Tên đăng nhập này đã tồn tại.';
+                  return;
+                }
+                users[key] = { username: rawUser, name: displayName, pass: p };
+                saveUsers(users);
+                setCurrentUser({ username: rawUser, name: displayName });
+                authForm.reset();
+                closeAuthModal();
+                renderAuthAndHistory();
+              });
           } else {
-            if (!users[key]) {
-              authMsg.style.color = 'var(--err-text)';
-              authMsg.textContent = 'Tài khoản chưa tồn tại. Hãy chuyển sang tab "Tạo tài khoản".';
-              return;
-            }
-            if (users[key].pass !== p) {
-              authMsg.style.color = 'var(--err-text)';
-              authMsg.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
-              return;
-            }
-            setCurrentUser({ username: users[key].username || rawUser, name: users[key].name || rawUser });
-            authForm.reset();
-            closeAuthModal();
-            renderAuthAndHistory();
+            apiPost('/api/auth/login', { username: rawUser, password: p })
+              .then(function (res) {
+                if (res.ok && res.data && res.data.user) {
+                  users[key] = { username: res.data.user.username, name: res.data.user.name, pass: p };
+                  saveUsers(users);
+                  setCurrentUser(res.data.user);
+                  if (Array.isArray(res.data.history) && res.data.history.length) {
+                    saveHistory(res.data.user.username, res.data.history);
+                  }
+                  authForm.reset();
+                  closeAuthModal();
+                  renderAuthAndHistory();
+                  return;
+                }
+                /* Nếu server vừa khởi động lại nhưng trình duyệt có bản sao lưu cục bộ khớp mật khẩu -> tự khôi phục */
+                if (res.status === 404 && users[key] && users[key].pass === p) {
+                  var localRec = users[key];
+                  var localHist = getHistory(localRec.username || rawUser);
+                  apiPost('/api/auth/restore', {
+                    username: localRec.username || rawUser,
+                    name: localRec.name || rawUser,
+                    password: p,
+                    history: localHist
+                  }).catch(function () {});
+                  setCurrentUser({ username: localRec.username || rawUser, name: localRec.name || rawUser });
+                  authForm.reset();
+                  closeAuthModal();
+                  renderAuthAndHistory();
+                  return;
+                }
+                authMsg.style.color = 'var(--err-text)';
+                authMsg.textContent = (res.data && res.data.error) || 'Sai tên đăng nhập hoặc mật khẩu.';
+              })
+              .catch(function () {
+                if (!users[key]) {
+                  authMsg.style.color = 'var(--err-text)';
+                  authMsg.textContent = 'Tài khoản chưa tồn tại. Hãy chuyển sang tab "Tạo tài khoản".';
+                  return;
+                }
+                if (users[key].pass !== p) {
+                  authMsg.style.color = 'var(--err-text)';
+                  authMsg.textContent = 'Mật khẩu không đúng. Vui lòng thử lại.';
+                  return;
+                }
+                setCurrentUser({ username: users[key].username || rawUser, name: users[key].name || rawUser });
+                authForm.reset();
+                closeAuthModal();
+                renderAuthAndHistory();
+              });
           }
         });
       }
@@ -2274,6 +2620,7 @@ BASE_HTML = """
           var user = getCurrentUser();
           if (!user) return;
           saveHistory(user.username, []);
+          apiPost('/api/history/clear', {}).catch(function () {});
           renderAuthAndHistory();
         });
       }
@@ -2289,9 +2636,17 @@ BASE_HTML = """
           f.querySelectorAll('input[name], select[name], textarea[name]').forEach(function (inp) {
             params[inp.name] = inp.value;
           });
+          var entry = { path: actionPath, title: title, time: formatNow(), params: params };
           var list = getHistory(user.username);
-          list.unshift({ path: actionPath, title: title, time: formatNow(), params: params });
+          list.unshift(entry);
           saveHistory(user.username, list);
+          try {
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon('/api/history', new Blob([JSON.stringify(entry)], { type: 'application/json' }));
+            } else {
+              fetch('/api/history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry), keepalive: true });
+            }
+          } catch (e) {}
         });
       });
 
@@ -2311,6 +2666,7 @@ BASE_HTML = """
       } catch (e) {}
 
       renderAuthAndHistory();
+      syncSessionWithServer();
     })();
   </script>
 </body>
@@ -3328,6 +3684,216 @@ def module4():
     {detail_html}
     """
     return render_template_string(BASE_HTML, content=content, active_page="m4")
+
+
+
+
+# ============ API ĐĂNG KÝ, ĐĂNG NHẬP & LƯU LỊCH SỬ (SQLITE / POSTGRESQL) ============
+@app.route("/api/auth/me", methods=["GET"])
+def api_auth_me():
+    key = session.get("user_key")
+    if not key:
+        return jsonify({"authenticated": False})
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(f"SELECT username, display_name FROM users WHERE username_key = {_ph()}", (key,))
+        row = cur.fetchone()
+    finally:
+        conn.close()
+    if not row:
+        session.pop("user_key", None)
+        return jsonify({"authenticated": False})
+    return jsonify({
+        "authenticated": True,
+        "user": {"username": row[0], "name": row[1]},
+        "history": _get_user_history(key),
+    })
+
+
+@app.route("/api/auth/register", methods=["POST"])
+def api_auth_register():
+    data = request.get_json(silent=True) or {}
+    raw_user = str(data.get("username", "")).strip()
+    display_name = str(data.get("name", "")).strip()
+    password = str(data.get("password", "")).strip()
+    key = raw_user.lower()
+
+    if len(raw_user) < 4:
+        return jsonify({"error": "Tên đăng nhập cần tối thiểu 4 ký tự."}), 400
+    if not display_name:
+        return jsonify({"error": "Vui lòng nhập Tên hiển thị."}), 400
+    if len(password) < 4:
+        return jsonify({"error": "Mật khẩu cần tối thiểu 4 ký tự."}), 400
+
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(f"SELECT 1 FROM users WHERE username_key = {_ph()}", (key,))
+        if cur.fetchone():
+            return jsonify({"error": "Tên đăng nhập này đã tồn tại. Hãy chuyển sang tab Đăng nhập."}), 409
+        cur.execute(
+            f"INSERT INTO users (username_key, username, display_name, password_hash) VALUES ({_ph()}, {_ph()}, {_ph()}, {_ph()})",
+            (key, raw_user, display_name, generate_password_hash(password)),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    session.permanent = True
+    session["user_key"] = key
+    return jsonify({"user": {"username": raw_user, "name": display_name}, "history": []})
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def api_auth_login():
+    data = request.get_json(silent=True) or {}
+    raw_user = str(data.get("username", "")).strip()
+    password = str(data.get("password", "")).strip()
+    key = raw_user.lower()
+
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            f"SELECT username, display_name, password_hash FROM users WHERE username_key = {_ph()}",
+            (key,),
+        )
+        row = cur.fetchone()
+    finally:
+        conn.close()
+
+    if not row:
+        return jsonify({"error": 'Tài khoản chưa tồn tại. Hãy chuyển sang tab "Tạo tài khoản".'}), 404
+    if not check_password_hash(row[2], password):
+        return jsonify({"error": "Mật khẩu không đúng. Vui lòng thử lại."}), 401
+
+    session.permanent = True
+    session["user_key"] = key
+    return jsonify({
+        "user": {"username": row[0], "name": row[1]},
+        "history": _get_user_history(key),
+    })
+
+
+@app.route("/api/auth/restore", methods=["POST"])
+def api_auth_restore():
+    data = request.get_json(silent=True) or {}
+    raw_user = str(data.get("username", "")).strip()
+    display_name = str(data.get("name", "")).strip() or raw_user
+    password = str(data.get("password", "")).strip()
+    history = data.get("history") if isinstance(data.get("history"), list) else []
+    key = raw_user.lower()
+
+    if len(raw_user) < 4 or len(password) < 4:
+        return jsonify({"error": "Dữ liệu khôi phục không hợp lệ."}), 400
+
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(f"SELECT password_hash FROM users WHERE username_key = {_ph()}", (key,))
+        row = cur.fetchone()
+        if not row:
+            cur.execute(
+                f"INSERT INTO users (username_key, username, display_name, password_hash) VALUES ({_ph()}, {_ph()}, {_ph()}, {_ph()})",
+                (key, raw_user, display_name, generate_password_hash(password)),
+            )
+            for item in reversed(history[:30]):
+                if isinstance(item, dict) and item.get("path"):
+                    cur.execute(
+                        f"INSERT INTO calc_history (username_key, path, title, calc_time, params_json) VALUES ({_ph()}, {_ph()}, {_ph()}, {_ph()}, {_ph()})",
+                        (
+                            key,
+                            str(item.get("path", "")),
+                            str(item.get("title", "Phép tính BED")),
+                            str(item.get("time", "")),
+                            json.dumps(item.get("params") or {}, ensure_ascii=False),
+                        ),
+                    )
+            conn.commit()
+        elif not check_password_hash(row[0], password):
+            return jsonify({"error": "Mật khẩu không khớp."}), 401
+    finally:
+        conn.close()
+
+    session.permanent = True
+    session["user_key"] = key
+    return jsonify({"ok": True})
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def api_auth_logout():
+    session.pop("user_key", None)
+    return jsonify({"ok": True})
+
+
+@app.route("/api/history", methods=["POST"])
+def api_history_add():
+    key = session.get("user_key")
+    if not key:
+        return jsonify({"ok": False}), 401
+    data = request.get_json(silent=True) or {}
+    path = str(data.get("path", "")).strip()
+    title = str(data.get("title", "Phép tính BED")).strip()
+    calc_time = str(data.get("time", "")).strip()
+    params = data.get("params") if isinstance(data.get("params"), dict) else {}
+    if not path:
+        return jsonify({"ok": False}), 400
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            f"INSERT INTO calc_history (username_key, path, title, calc_time, params_json) VALUES ({_ph()}, {_ph()}, {_ph()}, {_ph()}, {_ph()})",
+            (key, path, title, calc_time, json.dumps(params, ensure_ascii=False)),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/history/sync", methods=["POST"])
+def api_history_sync():
+    key = session.get("user_key")
+    if not key:
+        return jsonify({"ok": False}), 401
+    data = request.get_json(silent=True) or {}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(f"DELETE FROM calc_history WHERE username_key = {_ph()}", (key,))
+        for item in reversed(items[:30]):
+            if isinstance(item, dict) and item.get("path"):
+                cur.execute(
+                    f"INSERT INTO calc_history (username_key, path, title, calc_time, params_json) VALUES ({_ph()}, {_ph()}, {_ph()}, {_ph()}, {_ph()})",
+                    (
+                        key,
+                        str(item.get("path", "")),
+                        str(item.get("title", "Phép tính BED")),
+                        str(item.get("time", "")),
+                        json.dumps(item.get("params") or {}, ensure_ascii=False),
+                    ),
+                )
+        conn.commit()
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/history/clear", methods=["POST"])
+def api_history_clear():
+    key = session.get("user_key")
+    if not key:
+        return jsonify({"ok": False}), 401
+    conn = _db_conn()
+    try:
+        cur = conn.cursor()
+        cur.execute(f"DELETE FROM calc_history WHERE username_key = {_ph()}", (key,))
+        conn.commit()
+    finally:
+        conn.close()
+    return jsonify({"ok": True})
 
 
 if __name__ == "__main__":
