@@ -996,7 +996,7 @@ BASE_HTML = """
       font: italic 700 15px/1 Georgia, 'Times New Roman', serif;
     }
     .formula-box ul { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-    .formula-box li { position: relative; padding-left: 24px; overflow-x: auto; }
+    .formula-box li { position: relative; padding-left: 24px; overflow: visible; }
     .formula-box li::before {
       content: "";
       position: absolute;
@@ -1007,12 +1007,21 @@ BASE_HTML = """
     }
     .math-pill {
       display: inline-block;
-      margin-top: 4px;
-      padding: 6px 14px;
+      max-width: 100%;
+      margin-top: 6px;
+      padding: 12px 18px;
+      line-height: 1.85;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface);
       color: var(--ink);
+      overflow-x: auto;
+      overflow-y: hidden;
+      vertical-align: middle;
+    }
+    .math-pill mjx-container {
+      margin: 2px 0 !important;
+      overflow: visible !important;
     }
     .nobr { white-space: nowrap; }
     .mini-eq {
@@ -1035,7 +1044,7 @@ BASE_HTML = """
       overflow: visible !important;
     }
     @media (max-width: 640px) {
-      .mini-eq { font-size: 11.5px; overflow-x: auto; justify-content: flex-start; }
+      .mini-eq { font-size: 11.5px; overflow-x: auto; overflow-y: hidden; justify-content: flex-start; }
     }
 
     /* ============ VALIDATION, SHARED DATASET & REPORT EXPORT ============ */
@@ -1129,10 +1138,11 @@ BASE_HTML = """
     .shared-check-ico svg { width: 16px; height: 16px; }
     .shared-regimen-title { font-size: 13.5px; font-weight: 800; color: var(--ink); }
     .shared-regimen-vals {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 2px;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.5;
     }
     .shared-module-grid {
       display: grid;
@@ -2378,9 +2388,9 @@ BASE_HTML = """
       var CUR_USER_KEY = 'radiobio.current.v3';
       var REPLAY_KEY = 'radiobio.replay.v3';
       var MODULE_NAMES = {
-        '/module1': 'BED cơ bản',
-        '/module2': 'BED có tái tăng sinh',
-        '/module3': 'Quy đổi phác đồ',
+        '/module1': 'BED (Không tái sinh)',
+        '/module2': 'BED (Có tái sinh)',
+        '/module3': 'Chuyển đổi phác đồ',
         '/module4': 'Sửa sai phân liều'
       };
 
@@ -3123,20 +3133,20 @@ BASE_HTML = """
           '</div>' +
           '<div class="shared-module-grid">' +
             '<button type="button" class="shared-mod-btn' + (curPath === '/module1' ? ' is-current' : '') + '" data-target="/module1">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M12 10v8M8 14h8"/></svg>' +
-              '<span>BED cơ bản</span>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01M16 14v4"/></svg>' +
+              '<span>BED (Không tái sinh)</span>' +
             '</button>' +
             '<button type="button" class="shared-mod-btn' + (curPath === '/module2' ? ' is-current' : '') + '" data-target="/module2">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>' +
-              '<span>BED có tái tăng sinh</span>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>' +
+              '<span>BED (Có tái sinh)</span>' +
             '</button>' +
             '<button type="button" class="shared-mod-btn' + (curPath === '/module3' ? ' is-current' : '') + '" data-target="/module3">' +
               '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>' +
-              '<span>Quy đổi phác đồ</span>' +
+              '<span>Chuyển đổi phác đồ</span>' +
             '</button>' +
             '<button type="button" class="shared-mod-btn' + (curPath === '/module4' ? ' is-current' : '') + '" data-target="/module4">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>' +
-              '<span>Hiệu chỉnh sai lệch</span>' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>' +
+              '<span>Sửa sai phân liều</span>' +
             '</button>' +
           '</div>';
 
@@ -3153,7 +3163,10 @@ BASE_HTML = """
           var totD = +(reg.n * reg.d).toFixed(2);
           var valsEl = d.getElementById('sharedRegimenVals');
           if (valsEl) {
-            valsEl.textContent = 'D = ' + totD + ' Gy  •  n = ' + reg.n + '  •  d = ' + reg.d + ' Gy  •  α/β = ' + reg.ab_tumor + ' Gy';
+            valsEl.innerHTML = '$D = ' + totD + '\\text{ Gy} \\;\\cdot\\; n = ' + reg.n + ' \\;\\cdot\\; d = ' + reg.d + '\\text{ Gy} \\;\\cdot\\; \\alpha/\\beta = ' + reg.ab_tumor + '\\text{ Gy}$';
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+              window.MathJax.typesetPromise([valsEl]).catch(function () {});
+            }
           }
         }
         refreshSharedSummary();
@@ -3336,71 +3349,66 @@ def home():
 def references():
     content = """
     <div class="card-header">
-      <h2>Hệ thống công thức, Bảng tham số & Tài liệu tham khảo</h2>
+      <h2>Công thức, Tham số & Tài liệu</h2>
       <p class="subtitle">Chuẩn hóa ký hiệu theo bài giảng trên lớp, Hall & Giaccia và Basic Clinical Radiobiology</p>
     </div>
 
     <table>
       <tr>
-        <th>Module / Đại lượng</th>
+        <th>Nội dung / Đại lượng</th>
         <th>Phương trình toán học</th>
         <th>Ký hiệu & Đơn vị</th>
       </tr>
       <tr>
-        <td>BED cơ bản (Module 1)</td>
-        <td>$\\text{BED} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$</td>
-        <td>$n$: số phân liều; $d$: liều/phân liều (Gy); $\\alpha/\\beta$ (Gy)</td>
+        <td>BED (Không tái sinh)</td>
+        <td>$\text{BED} = n \times d\left(1 + \dfrac{d}{\alpha/\beta}\right)$</td>
+        <td>$n$: số phân liều<br>$d$: liều/phân liều (Gy)<br>$\alpha/\beta$ (Gy)</td>
       </tr>
       <tr>
-        <td>Liều tương đương 2 Gy</td>
-        <td>$\\text{EQD2} = D \\times \\dfrac{d + \\alpha/\\beta}{2 + \\alpha/\\beta}$</td>
-        <td>$D = n \\times d$: tổng liều vật lý (Gy)</td>
+        <td>BED (Có tái sinh)</td>
+        <td>$\text{BED} = \text{BED}_0 - K \times (T - T_k)$ &nbsp;(khi $T &gt; T_k$)</td>
+        <td>$T$: thời gian xạ<br>$T_k$: thời gian trì hoãn (ngày)<br>$K$ (Gy/ngày)</td>
       </tr>
       <tr>
-        <td>BED có tái sinh (Module 2)</td>
-        <td>$\\text{BED} = \\text{BED}_0 - K \\times (T - T_k)$ &nbsp;(khi $T &gt; T_k$)</td>
-        <td>$T$: thời gian xạ; $T_k$: thời gian trì hoãn (ngày); $K$ (Gy/ngày)</td>
+        <td>Chuyển đổi phác đồ</td>
+        <td>$n_1 \times d_1\left(1 + \dfrac{d_1}{\alpha/\beta}\right) = n_2 \times d_2\left(1 + \dfrac{d_2}{\alpha/\beta}\right)$</td>
+        <td>$n_2$ làm tròn số nguyên và kiểm tra lại $\text{BED}_2$</td>
       </tr>
       <tr>
-        <td>Chuyển đổi phác đồ (Module 3)</td>
-        <td>$n_1 \\times d_1\\left(1 + \\dfrac{d_1}{\\alpha/\\beta}\\right) = n_2 \\times d_2\\left(1 + \\dfrac{d_2}{\\alpha/\\beta}\\right)$</td>
-        <td>$n_2$ làm tròn số nguyên và kiểm tra lại $\\text{BED}_2$</td>
-      </tr>
-      <tr>
-        <td>Sửa sai phân liều (Module 4)</td>
-        <td>$D_c = D_p - D_e \\quad ; \\quad d_c = \\dfrac{D_p \\times d_p - D_e \\times d_e}{D_p - D_e} \\quad ; \\quad n_c = \\dfrac{D_c}{d_c}$</td>
-        <td>$p$: kế hoạch; $e$: xạ sai; $c$: hiệu chỉnh</td>
+        <td>Sửa sai phân liều</td>
+        <td>$D_c = D_p - D_e \quad ; \quad d_c = \dfrac{D_p \times d_p - D_e \times d_e}{D_p - D_e} \quad ; \quad n_c = \dfrac{D_c}{d_c}$</td>
+        <td>$p$: kế hoạch<br>$e$: xạ sai<br>$c$: hiệu chỉnh</td>
       </tr>
     </table>
 
-    <h4 style="margin-top:20px;margin-bottom:8px;color:#0f294a;">Bảng tham số minh họa & nguyên tắc kiểm soát học thuật</h4>
+    <h4 style="margin-top:20px;margin-bottom:8px;color:#0f294a;">Bảng tham số minh họa</h4>
     <table>
       <tr>
         <th>Đối tượng mô / Endpoint</th>
-        <th>Giá trị $\\alpha/\\beta$ minh họa</th>
+        <th>Giá trị $\alpha/\beta$ minh họa</th>
         <th>Đặc điểm sinh học cần lưu ý</th>
       </tr>
       <tr>
-        <td>Mô bướu (đáp ứng sớm)</td>
-        <td>$10\\text{ Gy}$ (hoặc $4\\text{–}4{,}5\\text{ Gy}$ với u vú)</td>
-        <td>Có thể xuất hiện tái sinh nhanh sau thời gian trì hoãn $T_k \\approx 21\\text{–}28\\text{ ngày}$</td>
+        <td>Mô bướu</td>
+        <td>$10\text{ Gy}$ (hoặc $4\text{–}4{,}5\text{ Gy}$ với u vú)</td>
+        <td>Có thể xuất hiện tái sinh nhanh sau thời gian trì hoãn $T_k \approx 21\text{–}28\text{ ngày}$</td>
       </tr>
       <tr>
         <td>Mô lành đáp ứng sớm</td>
-        <td>$10\\text{ Gy}$ (niêm mạc, da)</td>
-        <td>Có khả năng tái sinh trong liệu trình; không mặc định $K = 0$ cho mọi mô lành</td>
+        <td>$10\text{ Gy}$ (niêm mạc, da)</td>
+        <td>Có khả năng tái sinh trong liệu trình<br>Không mặc định $K = 0$ cho mọi mô lành</td>
       </tr>
       <tr>
         <td>Mô lành đáp ứng muộn</td>
-        <td>$3\\text{ Gy}$ (tủy sống, xương, mô liên kết)</td>
-        <td>Nhạy mạnh với liều mỗi phân liều $d$; không so sánh trực tiếp BED khác $\\alpha/\\beta$</td>
+        <td>$3\text{ Gy}$ (tủy sống, xương, mô liên kết)</td>
+        <td>Nhạy mạnh với liều mỗi phân liều $d$<br>Không so sánh trực tiếp BED khác $\alpha/\beta$</td>
       </tr>
     </table>
 
     <div class="formula-box">
-      <h4>Tài liệu tham khảo</h4>
+      <h4>Tài liệu tiêu biểu</h4>
       <ul>
-        <li>Slide bài giảng & ghi chép môn Sinh học Bức xạ (Chương Liều hiệu dụng sinh học & Phân liều).</li>
+        <li>Slide bài giảng & ghi chép môn Sinh học Bức xạ (Chương 6: Mô hình tuyến tính bậc hai; Chương 7: Thời gian, liều, phân liều trong xạ trị).</li>
         <li>Hall EJ, Giaccia AJ — <em>Radiobiology for the Radiologist</em> (Chương 3 & Chương 23).</li>
         <li>Joiner MC, van der Kogel AJ — <em>Basic Clinical Radiobiology</em> (Chương 9–12 & Chương 16).</li>
       </ul>
@@ -3509,7 +3517,7 @@ def module1():
           <!-- ĐỒ THỊ: Cột so sánh BED giữa các nhóm mô -->
           <div class="chart-box">
             <h4>Biểu đồ cột: So sánh BED giữa các nhóm mô</h4>
-            <p class="chart-sub">Cùng tổng liều vật lý D = {res['dose_total']:.2f} Gy nhưng mô đáp ứng muộn (α/β nhỏ) có giá trị BED cao hơn rõ rệt so với mô bướu và mô lành đáp ứng sớm.</p>
+            <p class="chart-sub">Cùng tổng liều vật lý $D = {res['dose_total']:.2f}\\text{{ Gy}}$ nhưng mô đáp ứng muộn ($\\alpha/\\beta$ nhỏ) có giá trị $\\text{{BED}}$ cao hơn rõ rệt so với mô bướu và mô lành đáp ứng sớm.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM1"></canvas>
             </div>
@@ -3715,7 +3723,7 @@ def module2():
           <!-- ĐỒ THỊ: Đường cong suy giảm BED theo tổng thời gian điều trị T -->
           <div class="chart-box">
             <h4>Biểu đồ đường: Sự suy giảm BED {p_label.lower()} theo tổng thời gian điều trị T</h4>
-            <p class="chart-sub">Đường cong gãy khúc sau mốc T<sub>k</sub> = {p_tk:g} ngày (độ dốc −{p_k:g} Gy/ngày). Rút ngắn thời gian T (xạ trị tăng tốc) giúp bảo toàn BED.</p>
+            <p class="chart-sub">Đường cong gãy khúc sau mốc $T_k = {p_tk:g}\\text{{ ngày}}$ (độ dốc $-{p_k:g}\\text{{ Gy/ngày}}$). Rút ngắn thời gian $T$ (xạ trị tăng tốc) giúp bảo toàn $\\text{{BED}}$.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM2"></canvas>
             </div>
@@ -3963,7 +3971,7 @@ def module3():
           <!-- ĐỒ THỊ: Đường cong Đẳng hiệu quả (Iso-effect Curve) -->
           <div class="chart-box">
             <h4>Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d</h4>
-            <p class="chart-sub">Mọi điểm trên đường cong đều cho cùng BED = {res['bed1']:.2f} Gy (với α/β = {ab:g} Gy). Khi tăng d, tổng liều D cần thiết giảm xuống.</p>
+            <p class="chart-sub">Mọi điểm trên đường cong đều cho cùng $\\text{{BED}} = {res['bed1']:.2f}\\text{{ Gy}}$ (với $\\alpha/\\beta = {ab:g}\\text{{ Gy}}$). Khi tăng $d$, tổng liều $D$ cần thiết giảm xuống.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM3"></canvas>
             </div>
@@ -4197,7 +4205,7 @@ def module4():
 
           <!-- ĐỒ THỊ: Quỹ đạo tích lũy BED qua từng phân liều -->
           <div class="chart-box">
-            <h4>Biểu đồ quỹ đạo tích lũy BED qua từng phân liều (Kế hoạch vs. Sau sửa sai)</h4>
+            <h4>Biểu đồ quỹ đạo tích lũy BED qua từng phân liều (Kế hoạch và Sau sửa sai)</h4>
             <p class="chart-sub">Hiển thị độ lệch BED trong {res['n_e']} phân liều xạ sai đầu tiên (màu cam) và quá trình điều chỉnh {res['n_c_round']} phân liều còn lại (màu xanh ngọc) để hội tụ về đúng BED mục tiêu.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM4"></canvas>
