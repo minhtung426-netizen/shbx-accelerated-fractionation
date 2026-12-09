@@ -63268,7 +63268,176 @@ BASE_HTML = """
     }
     @media print { .assistant-slot,.assistant-panel,.assistant-backdrop,.language-switch { display:none !important; } }
 
-  </style>
+  
+    /* ============ DESKTOP LAYOUT NORMALIZATION ============
+       Keep the navigation and hero proportions stable when the browser's
+       zoom / OS scaling changes the CSS viewport (common across laptops).
+       This intentionally overrides only the sidebar + hero presentation. */
+    @media (min-width: 821px) {
+      .workspace {
+        grid-template-columns: clamp(220px, 18.8vw, 340px) minmax(0, 1fr) !important;
+        gap: 1.25vw !important;
+      }
+
+      .sidebar-shell {
+        position: sticky !important;
+        top: 1vw !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        align-self: start !important;
+        gap: 0 !important;
+      }
+
+      .sidebar-panel {
+        position: relative !important;
+        top: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        flex: 0 0 auto !important;
+        overflow: visible !important;
+        border-radius: 1.2vw !important;
+      }
+
+      .sidebar-caption {
+        padding: .95vw .95vw .45vw !important;
+        font-size: .62vw !important;
+      }
+
+      .nav-wrap {
+        padding: .12vw .68vw .55vw !important;
+      }
+
+      nav { gap: .32vw !important; }
+
+      nav a {
+        min-height: 2.35vw !important;
+        padding: .42vw .62vw !important;
+        gap: .55vw !important;
+        font-size: .68vw !important;
+        line-height: 1.4 !important;
+        border-radius: .68vw !important;
+      }
+
+      nav a svg {
+        width: 1vw !important;
+        height: 1vw !important;
+        flex-basis: 1vw !important;
+      }
+
+      .sidebar-illustration {
+        display: flex !important;
+        min-height: 0 !important;
+        margin: .55vw 0 .25vw !important;
+        gap: .25vw !important;
+        padding: .25vw .2vw .55vw !important;
+      }
+
+      .sidebar-atom {
+        width: min(7.4vw, 132px) !important;
+        height: min(6vw, 108px) !important;
+      }
+
+      .sidebar-illustration span {
+        font-size: .48vw !important;
+      }
+
+      header.hero {
+        padding: 1.9vw !important;
+        border-radius: 1.15vw !important;
+      }
+
+      .header-inner {
+        gap: 2.1vw !important;
+      }
+
+      header.hero h1 {
+        font-size: clamp(22px, 2.2vw, 40px) !important;
+        line-height: 1.18 !important;
+      }
+
+      header.hero p {
+        font-size: .78vw !important;
+        line-height: 1.65 !important;
+      }
+
+      header.hero p.hero-disclaimer {
+        font-size: .64vw !important;
+      }
+
+      .badge {
+        font-size: .59vw !important;
+        padding: .4vw .72vw !important;
+      }
+
+      .hero-mini-chart {
+        width: min(15.4vw, 275px) !important;
+        margin-top: .9vw !important;
+        padding: .55vw .68vw .45vw !important;
+        border-radius: .78vw !important;
+      }
+    }
+
+    @media (min-width: 821px) and (max-width: 1120px) {
+      .workspace {
+        grid-template-columns: clamp(220px, 18.8vw, 300px) minmax(0, 1fr) !important;
+      }
+    }
+
+  
+
+    /* ============ CHATBOX HEIGHT BALANCE — FILL AVAILABLE SIDEBAR SPACE ============
+       Keep the navigation at its natural full height and let the open chat
+       occupy the remaining viewport height instead of leaving an empty gap. */
+    @media (min-width: 821px) {
+      .sidebar-shell {
+        display: flex !important;
+        flex-direction: column !important;
+        align-self: start !important;
+        position: sticky !important;
+        top: 20px !important;
+        height: calc(100dvh - 40px) !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        gap: 12px !important;
+        padding-bottom: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      .sidebar-panel {
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .assistant-slot {
+        display: flex !important;
+        flex: 1 1 0 !important;
+        min-height: 240px !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+      }
+
+      .assistant-panel,
+      .assistant-slot.is-open .assistant-panel {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        max-height: 100% !important;
+      }
+    }
+</style>
 </head>
 <body>
   <div class="progress" id="progress"></div>
