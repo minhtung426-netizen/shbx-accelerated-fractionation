@@ -2676,45 +2676,50 @@ BASE_HTML = """
             <p>Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị</p>
             <p class="hero-disclaimer">* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.</p>
 
-            <!-- Biểu đồ minh họa Biological Effect vs Dose (Conventional vs Accelerated) -->
-            <div class="hero-mini-chart" aria-label="Biểu đồ minh họa Biological Effect theo liều xạ">
+            <!-- Biểu đồ minh họa BED hiệu dụng theo Thời gian điều trị T và mốc tái sinh Tk -->
+            <div class="hero-mini-chart" aria-label="Biểu đồ minh họa BED hiệu dụng theo thời gian điều trị T và mốc tái sinh Tk">
               <svg viewBox="0 0 260 125" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="rgba(220,240,255,0.16)" stroke-width="0.8" stroke-dasharray="2 2">
-                  <line x1="42" y1="16" x2="246" y2="16"/>
-                  <line x1="42" y1="36" x2="246" y2="36"/>
-                  <line x1="42" y1="56" x2="246" y2="56"/>
+                <g stroke="rgba(220,240,255,0.14)" stroke-width="0.8" stroke-dasharray="2 2">
+                  <line x1="42" y1="28" x2="246" y2="28"/>
+                  <line x1="42" y1="52" x2="246" y2="52"/>
                   <line x1="42" y1="76" x2="246" y2="76"/>
-                  <line x1="110" y1="12" x2="110" y2="96"/>
-                  <line x1="178" y1="12" x2="178" y2="96"/>
+                  <line x1="98" y1="14" x2="98" y2="96"/>
+                  <line x1="232" y1="14" x2="232" y2="96"/>
                 </g>
-                <line x1="42" y1="12" x2="42" y2="96" stroke="rgba(220,242,255,0.65)" stroke-width="1.2"/>
+                <!-- Vùng hao hụt tái sinh sau mốc Tk -->
+                <polygon points="155,28 232,28 232,76" fill="rgba(96,165,250,0.14)"/>
+                <!-- Mốc thời gian trì hoãn Tk -->
+                <line x1="155" y1="14" x2="155" y2="96" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+                <text x="155" y="10.5" text-anchor="middle" fill="#fde68a" font-size="8" font-weight="700" font-family="JetBrains Mono, monospace">Tk</text>
+                <!-- Trục tọa độ -->
+                <line x1="42" y1="14" x2="42" y2="96" stroke="rgba(220,242,255,0.65)" stroke-width="1.2"/>
                 <line x1="42" y1="96" x2="246" y2="96" stroke="rgba(220,242,255,0.65)" stroke-width="1.2"/>
-                <path d="M42 96 C78 60, 122 32, 178 21 C206 16, 226 15, 244 14" stroke="#60a5fa" stroke-width="2.2" fill="none"/>
-                <g fill="#60a5fa">
-                  <circle cx="42" cy="96" r="2.6"/><circle cx="76" cy="68" r="2.6"/><circle cx="110" cy="48" r="2.6"/>
-                  <circle cx="144" cy="33" r="2.6"/><circle cx="178" cy="23" r="2.6"/><circle cx="212" cy="17" r="2.6"/><circle cx="244" cy="14" r="2.6"/>
+                <!-- Quy ước (Conventional): kéo dài qua Tk nên BED bị gãy khúc giảm do -K(T - Tk) -->
+                <polyline points="42,28 155,28 232,76" stroke="#60a5fa" stroke-width="2.2" stroke-dasharray="4 3" fill="none" stroke-linejoin="round"/>
+                <circle cx="232" cy="76" r="2.8" fill="#60a5fa"/>
+                <!-- Gia tốc (Accelerated): rút ngắn thời gian T để bảo toàn BED -->
+                <polyline points="42,28 155,28 175,37" stroke="#5de3df" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+                <circle cx="42" cy="28" r="2.5" fill="#5de3df"/>
+                <circle cx="155" cy="28" r="2.7" fill="#fbbf24"/>
+                <circle cx="175" cy="37" r="3" fill="#5de3df"/>
+                <!-- Nhãn độ dốc hao hụt -->
+                <text x="206" y="45" text-anchor="middle" fill="#93c5fd" font-size="7.6" font-weight="600" font-family="JetBrains Mono, monospace">−K(T−Tk)</text>
+                <!-- Hộp chú thích -->
+                <rect x="48" y="52" width="82" height="28" rx="5" fill="rgba(4,22,48,0.72)" stroke="rgba(196,232,255,0.22)" stroke-width="0.8"/>
+                <line x1="54" y1="61" x2="68" y2="61" stroke="#5de3df" stroke-width="2.2"/>
+                <text x="72" y="64" fill="#e6f4ff" font-size="8.2" font-family="Be Vietnam Pro, sans-serif">Gia tốc</text>
+                <line x1="54" y1="72" x2="68" y2="72" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3 2"/>
+                <text x="72" y="75" fill="#e6f4ff" font-size="8.2" font-family="Be Vietnam Pro, sans-serif">Quy ước</text>
+                <!-- Nhãn trục -->
+                <g fill="rgba(220,242,255,0.84)" font-size="7.6" font-family="JetBrains Mono, monospace">
+                  <text x="38" y="31" text-anchor="end">BED₀</text>
+                  <text x="42" y="107" text-anchor="middle">0</text>
+                  <text x="98" y="107" text-anchor="middle">14</text>
+                  <text x="155" y="107" text-anchor="middle">28</text>
+                  <text x="232" y="107" text-anchor="middle">47</text>
                 </g>
-                <path d="M42 96 C82 82, 128 60, 178 39 C206 28, 226 22, 244 19" stroke="#5de3df" stroke-width="2.2" stroke-dasharray="4 3" fill="none"/>
-                <g fill="#5de3df">
-                  <circle cx="42" cy="96" r="2.6"/><circle cx="76" cy="84" r="2.6"/><circle cx="110" cy="70" r="2.6"/>
-                  <circle cx="144" cy="54" r="2.6"/><circle cx="178" cy="39" r="2.6"/><circle cx="212" cy="27" r="2.6"/><circle cx="244" cy="19" r="2.6"/>
-                </g>
-                <rect x="50" y="13" width="90" height="28" rx="5" fill="rgba(4,22,48,0.68)" stroke="rgba(196,232,255,0.22)" stroke-width="0.8"/>
-                <line x1="56" y1="22" x2="70" y2="22" stroke="#60a5fa" stroke-width="2"/>
-                <text x="74" y="25" fill="#e6f4ff" font-size="8.2" font-family="Be Vietnam Pro, sans-serif">Conventional</text>
-                <line x1="56" y1="33" x2="70" y2="33" stroke="#5de3df" stroke-width="2" stroke-dasharray="3 2"/>
-                <text x="74" y="36" fill="#e6f4ff" font-size="8.2" font-family="Be Vietnam Pro, sans-serif">Accelerated</text>
-                <g fill="rgba(220,242,255,0.82)" font-size="7.8" font-family="JetBrains Mono, monospace">
-                  <text x="36" y="19" text-anchor="end">1.0</text>
-                  <text x="36" y="59" text-anchor="end">0.5</text>
-                  <text x="36" y="99" text-anchor="end">0.0</text>
-                  <text x="42" y="108" text-anchor="middle">0</text>
-                  <text x="110" y="108" text-anchor="middle">20</text>
-                  <text x="178" y="108" text-anchor="middle">40</text>
-                  <text x="244" y="108" text-anchor="middle">60</text>
-                </g>
-                <text x="144" y="121" text-anchor="middle" fill="#e6f4ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Dose (Gy)</text>
-                <text x="11" y="56" text-anchor="middle" fill="#e6f4ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-90 11 56)">Biological Effect</text>
+                <text x="144" y="121" text-anchor="middle" fill="#e6f4ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif">Thời gian T (ngày)</text>
+                <text x="12" y="55" text-anchor="middle" fill="#e6f4ff" font-size="8.5" font-weight="600" font-family="Be Vietnam Pro, sans-serif" transform="rotate(-90 12 55)">BED hiệu dụng (Gy)</text>
               </svg>
             </div>
           </div>
@@ -3980,6 +3985,10 @@ BASE_HTML = """
     ["SINH HỌC BỨC XẠ · MÔ HÌNH LQ & BED", "RADIOBIOLOGY · LQ MODEL & BED"],
     ["Phân Liều Gia Tốc", "Accelerated Fractionation"],
     ["& Mô hình hóa BED", "& BED Modeling"],
+    ["Thời gian T (ngày)", "Time T (days)"],
+    ["BED hiệu dụng (Gy)", "Effective BED (Gy)"],
+    ["Gia tốc", "Accelerated"],
+    ["Quy ước", "Conventional"],
     ["Công cụ mô phỏng học thuật môn Sinh học Bức xạ — Khoa Vật lý – Vật lý Kỹ thuật (Chuyên ngành Vật lý Y khoa)", "Academic simulation tool for Radiation Biology — Faculty of Physics and Engineering Physics (Medical Physics major)"],
     ["Nhóm thực hiện: Nhóm 8", "Project team: Group 8"],
     ["Tài khoản lưu lịch sử", "Account for saving history"],
