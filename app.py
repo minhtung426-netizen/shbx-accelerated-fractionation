@@ -332,7 +332,7 @@ BASE_HTML = """
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#14308f">
-  <title>Accelerated Fractionation — LQ & BED Calculator</title>
+  <title>Phân Liều Gia Tốc — Mô hình LQ & Tính toán BED</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☢️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,7 +363,7 @@ BASE_HTML = """
     /* ============ DESIGN TOKENS ============ */
     :root {
       --bg: #f3f5fb;
-      --bg-glow-1: rgba(47, 91, 255, 0.10);
+      --bg-glow-1: rgba(18, 100, 168, 0.10);
       --bg-glow-2: rgba(14, 165, 233, 0.09);
       --surface: #ffffff;
       --surface-2: #f7f9ff;
@@ -373,8 +373,8 @@ BASE_HTML = """
       --text: #18233d;
       --ink: #0b1b3a;
       --muted: #5a6a86;
-      --primary: #2f5bff;
-      --primary-soft: #eaf0ff;
+      --primary: #1264a8;
+      --primary-soft: #eaf4fc;
       --warn-bg: #fff8e6;
       --warn-border: #f5a524;
       --warn-text: #7a4a05;
@@ -383,7 +383,7 @@ BASE_HTML = """
       --err-text: #992a2e;
       --input-bg: #ffffff;
       --code-bg: #eef2fb;
-      --grad: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+      --grad: linear-gradient(115deg, #1264a8 0%, #2388c8 100%);
       --shadow-md: 0 12px 32px -14px rgba(30, 50, 110, 0.28);
       --shadow-lg: 0 34px 70px -38px rgba(30, 50, 110, 0.45);
       --radius: 22px;
@@ -391,7 +391,7 @@ BASE_HTML = """
     }
     [data-theme="dark"] {
       --bg: #070b19;
-      --bg-glow-1: rgba(47, 91, 255, 0.18);
+      --bg-glow-1: rgba(14, 116, 180, 0.18);
       --bg-glow-2: rgba(14, 165, 233, 0.14);
       --surface: #0e1530;
       --surface-2: #121b3a;
@@ -401,8 +401,9 @@ BASE_HTML = """
       --text: #dfe6f7;
       --ink: #f3f6ff;
       --muted: #93a1c2;
-      --primary: #7b97ff;
-      --primary-soft: #16224d;
+      --primary: #4ea8e8;
+      --primary-soft: #102a49;
+      --grad: linear-gradient(115deg, #07568f 0%, #087bb4 100%);
       --warn-bg: rgba(245, 165, 36, 0.10);
       --warn-text: #f3d49b;
       --err-bg: rgba(229, 72, 77, 0.10);
@@ -439,8 +440,8 @@ BASE_HTML = """
         radial-gradient(900px 520px at 88% -4%, var(--bg-glow-1), transparent 60%),
         radial-gradient(760px 520px at -8% 42%, var(--bg-glow-2), transparent 60%);
     }
-    ::selection { background: rgba(47, 91, 255, 0.28); }
-    :focus-visible { outline: 3px solid rgba(47, 91, 255, 0.45); outline-offset: 2px; }
+    ::selection { background: rgba(18, 100, 168, 0.26); }
+    :focus-visible { outline: 3px solid rgba(18, 100, 168, 0.45); outline-offset: 2px; }
     strong { font-weight: 700; color: var(--ink); }
     mjx-container { color: inherit; }
 
@@ -450,7 +451,7 @@ BASE_HTML = """
       height: 3px;
       width: 0;
       z-index: 100;
-      background: linear-gradient(90deg, #06b6d4, #2563eb, #1d4ed8);
+      background: linear-gradient(90deg, #0ea5e9, #2388c8, #1264a8);
     }
 
     /* ============ INSTITUTION HEADER ============ */
@@ -983,7 +984,7 @@ BASE_HTML = """
     input:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(47, 91, 255, 0.16);
+      box-shadow: 0 0 0 4px rgba(18, 100, 168, 0.16);
     }
 
     .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
@@ -1001,14 +1002,14 @@ BASE_HTML = """
       font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 14px 28px -12px rgba(47, 91, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 28px -12px rgba(18, 100, 168, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
     button.btn-primary::after { content: "→"; font-size: 16px; transition: transform 0.2s ease; }
     button.btn-primary:hover {
       transform: translateY(-2px);
       filter: brightness(1.07);
-      box-shadow: 0 20px 34px -12px rgba(47, 91, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 34px -12px rgba(18, 100, 168, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
     button.btn-primary:hover::after { transform: translateX(4px); }
     button.btn-primary:active { transform: translateY(0); }
@@ -1381,7 +1382,7 @@ BASE_HTML = """
     .shared-mod-btn:hover {
       transform: translateY(-2px);
       border-color: var(--primary);
-      box-shadow: 0 8px 20px -12px rgba(47, 91, 255, 0.45);
+      box-shadow: 0 8px 20px -12px rgba(18, 100, 168, 0.45);
     }
     .shared-mod-btn.is-current {
       border-color: var(--primary);
@@ -1480,7 +1481,7 @@ BASE_HTML = """
       background: var(--grad);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 6px 16px -8px rgba(47, 91, 255, 0.55);
+      box-shadow: 0 6px 16px -8px rgba(18, 100, 168, 0.50);
     }
     .tissue-grid-single {
       display: grid;
@@ -1875,7 +1876,7 @@ BASE_HTML = """
       color: #fff;
       font-size: 22px;
       font-weight: 800;
-      box-shadow: 0 8px 20px rgba(47, 91, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(18, 100, 168, 0.25);
     }
     .auth-account-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .auth-account-name { font-size: 16px; font-weight: 800; color: var(--ink); }
@@ -1988,7 +1989,7 @@ BASE_HTML = """
       height: 20px;
       padding: 0 6px;
       border-radius: 999px;
-      background: #2f5bff;
+      background: #1264a8;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -2062,7 +2063,7 @@ BASE_HTML = """
     }
     .history-item:hover { background: var(--surface-2); }
     .history-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .history-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f5bff; flex: none; }
+    .history-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex: none; }
     .history-item-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .history-item-text strong { color: var(--ink); font-weight: 700; }
     .history-item-time { color: var(--muted); font-size: 12px; }
@@ -2353,13 +2354,13 @@ BASE_HTML = """
     .preset-pill:hover {
       border-color: var(--primary);
       color: var(--primary);
-      background: rgba(47, 91, 255, 0.06);
+      background: rgba(18, 100, 168, 0.07);
     }
     .preset-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: var(--grad);
+      border-color: #1e7cba;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(47, 91, 255, 0.25);
+      box-shadow: 0 6px 14px -4px rgba(18, 100, 168, 0.45);
     }
     .preset-meaning {
       margin-top: 10px;
@@ -2512,9 +2513,9 @@ BASE_HTML = """
       <div class="brand-lockup" aria-label="Thông tin trường và bộ môn">
         <a class="brand-logo brand-logo-school brand-logo-link"
            href="https://hcmus.edu.vn/" target="_blank" rel="noopener noreferrer"
-           aria-label="Mở trang chủ Trường Đại học Khoa học Tự nhiên – ĐHQG-HCM"
-           title="Trang chủ Trường Đại học Khoa học Tự nhiên – ĐHQG-HCM">
-          <img src="data:image/webp;base64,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" alt="Logo Trường Đại học Khoa học Tự nhiên - ĐHQG-HCM">
+           aria-label="Mở trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM"
+           title="Trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM">
+          <img src="data:image/webp;base64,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" alt="Logo Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM">
         </a>
         <span class="brand-divider" aria-hidden="true"></span>
         <a class="brand-logo brand-logo-department brand-logo-link"
@@ -2524,7 +2525,7 @@ BASE_HTML = """
           <img src="data:image/webp;base64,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" alt="Logo Bộ môn Vật lý Hạt nhân - Kỹ thuật Hạt nhân - Vật lý Y khoa">
         </a>
         <div class="brand-copy">
-          <strong>TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN – ĐHQG-HCM</strong>
+          <strong>TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG-HCM</strong>
           <span>BỘ MÔN VẬT LÝ HẠT NHÂN – KỸ THUẬT HẠT NHÂN – VẬT LÝ Y KHOA</span>
         </div>
       </div>
@@ -2661,7 +2662,7 @@ BASE_HTML = """
             <circle cx="133" cy="37" r="3.2" fill="currentColor"/>
             <circle cx="31" cy="84" r="3.2" fill="currentColor"/>
           </svg>
-          <span>RADIOBIOLOGY · LQ MODEL & BED</span>
+          <span>SINH HỌC BỨC XẠ · MÔ HÌNH LQ & BED</span>
         </div>
       </div>
     </aside>
@@ -2670,8 +2671,8 @@ BASE_HTML = """
       <header class="hero">
         <div class="header-inner">
           <div class="hero-copy">
-            <div class="badge">RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED</div>
-            <h1><span class="hl">Accelerated Fractionation</span><br>&amp; BED Modeling</h1>
+            <div class="badge">SINH HỌC BỨC XẠ · MÔ HÌNH TUYẾN TÍNH – BẬC HAI & BED</div>
+            <h1><span class="hl">Phân Liều Gia Tốc</span><br>&amp; Mô hình hóa BED</h1>
             <p>Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị</p>
             <p class="hero-disclaimer">* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.</p>
 
@@ -2729,7 +2730,7 @@ BASE_HTML = """
       <footer>
         <div class="foot">
           <svg class="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="#2f5bff"/>
+            <rect width="32" height="32" rx="9" fill="#1264a8"/>
             <path d="M6 9C13 10 17 16 20 23S26 25 27 25" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
             <circle cx="6" cy="9" r="2.4" fill="#fff"/>
           </svg>
@@ -2876,11 +2877,14 @@ BASE_HTML = """
       d.querySelectorAll('.kpi-value').forEach(function (el, idx) {
         if (el.hasAttribute('data-no-count')) { return; }
         var txt = el.textContent.trim();
-        var m = txt.match(/^(-?[0-9]+(?:[.][0-9]+)?)([^]*)$/);
+        var m = txt.match(/^([+-]?[0-9]+(?:[.,][0-9]+)?)([^]*)$/);
         if (!m) { return; }
         var numStr = m[1];
-        var target = parseFloat(numStr);
-        var dec = (numStr.split('.')[1] || '').length;
+        var useComma = numStr.indexOf(',') !== -1;
+        var hasPlus = numStr.charAt(0) === '+';
+        var target = parseFloat(numStr.replace(',', '.'));
+        var parts = numStr.split(/[.,]/);
+        var dec = (parts[1] || '').length;
         el.textContent = '';
         var n = d.createElement('span');
         n.className = 'num';
@@ -2893,14 +2897,19 @@ BASE_HTML = """
         if (reduce || !isFinite(target)) { return; }
         var start = null;
         var dur = 900;
+        function fmtNum(v) {
+          var s = v.toFixed(dec);
+          if (hasPlus && v >= 0) { s = '+' + s; }
+          return useComma ? s.replace('.', ',') : s;
+        }
         function step(ts) {
           if (start === null) { start = ts; }
           var p = Math.min((ts - start) / dur, 1);
           var e = 1 - Math.pow(1 - p, 3);
-          n.textContent = (target * e).toFixed(dec);
+          n.textContent = fmtNum(target * e);
           if (p < 1) { requestAnimationFrame(step); } else { n.textContent = numStr; }
         }
-        n.textContent = (0).toFixed(dec);
+        n.textContent = fmtNum(0);
         setTimeout(function () { requestAnimationFrame(step); }, 150 + idx * 90);
       });
 
@@ -3809,7 +3818,7 @@ BASE_HTML = """
   <script>
 (function(){
   'use strict';
-  const pairs = [["Kiểm tra kết nối Gemini thực tế", "Test actual Gemini connection"], ["Đã tìm thấy API key được lưu. Trạng thái Gemini chưa được xác minh; hãy nhấn “Kiểm tra kết nối Gemini thực tế”.", "A saved API key was found. Gemini connectivity has not been verified; click “Test actual Gemini connection”."], ["Chưa có Gemini API key. Giáo trình và các phép tính Python nội bộ vẫn dùng được.", "No Gemini API key is configured. The textbooks and built-in Python calculations remain available."], ["Đang gửi một yêu cầu kiểm tra thực tế đến Google Gemini API...", "Sending a live test request to the Google Gemini API..."], ["Đã lưu API key trên máy chủ. Đang kiểm tra khả năng gọi Gemini thực tế...", "The API key has been saved on the server. Testing live Gemini generation..."], ["Đang kiểm tra Gemini...", "Testing Gemini..."], ["Lưu khóa trên máy này", "Save API key on this device"], ["TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG-HCM", "UNIVERSITY OF SCIENCE, VNU-HCM"], ["BỘ MÔN VẬT LÝ HẠT NHÂN – KỸ THUẬT HẠT NHÂN – VẬT LÝ Y KHOA", "DEPARTMENT OF NUCLEAR PHYSICS – NUCLEAR ENGINEERING – MEDICAL PHYSICS"], ["Mở trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "Open the University of Science homepage"], ["Trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "University of Science homepage"], ["Thông tin trường và bộ môn", "University and department information"], ["Accelerated Fractionation — LQ & BED Calculator", "Accelerated Fractionation — LQ & BED Calculator"], ["ĐIỀU HƯỚNG", "NAVIGATION"], ["Tổng quan & Lý thuyết", "Overview & Theory"], ["BED (Không tái sinh)", "BED (Without Repopulation)"], ["BED (Có tái sinh)", "BED (With Repopulation)"], ["Chọn nhanh phác đồ mẫu:", "Load Sample Regimen:"], ["Ví dụ lớp (Vú)", "Classroom Example (Breast)"], ["Chuẩn → CHART", "Standard → CHART"], ["Chuẩn → RTOG HFX", "Standard → RTOG HFX"], ["Chênh lệch BED khi làm tròn", "BED Difference on Rounding"], ["Độc tính mô lành muộn", "Late Normal-Tissue Toxicity"], ["Cảnh báo độc tính mô lành muộn", "Late Normal-Tissue Toxicity Warning"], ["Bảo vệ mô lành đáp ứng muộn", "Late Normal-Tissue Sparing"], ["Hiệu chỉnh theo thời gian điều trị", "Adjust for Overall Treatment Time"], ["(tùy chọn mở rộng)", "(optional extension)"], ["Chuyển đổi phác đồ", "Regimen Conversion"], ["Sửa sai phân liều", "Fractionation Error Correction"], ["Công thức & Tham số", "Formulas & Parameters"], ["Lịch sử tính toán", "Calculation History"], ["Lịch sử", "History"], ["Xóa tất cả", "Clear All"], ["Đăng nhập", "Sign In"], ["Tài khoản lưu lịch sử", "Account for Saving History"], ["Tạo tài khoản", "Create Account"], ["Tên đăng nhập (tối thiểu 4 ký tự)", "Username (at least 4 characters)"], ["Tên hiển thị", "Display Name"], ["Mật khẩu (tối thiểu 4 ký tự)", "Password (at least 4 characters)"], ["Nhập mật khẩu (tối thiểu 4 ký tự)", "Enter password (at least 4 characters)"], ["Khôi phục tài khoản & lịch sử từ tệp sao lưu (.json)", "Restore account & history from a backup file (.json)"], ["Khôi phục (.json)", "Restore (.json)"], ["Sao lưu (.json)", "Back up (.json)"], ["Đăng xuất", "Sign Out"], ["Chuyển giao diện sáng / tối", "Toggle light / dark theme"], ["Sáng / Tối", "Light / Dark"], ["Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị", "A calculation system for biologically effective dose, regimen conversion, and fractionation error correction in radiotherapy"], ["* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.", "* This tool is for educational purposes only. It must not be used to prescribe or make clinical treatment decisions."], ["Công cụ mô phỏng học thuật môn Sinh học Bức xạ — Khoa Vật lý – Vật lý Kỹ thuật (Chuyên ngành Vật lý Y khoa)", "Academic simulation tool for Radiobiology — Faculty of Physics and Engineering Physics (Medical Physics major)"], ["Nhóm thực hiện: Nhóm 8", "Project team: Group 8"], ["Tổng quan đề tài", "Project Overview"], ["Mô hình hóa tác dụng sinh học của phân liều xạ trị dựa trên phương trình Tuyến tính – Bậc hai (LQ)", "Modeling the biological effects of radiotherapy fractionation using the Linear–Quadratic (LQ) model"], ["Trong xạ trị, cùng một tổng liều vật lý", "In radiotherapy, the same total physical dose"], ["nhưng thay đổi số phân liều", "but changing the number of fractions"], ["liều mỗi phân liều", "dose per fraction"], ["và tổng thời gian điều trị", "and overall treatment time"], ["sẽ tạo ra đáp ứng sinh học khác nhau trên", "can produce different biological responses in"], ["mô bướu", "tumour tissue"], ["mô lành", "normal tissue"], ["Website triển khai 4 phần tính toán thống nhất, phát triển từ giáo trình do", "The website provides four integrated calculation functions developed from the course materials provided by"], ["GVHD TS. Nguyễn Thị Cẩm Thu", "advisor Dr. Nguyễn Thị Cẩm Thu"], ["cung cấp.", "."], ["BED không tính đến tái sinh", "BED without repopulation"], ["Tính đồng thời", "Simultaneously calculate"], ["cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:", "for tumour tissue, early-responding normal tissue, and late-responding normal tissue:"], ["BED có tính đến tái sinh", "BED with repopulation"], ["Hiệu chỉnh theo tổng thời gian xạ", "Adjust for overall treatment time"], ["thời gian trì hoãn", "kick-off time"], ["và hệ số tái sinh", "and repopulation factor"], ["Chuyển đổi phác đồ điều trị", "Radiotherapy Regimen Conversion"], ["Chuyển đổi giữa các mức phân liều theo nguyên tắc đẳng hiệu quả, kèm số phân liều lý thuyết và làm tròn nguyên:", "Convert between fractionation schedules using the equieffective principle, including the theoretical number of fractions and integer rounding:"], ["Xác định tổng liều còn lại", "Determine the remaining total dose"], ["liều hiệu chỉnh", "corrected dose per fraction"], ["và số phân liều hiệu chỉnh", "and corrected number of fractions"], ["Đặc biệt, trong chiến lược", "In particular, in the"], ["xạ trị phân liều gia tốc (Accelerated Fractionation)", "accelerated fractionation radiotherapy"], ["cho ung thư đầu – cổ, việc rút ngắn tổng thời gian điều trị", "strategy for head and neck cancer, shortening the overall treatment time"], ["giúp triệt tiêu hiện tượng tái tăng sinh tế bào bướu sau mốc", "helps counteract accelerated tumour-cell repopulation after"], ["từ đó nâng cao tỷ lệ kiểm soát tại chỗ.", "thereby improving local tumour control."], ["hỗ trợ pha tăng cường (Boost) và quy đổi", "supporting a boost phase and"], ["Đây là cơ sở sinh học trực tiếp của", "This is the direct biological rationale for"], ["xạ trị tăng tốc (Accelerated Fractionation)", "accelerated radiotherapy (Accelerated Fractionation)"], ["nhằm ngăn chặn sự tăng sinh bù trừ của tế bào bướu khi kéo dài thời gian điều trị.", "to prevent compensatory tumour-cell proliferation during prolonged treatment."], ["Nền tảng sinh học & toán học cốt lõi", "Core Biological & Mathematical Concepts"], ["5 chữ R trong sinh học xạ trị:", "The 5 Rs of radiobiology:"], ["Repair", "Repair"], ["Reoxygenation", "Reoxygenation"], ["Redistribution", "Redistribution"], ["Repopulation", "Repopulation"], ["Radiosensitivity", "Radiosensitivity"], ["Sửa chữa", "Repair"], ["Tái tạo lại oxy", "Reoxygenation"], ["Tái phân bố", "Redistribution"], ["Tái dân số tế bào", "Repopulation"], ["Sự nhạy xạ", "Radiosensitivity"], ["Tỷ lệ sống sót tế bào (LQ):", "Cell survival fraction (LQ):"], ["phân liều bằng nhau:", "equal fractions:"], ["Liều hiệu dụng sinh học:", "Biologically effective dose:"], ["Công thức, Tham số & Tài liệu", "Formulas, Parameters & References"], ["Chuẩn hóa ký hiệu theo bài giảng trên lớp, Hall & Giaccia và Basic Clinical Radiobiology", "Notation standardized to the course lectures, Hall & Giaccia, and Basic Clinical Radiobiology"], ["Nội dung / Đại lượng", "Item / Quantity"], ["Phương trình toán học", "Mathematical Equation"], ["Ký hiệu & Đơn vị", "Symbols & Units"], ["số phân liều", "number of fractions"], ["liều/phân liều (Gy)", "dose per fraction (Gy)"], ["thời gian xạ", "overall treatment time"], ["thời gian trì hoãn (ngày)", "kick-off time (days)"], ["Chuyển đổi phác đồ", "Regimen Conversion"], ["làm tròn số nguyên và kiểm tra lại", "round to an integer and recalculate"], ["Sửa sai phân liều", "Fractionation Error Correction"], ["kế hoạch", "planned"], ["xạ sai", "incorrectly delivered"], ["hiệu chỉnh", "corrected"], ["Liều tương đương 2 Gy", "Equivalent Dose in 2 Gy Fractions"], ["Hao hụt liều do tái sinh", "Dose Loss Due to Repopulation"], ["Hằng số tái sinh chuẩn:", "Standard repopulation factor:"], ["(xương, mô liên kết);", "(bone, connective tissue);"], ["(tủy sống)", "(spinal cord)"], ["Bảng tham số các phác đồ tăng tốc chuẩn", "Standard Accelerated Fractionation Regimen Parameters"], ["Phác đồ", "Regimen"], ["Chiến lược phân liều", "Fractionation Strategy"], ["Thời gian $T$ (ngày)", "Overall Time $T$ (days)"], ["Các thử nghiệm lâm sàng & hướng dẫn chuẩn:", "Key clinical trials & guidelines:"], ["Bảng tham số minh họa", "Illustrative Parameter Table"], ["Đối tượng mô / Endpoint", "Tissue / Endpoint"], ["Giá trị", "Value"], ["minh họa", "illustrative"], ["Đặc điểm sinh học cần lưu ý", "Relevant Biological Characteristics"], ["Mô bướu", "Tumour"], ["Mô lành đáp ứng sớm", "Early-responding normal tissue"], ["Mô lành đáp ứng muộn", "Late-responding normal tissue"], ["Có thể xuất hiện tái sinh nhanh sau thời gian trì hoãn", "Accelerated repopulation may occur after a kick-off time"], ["Có khả năng tái sinh trong liệu trình", "May repopulate during the treatment course"], ["Không mặc định", "Do not assume"], ["cho mọi mô lành", "for all normal tissues"], ["Nhạy mạnh với liều mỗi phân liều", "Highly sensitive to dose per fraction"], ["Không so sánh trực tiếp BED khác", "BED values with different"], ["Tài liệu tiêu biểu", "Selected References"], ["Slide bài giảng & ghi chép môn Sinh học Bức xạ", "Radiobiology lecture slides and course notes"], ["Chương 6: Mô hình tuyến tính bậc hai và Chương 7: Thời gian, liều, phân liều trong xạ trị", "Chapter 6: The Linear–Quadratic Model; Chapter 7: Time, Dose, and Fractionation in Radiotherapy"], ["Thông số phác đồ xạ trị", "Radiotherapy Schedule Parameters"], ["Thông số phác đồ & thời gian điều trị chung", "Schedule Parameters & Overall Treatment Time"], ["Số phân liều", "Number of Fractions"], ["Số phân liều gốc", "Original Number of Fractions"], ["Số phân liều kế hoạch", "Planned Number of Fractions"], ["Số phân liều sai", "Number of Incorrect Fractions"], ["Số phân liều xạ sai", "Number of Incorrectly Delivered Fractions"], ["Số phân liều hiệu chỉnh", "Corrected Number of Fractions"], ["Liều mỗi phân liều", "Dose per Fraction"], ["Liều mỗi phân liều gốc", "Original Dose per Fraction"], ["Liều mỗi phân liều mới", "New Dose per Fraction"], ["Liều kế hoạch", "Planned Dose"], ["Liều đã phát sai", "Incorrectly Delivered Dose"], ["Tổng liều đối chiếu", "Reference Total Dose"], ["Tổng liều kế hoạch", "Planned Total Dose"], ["Tổng liều còn lại", "Remaining Total Dose"], ["Tổng liều vật lý", "Total Physical Dose"], ["Liều mỗi phân liều", "Dose per Fraction"], ["Tỷ số", "Ratio"], ["theo từng nhóm mô", "by Tissue Type"], ["Mô bướu (Gy)", "Tumour (Gy)"], ["Mô lành đáp ứng sớm (Gy)", "Early-responding Normal Tissue (Gy)"], ["Mô lành đáp ứng muộn (Gy)", "Late-responding Normal Tissue (Gy)"], ["BED Mô bướu", "Tumour BED"], ["BED Mô lành sớm", "Early-responding Normal Tissue BED"], ["BED Mô lành muộn", "Late-responding Normal Tissue BED"], ["Mô lành sớm", "Early-responding normal tissue"], ["Mô lành muộn", "Late-responding normal tissue"], ["niêm mạc, da", "mucosa, skin"], ["tủy sống, xương", "spinal cord, bone"], ["Tỷ số α/β", "α/β Ratio"], ["Tỷ số $\\alpha/\\beta$", "α/β Ratio"], ["Tỷ số \\alpha/\\beta", "α/β Ratio"], ["Thời gian xạ", "Treatment Time"], ["Thời gian xạ T", "Treatment Time T"], ["Thời gian trì hoãn", "Kick-off Time"], ["Hệ số tái sinh", "Repopulation Factor"], ["Chọn nhóm mô cần tính:", "Select Tissue Type(s) to Calculate:"], ["Cả ba", "All Three"], ["1. Mô bướu", "1. Tumour"], ["2. Mô lành đáp ứng sớm", "2. Early-responding Normal Tissue"], ["3. Mô lành đáp ứng muộn", "3. Late-responding Normal Tissue"], ["BED₀", "BED₀"], ["Hao hụt do tái sinh", "BED Loss Due to Repopulation"], ["BED hiệu chỉnh", "Corrected BED"], ["BED hiệu chỉnh (Gy)", "Corrected BED (Gy)"], ["Đối tượng / Endpoint", "Tissue / Endpoint"], ["Đối tượng", "Tissue"], ["Quá trình tính toán", "Calculation Steps"], ["Chi tiết thay số & Đối chiếu BED", "Substitution Details & BED Comparison"], ["Diễn giải & giới hạn:", "Interpretation & Limitations:"], ["Diễn giải & lưu ý học thuật:", "Interpretation & Academic Notes:"], ["Lưu ý kiểm tra", "Consistency Check"], ["Lưu ý kiểm tra $D = n \\times d$:", "Check $D = n \\times d$ consistency:"], ["Biểu đồ cột: So sánh BED giữa các nhóm mô", "Bar Chart: BED Comparison Across Tissue Types"], ["Biểu đồ đường: Sự suy giảm BED", "Line Chart: BED Reduction"], ["Biểu đồ quỹ đạo tích lũy BED qua từng phân liều (Kế hoạch và Sau sửa sai)", "Cumulative BED Across Fractions (Planned vs. Corrected)"], ["Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d", "Equieffective Curve (Iso-effect): Total Dose D vs. Dose per Fraction d"], ["Mọi điểm trên đường cong đều cho cùng", "Every point on the curve has the same"], ["Khi tăng $d$, tổng liều $D$ cần thiết giảm xuống.", "As $d$ increases, the required total dose $D$ decreases."], ["Số phân liều lý thuyết", "Theoretical Number of Fractions"], ["Phương án làm tròn xuống", "Rounded-Down Option"], ["Phương án làm tròn lên", "Rounded-Up Option"], ["Phương án làm tròn số phân liều", "Fraction-Count Rounding Option"], ["Làm tròn xuống", "Round Down"], ["Làm tròn lên", "Round Up"], ["Tổng liều mới", "New Total Dose"], ["Chênh lệch so với", "Difference from"], ["Giai đoạn điều trị", "Treatment Phase"], ["Kế hoạch ban đầu", "Original Plan"], ["Phần đã xạ sai", "Incorrectly Delivered Portion"], ["Phần hiệu chỉnh còn lại", "Remaining Corrected Portion"], ["Tham số đối chiếu BED", "BED Comparison Parameters"], ["Thêm pha tăng cường (Boost)", "Add Boost Phase"], ["Số phân liều pha tăng cường", "Boost Phase Fractions"], ["Liều mỗi phân liều pha tăng cường", "Boost Phase Dose per Fraction"], ["Phác đồ hoàn tất trước mốc tái sinh", "Regimen completed before repopulation kick-off time"], ["bảo toàn 100%", "preserving 100% of"], ["Thời gian điều trị vượt quá", "Treatment time exceeded"], ["do tái sinh tăng tốc.", "due to accelerated repopulation."], ["Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số", "Early-responding normal tissues (mucosa, skin) can also repopulate, so a repopulation factor"], ["khi cần tính tái sinh mô lành.", "can be entered when normal-tissue repopulation is modeled."], ["Tính BED có tái sinh", "Calculate BED with Repopulation"], ["Tình huống sai phân liều mẫu:", "Sample Fractionation Error Scenarios:"], ["Quá liều (Ví dụ lớp)", "Overdose (Classroom Example)"], ["Quá liều nặng", "Severe Overdose"], ["Thiếu liều (Giảm liều nhầm)", "Underdose (Accidental Dose Reduction)"], ["Độ lệch BED sau hiệu chỉnh", "Post-Correction BED Difference"], ["Đối chiếu mô lành đáp ứng muộn", "Late Normal-Tissue Comparison"], ["kiểm tra độ an toàn tủy sống/xương", "spinal cord/bone safety check"], ["Công thức này ưu tiên bảo toàn tổng liều vật lý", "This formula prioritizes preserving total physical dose"], ["và cân bằng", "and balancing"], ["sau đó đối chiếu lại độ lệch BED thực tế.", "then checks the actual BED deviation."], ["Tính hiệu chỉnh phân liều", "Calculate Fractionation Correction"], ["Tính chuyển đổi phác đồ", "Convert Regimen"], ["Nạp nhanh phác đồ thử nghiệm:", "Load Trial Regimen Preset:"], ["Tính BED & EQD2", "Calculate BED & EQD2"], ["Tỷ số điều trị thực tế", "Actual Therapeutic Ratio"], ["Tỷ số tham chiếu chuẩn", "Standard Reference Ratio"], ["Tỷ số điều trị", "Therapeutic Ratio"], ["Tăng lợi thế bảo vệ mô lành muộn", "Increased late normal-tissue sparing advantage"], ["Giảm lợi thế bảo vệ mô lành muộn", "Reduced late normal-tissue sparing advantage"], ["so với chuẩn 2 Gy", "vs. 2 Gy standard"], ["Mốc tham chiếu chuẩn (2.0 Gy)", "Standard reference benchmark (2.0 Gy)"], ["Nhận xét lâm sàng:", "Clinical Note:"], ["Cỡ liều mỗi buổi lớn", "Large dose per fraction"], ["Làm tăng mạnh BED ở mô lành đáp ứng muộn", "Sharply increases BED in late-responding normal tissue"], ["cần thận trọng nguy cơ biến chứng muộn ở tủy sống, xương.", "watch carefully for late complication risks in the spinal cord and bone."], ["Phân liều chuẩn", "Standard fractionation"], ["Mốc tham chiếu cơ bản trong lâm sàng, cân bằng giữa kiểm soát bướu và độc tính mô lành.", "Baseline clinical reference balancing tumour control and normal-tissue toxicity."], ["Cỡ liều nhỏ", "Small dose per fraction"], ["Phát huy hiệu ứng bảo vệ mô lành đáp ứng muộn (sparing effect), giảm đáng kể BED trên tủy sống và xương so với liều chuẩn.", "Enhances late normal-tissue sparing, substantially lowering BED on the spinal cord and bone compared with standard fractionation."], ["Biểu đồ cột: So sánh BED và EQD2 giữa các nhóm mô", "Bar Chart: BED and EQD2 Comparison Across Tissue Types"], ["Liều sinh học (Gy)", "Biological Dose (Gy)"], ["Tính BED", "Calculate BED"], ["Nạp lại ví dụ lớp", "Load Classroom Example"], ["Vui lòng kiểm tra lại các thông số đầu vào.", "Please check the input parameters."], ["Lỗi dữ liệu:", "Input Error:"], ["Tất cả thông số đầu vào phải là số dương (> 0).", "All input parameters must be positive numbers (> 0)."], ["Số phân liều (n) phải là số nguyên dương.", "The number of fractions (n) must be a positive integer."], ["Số phân liều (n) phải là số nguyên dương", "The number of fractions (n) must be a positive integer"], ["Liều mỗi phân liều (d) và thời gian xạ (T) phải là số dương (> 0).", "Dose per fraction (d) and treatment time (T) must be positive (> 0)."], ["Tỷ số α/β phải là số dương (> 0).", "The α/β ratio must be positive (> 0)."], ["Mô bướu (Tumor)", "Tumour"], ["màu cam", "orange"], ["màu xanh ngọc", "teal"], ["để hội tụ về đúng BED mục tiêu.", "to converge to the target BED."], ["Cùng tổng liều vật lý", "At the same total physical dose"], ["nhưng mô đáp ứng muộn", "late-responding tissue"], ["có giá trị", "has a"], ["cao hơn rõ rệt so với mô bướu và mô lành đáp ứng sớm.", "substantially higher value than tumour and early-responding normal tissue."], ["Rút ngắn thời gian", "Shortening the treatment time"], ["(xạ trị tăng tốc) giúp bảo toàn", "(accelerated radiotherapy) helps preserve"], ["Mô lành đáp ứng sớm cũng có thể tái sinh nên cho phép nhập riêng hệ số", "Early-responding normal tissue can also repopulate, so its repopulation factor can be entered separately rather than assuming"], ["thay vì mặc định bằng", "by default."], ["Giả định tổn thương dưới mức gây chết được sửa chữa hoàn toàn giữa các phân liều và chưa xét tái sinh tế bào theo thời gian. Không so sánh trực tiếp giá trị BED giữa hai endpoint có", "Assumes that sublethal damage is fully repaired between fractions and does not account for time-dependent cellular repopulation. Do not directly compare BED values for endpoints with different"], ["khác nhau.", "."], ["Website triển khai", "The website provides"], ["4 phần tính toán thống nhất", "four integrated calculation functions"], ["Số phân liều gốc (n1) phải là số nguyên dương.", "The original number of fractions (n1) must be a positive integer."], ["Số phân liều kế hoạch (n_p) phải là số nguyên dương.", "The planned number of fractions (n_p) must be a positive integer."], ["Số phân liều xạ sai (n_e) phải là số nguyên dương.", "The number of incorrectly delivered fractions (n_e) must be a positive integer."], ["Tổng liều vật lý (D)", "Total Physical Dose (D)"], ["Hao hụt do tái sinh", "BED Loss Due to Repopulation"], ["Biểu đồ đường:", "Line Chart:"], ["Đường cong gãy khúc sau mốc", "The curve changes slope after"], ["độ dốc", "slope"], ["ngày", "days"], ["Gy/ngày", "Gy/day"], ["phân liều", "fractions"], ["buổi", "session"], ["Tính đồng thời", "Calculate simultaneously"], ["Biểu đồ", "Chart"], ["Ví dụ lớp:", "Classroom example:"], ["Ví dụ lớp", "Classroom example"], ["Tính BED", "Calculate BED"], ["Công thức toán học", "Mathematical formula"], ["Mô lành đáp ứng sớm", "Early-responding normal tissue"], ["Mô lành đáp ứng muộn", "Late-responding normal tissue"], ["Tổng liều", "Total Dose"], ["Liều / phân liều", "Dose / Fraction"], ["Liều mỗi phân liều mới", "New Dose per Fraction"], ["Số phân liều mới", "New Number of Fractions"], ["Lượng BED giảm do tái sinh", "BED reduction due to repopulation"], ["Mức phân liều mới", "New Dose per Fraction"], ["Kế hoạch ban đầu (p)", "Original Plan (p)"], ["Phần đã xạ sai (e)", "Incorrectly Delivered Portion (e)"], ["Phần hiệu chỉnh còn lại (c)", "Remaining Corrected Portion (c)"], ["Tham số phác đồ & thời gian điều trị chung", "Schedule Parameters & Overall Treatment Time"], ["Thông số phác đồ & thời gian điều trị chung", "Schedule Parameters & Overall Treatment Time"], ["Phác đồ chuẩn ban đầu (1)", "Original Standard Regimen (1)"], ["Phác đồ mục tiêu (2) & đặc tính mô", "Target Regimen (2) & Tissue Characteristics"], ["Sửa sai phân liều", "Fractionation Error Correction"], ["BED cho mô lành và mô bướu không tính đến tái sinh", "BED for Tumour and Normal Tissues Without Repopulation"], ["BED cho mô lành và mô bướu tính đến tái sinh", "BED for Tumour and Normal Tissues with Repopulation"], ["Chuyển đổi phác đồ điều trị", "Radiotherapy Regimen Conversion"], ["Tỷ số $\\alpha/\\beta$ theo từng nhóm mô", "α/β Ratio by Tissue Type"], ["Nạp lại ví dụ lớp (60 Gy/30F)", "Reload classroom example (60 Gy/30 fractions)"], ["Nạp lại ví dụ lớp (60 Gy/30F, T=39)", "Reload classroom example (60 Gy/30 fractions, T = 39 days)"], ["Nạp lại ví dụ lớp (50 Gy/25F → 3 Gy)", "Reload classroom example (50 Gy/25 fractions → 3 Gy)"], ["Nạp lại ví dụ lớp (30×1.8 Gy, sai 5F×2 Gy)", "Reload classroom example (30 × 1.8 Gy, first 5 fractions incorrectly delivered at 2 Gy)"], ["Tổng liều vật lý (D)", "Total Physical Dose (D)"], ["Đối tượng", "Tissue"], ["Đặc điểm sinh học cần lưu ý", "Relevant Biological Characteristics"], ["Diễn giải học thuật:", "Academic Interpretation:"], ["Không được dùng để kê đơn hay quyết định điều trị lâm sàng.", "Must not be used to prescribe or make clinical treatment decisions."], ["Lưu ý:", "Note:"], ["Trợ lý học thuật Sinh học bức xạ", "Academic Radiobiology Assistant"], ["Chào bạn! Mình có thể hỗ trợ gì?", "Hello! How can I help you?"], ["Hỏi lý thuyết, xin ví dụ có lời giải, mô tả tình huống thực tế, gửi số liệu để tính hoặc nhờ hướng dẫn sử dụng website. Mình dùng giáo trình làm nền tảng, Gemini để phân tích/tổng hợp theo câu hỏi và Python để kiểm tra phép tính.", "Ask about theory, request worked examples, describe real-world scenarios, provide data for calculations, or get help using the website. I use the textbooks as the foundation and call Gemini when a new example or extended analysis is needed."], ["Hỏi Radiobiology AI", "Ask Radiobiology AI"], ["Hỏi trợ lý Sinh học bức xạ", "Ask the Radiobiology Assistant"], ["Mở Radiobiology AI Assistant", "Open Radiobiology AI Assistant"], ["Đóng cửa sổ chat", "Close chat window"], ["Đang truy xuất giáo trình, đối chiếu kiến thức và phân tích câu hỏi...", "Reviewing context and selecting an appropriate response..."], ["Không gửi được câu hỏi. Bạn thử lại nhé.", "Could not send your question. Please try again."], ["Mình chưa tạo được câu trả lời. Bạn thử diễn đạt theo cách khác nhé.", "I could not generate an answer. Please try rephrasing your question."], ["Máy chủ AI mất hơn 160 giây để phản hồi. Bạn kiểm tra kết nối Gemini/quota rồi thử lại; các phép tính trực tiếp bằng Python vẫn hoạt động.", "The AI server is taking too long to respond. Please try again shortly. Basic questions and built-in calculations can still be handled without Gemini."], ["Không kết nối được máy chủ trợ lý. Hãy kiểm tra cửa sổ CMD và kết nối Internet.", "Could not connect to the assistant server. Please check the CMD window and your Internet connection."], ["Kết nối Gemini cho câu hỏi nâng cao (không bắt buộc)", "Connect Gemini for advanced questions (optional)"], ["Khi kết nối API key, các câu hỏi chuyên môn sẽ dùng giáo trình làm nguồn chính và Gemini để tổng hợp, phân tích. Phép tính được kiểm chứng bằng Python. Tạo khóa tại", "Basic questions, textbook lookup, website guidance, and Python calculations work without an API key. Gemini is only used for advanced analysis or synthesis. Create a key at"], ["Không bật Billing nếu bạn chỉ muốn dùng Free Tier.", "Do not enable Billing if you only want to use the Free Tier."], ["Dán Gemini API key từ Google AI Studio", "Paste your Gemini API key from Google AI Studio"], ["Lưu khóa trên máy này", "Save key on this device"], ["Bạn chưa dán Gemini API key.", "You have not pasted a Gemini API key."], ["Đang lưu khóa...", "Saving key..."], ["Không lưu được Gemini API key.", "Could not save the Gemini API key."], ["Đã kết nối Gemini thành công.", "Gemini connected successfully."], ["Mình đã kết nối Gemini. Mình vẫn ưu tiên giáo trình và tính toán nội bộ; khi bạn cần ví dụ mới, ứng dụng thực tế hoặc phân tích chuyên sâu, mình sẽ dùng Gemini để trả lời đầy đủ hơn.", "Gemini is now connected. I will continue to prioritize the textbooks and built-in calculations. When you need a new example, practical application, or in-depth analysis, I will use Gemini to provide a more complete answer."], ["Chưa kết nối Gemini. Giáo trình, tra cứu PubMed và các phép tính nội bộ vẫn dùng được.", "Gemini is not connected. Textbook lookup, PubMed search, and built-in calculations are still available."], ["Không kiểm tra được trạng thái kết nối. Bạn vẫn có thể thử lưu API key.", "Could not check the connection status. You can still try saving your API key."], ["Chưa kết nối", "Not connected"], ["Đã trả lời bằng giáo trình/Python", "Answered using textbooks/Python"], ["Đang xử lý", "Processing"], ["Trợ lý đang suy nghĩ", "The assistant is thinking"], ["Bạn có thể hỏi về khái niệm, cơ chế, công thức, ví dụ học thuật, bài tập tính toán, phân liều gia tốc, đáp ứng mô, DNA, oxy, LQ/BED/EQD2 và cách dùng các chức năng của website.", "You can ask about concepts, mechanisms, formulas, academic examples, calculation exercises, accelerated fractionation, tissue response, DNA, oxygen, LQ/BED/EQD2, and how to use the website."], ["Mình sẽ ưu tiên trả lời nội bộ; chỉ chuyển sang Gemini khi cần phân tích/tổng hợp nâng cao hoặc ví dụ mới chưa có trong kho nội bộ.", "I will prioritize local answers and use Gemini only when advanced analysis, synthesis, or new examples not available in the local knowledge base are needed."], ["Mình hỗ trợ Sinh học bức xạ và Vật lý xạ trị.", "I can help with radiobiology and radiation therapy physics."], ["Bạn hãy nhập câu hỏi trước nhé.", "Please enter a question first."], ["Câu hỏi hơi dài. Bạn vui lòng rút gọn còn tối đa 4.000 ký tự.", "Your question is a little too long. Please shorten it to no more than 4,000 characters."], ["Bạn gửi câu hỏi hơi nhanh. Chờ một chút rồi thử lại nhé.", "You are sending questions too quickly. Please wait a moment and try again."], ["Mình nhận diện được dạng bài nhưng có thông số chưa hợp lệ:", "I recognized the problem type, but one or more parameters are invalid:"], ["Bạn kiểm tra lại giá trị và đơn vị nhé.", "Please check the values and units."], ["Chưa đủ thông tin để kết luận chắc chắn.", "There is not enough information to reach a confident conclusion."], ["Mình không tìm thấy đoạn giáo trình đủ sát để trả lời chắc chắn câu hỏi này.", "I could not find a sufficiently relevant textbook passage to answer this question confidently."], ["Nguồn tham khảo", "References"], ["Tài liệu tham khảo", "References"], ["Tìm kiếm tài liệu", "Search literature"], ["Tra cứu giáo trình", "Search textbooks"], ["Câu hỏi của bạn", "Your question"], ["Câu trả lời", "Answer"], ["Gửi câu hỏi", "Send question"], ["Nhập câu hỏi về Sinh học bức xạ...", "Ask a radiobiology question..."], ["Cài đặt Gemini API", "Gemini API settings"], ["Cài đặt kết nối AI", "AI connection settings"], ["Tạo khóa tại", "Create a key at"], ["Dữ liệu gửi lên Gemini có thể được Google dùng để cải thiện sản phẩm. Không nhập thông tin bệnh nhân hoặc dữ liệu định danh.", "Content sent to Gemini may be used by Google to improve its products. Do not enter patient information or personally identifying data."], ["Công cụ mô phỏng học thuật môn Sinh học Bức xạ", "Academic simulation tool for Radiobiology"], ["Khoa Vật lý – Vật lý Kỹ thuật", "Faculty of Physics and Engineering Physics"], ["Chuyên ngành Vật lý Y khoa", "Medical Physics major"], ["Trong xạ trị", "In radiotherapy"], ["cùng một tổng liều vật lý", "the same total physical dose"], ["tổng thời gian điều trị", "overall treatment time"], ["đáp ứng sinh học", "biological response"], ["trong xạ trị", "in radiotherapy"], ["sinh học bức xạ", "radiobiology"], ["vật lý xạ trị", "radiation therapy physics"], ["phân liều gia tốc", "accelerated fractionation"], ["hiệu chỉnh phân liều", "fractionation correction"], ["tái sinh tế bào", "cellular repopulation"], ["thời gian điều trị", "treatment time"], ["liều mỗi lần chiếu", "dose per fraction"], ["tổng liều vật lý", "total physical dose"], ["đường cong sống sót", "survival curve"], ["tỷ lệ sống sót", "surviving fraction"], ["tổn thương DNA", "DNA damage"], ["sửa chữa DNA", "DNA repair"], ["tái oxy hóa", "reoxygenation"], ["tái phân bố", "redistribution"], ["độ nhạy bức xạ", "radiosensitivity"], ["sửa chữa tổn thương dưới mức gây chết", "sublethal damage repair"], ["hiệu ứng oxy", "oxygen effect"], ["tỷ số tăng cường oxy", "oxygen enhancement ratio"], ["khả năng sống sót", "survival"], ["liều hiệu dụng sinh học", "biologically effective dose"], ["phương trình tuyến tính – bậc hai", "linear–quadratic equation"], ["mô hình tuyến tính – bậc hai", "linear–quadratic model"], ["công thức tính", "calculation formula"], ["ý nghĩa sinh học", "biological significance"], ["đáp ứng mô", "tissue response"], ["mô đáp ứng sớm", "early-responding tissue"], ["mô đáp ứng muộn", "late-responding tissue"], ["tổn thương dưới mức gây chết", "sublethal damage"], ["phân liều bằng nhau", "equal fractions"], ["hệ số tái sinh", "repopulation factor"], ["hệ số sửa chữa", "repair factor"], ["thông số đầu vào", "input parameters"], ["kết quả tính toán", "calculation results"], ["kết quả tính", "calculated result"], ["tổng quan đề tài", "project overview"], ["công thức & tham số", "formulas & parameters"], ["tổng quan & lý thuyết", "overview & theory"], ["đăng nhập", "sign in"], ["đăng xuất", "sign out"], ["tạo tài khoản", "create account"], ["khôi phục", "restore"], ["sao lưu", "back up"], ["thông tin trường và bộ môn", "university and department information"], ["điều hướng", "navigation"], ["tên đăng nhập", "username"], ["tên hiển thị", "display name"], ["mật khẩu", "password"], ["lịch sử tính toán", "calculation history"], ["xóa tất cả", "clear all"], ["hướng dẫn sử dụng", "user guide"], ["hướng dẫn", "guide"], ["chọn nhóm mô cần tính", "select tissue type(s) to calculate"], ["phác đồ điều trị", "treatment regimen"], ["phác đồ gốc", "original regimen"], ["phác đồ mới", "new regimen"], ["số phân liều mới", "new number of fractions"], ["liều mới mỗi phân liều", "new dose per fraction"], ["liều còn lại", "remaining dose"], ["sửa sai", "correction"], ["cảnh báo", "warning"], ["lưu ý", "note"], ["lưu ý học thuật", "academic note"], ["giải thích", "explanation"], ["tham số", "parameters"], ["đơn vị", "units"], ["giờ", "hours"], ["phút", "minutes"], ["Logo Bộ môn Vật lý Hạt nhân - Kỹ thuật Hạt nhân - Vật lý Y khoa", "Department of Nuclear Physics, Nuclear Engineering and Medical Physics logo"], ["Logo Trường Đại học Khoa học Tự nhiên - ĐHQG-HCM", "University of Science, VNU-HCM logo"], ["Mở trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "Open the University of Science homepage"], ["Trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "University of Science homepage"], ["Mở trang chủ Bộ môn Vật lý Hạt nhân – Kỹ thuật Hạt nhân – Vật lý Y khoa", "Open the Department of Nuclear Physics, Nuclear Engineering and Medical Physics homepage"], ["Trang chủ Bộ môn Vật lý Hạt nhân – Kỹ thuật Hạt nhân – Vật lý Y khoa", "Department of Nuclear Physics, Nuclear Engineering and Medical Physics homepage"], ["Nhập câu hỏi", "Enter your question"], ["Ví dụ: nhom8", "Example: group8"], ["Ví dụ: abc", "Example: abc"], ["Đóng", "Close"], ["Gửi", "Send"], ["Với phác đồ 6 tuần trên lớp", "For the 6-week classroom regimen"], ["Hiển thị độ lệch BED trong", "Display the BED difference during"], ["(Chương 9–12 & Chương 16).", "(Chapters 9–12 & Chapter 16)."], ["(Chương 3 & Chương 23).", "(Chapters 3 & Chapter 23)."], ["Đối chiếu BED", "BED comparison"], ["BED₀ (Không tái sinh)", "BED₀ (Without Repopulation)"], ["Đường đẳng hiệu quả", "Equieffective curve"], ["Đường đẳng hiệu quả (BED =", "Equieffective curve (BED ="], ["BED thực tế", "Actual BED"], ["BED mục tiêu", "Target BED"], ["Liều hiệu dụng sinh học (BED)", "Biologically Effective Dose (BED)"], ["Đây là website học tập và hỗ trợ tính toán về Sinh học bức xạ, Vật lý xạ trị, tập trung vào phân liều xạ trị và mô hình LQ/BED.", "This website is an educational platform for radiobiology and radiation therapy physics, with a focus on radiotherapy fractionation and the LQ/BED models."], ["Website có 4 chức năng tính toán chính:", "The website provides four main calculation functions:"], ["BED/EQD2 cơ bản; BED có hiệu chỉnh tái sinh theo thời gian; chuyển đổi phác đồ theo nguyên tắc đẳng hiệu quả BED; và tính phần liều hiệu chỉnh khi có sai khác phân liều.", "basic BED/EQD2; BED adjusted for time-dependent repopulation; regimen conversion based on BED equivalence; and calculation of dose corrections when delivered fractions differ from the planned schedule."], ["Ngoài ra còn có phần công thức, tham số và lý thuyết tham khảo.", "It also includes formulas, parameters, and reference theory."], ["Bạn có thể chọn chức năng ở thanh bên trái hoặc hỏi mình để được hướng dẫn chọn đúng chức năng.", "Select a function from the left navigation panel, or ask me to help you choose the appropriate tool."], ["Các kết quả chỉ phục vụ học tập, không dùng để quyết định điều trị lâm sàng.", "The results are for educational purposes only and must not be used to make clinical treatment decisions."], ["Website hiện có 4 nhóm tính toán:", "The website currently provides four calculation functions:"], ["BED cơ bản (Module 1):", "Basic BED (Module 1):"], ["tính BED và EQD2 từ số phân liều n, liều mỗi phân liều d và α/β; chưa xét tái sinh.", "calculates BED and EQD2 from the number of fractions n, dose per fraction d, and α/β; repopulation is not included."], ["BED có tái sinh (Module 2):", "BED with repopulation (Module 2):"], ["tính BED sau hiệu chỉnh theo tổng thời gian điều trị T, thời điểm bắt đầu tái sinh Tk và hệ số K.", "calculates BED after adjustment for overall treatment time T, repopulation kick-off time Tk, and factor K."], ["Chuyển đổi phác đồ (Module 3):", "Regimen conversion (Module 3):"], ["tìm số phân liều của phác đồ mới để đạt BED tương đương, sau đó so sánh phương án làm tròn.", "determines the number of fractions in a new regimen to achieve an equivalent BED, then compares integer-rounding options."], ["Sửa sai phân liều (Module 4):", "Fractionation error correction (Module 4):"], ["tính phần liều còn lại và liều mỗi phân liều hiệu chỉnh khi liều đã phát khác kế hoạch.", "calculates the remaining dose and corrected dose per fraction when the delivered dose differs from the plan."], ["Website còn có trang công thức/tham số và phần lý thuyết tổng quan.", "The website also includes a formulas/parameters page and an overview of the underlying theory."], ["Nếu bạn gửi mục tiêu cùng số liệu, mình sẽ chỉ module phù hợp và nói rõ còn thiếu thông số nào.", "If you provide your goal and available data, I can recommend the appropriate module and identify any missing parameters."], ["Bạn dùng website như sau:", "Use the website as follows:"], ["Chọn một chức năng ở thanh điều hướng bên trái.", "Select a function from the left navigation panel."], ["Nhập các thông số vào biểu mẫu (đọc đơn vị Gy, ngày và α/β ở nhãn từng ô).", "Enter the parameters in the form (check the units Gy, days, and α/β shown beside each field)."], ["Nhấn Tính toán để xem kết quả, bảng đối chiếu và đồ thị.", "Click Calculate to view the results, comparison table, and charts."], ["Chưa biết chọn chức năng nào? Hãy nói bạn muốn tính gì hoặc gửi nguyên đề bài; mình sẽ chỉ đúng module và liệt kê dữ liệu cần nhập.", "Not sure which function to choose? Tell me what you want to calculate or send the full problem; I will identify the correct module and list the required inputs."], ["Bạn chọn chức năng theo mục tiêu như sau:", "Choose a function based on your goal:"], ["Bạn gửi mục tiêu tính cùng các thông số đang có, mình sẽ chỉ chính xác module và dữ liệu còn thiếu.", "Share your calculation goal and the parameters you have; I will identify the appropriate module and any missing data."], ["Mình chỉ hỗ trợ các nội dung thuộc Sinh học bức xạ, Vật lý xạ trị và phân liều xạ trị.", "I can only help with topics related to radiobiology, radiation therapy physics, and radiotherapy fractionation."], ["Vì vậy, mình không thể trả lời câu hỏi không liên quan đến những chủ đề này nhé!", "I’m therefore unable to answer questions outside these subjects."], ["Các chữ R mô tả những yếu tố ảnh hưởng đến đáp ứng khi chia liều:", "The Rs describe factors that influence the response to fractionated irradiation:"], ["sửa chữa tổn thương dưới mức gây chết giữa các lần chiếu.", "repair of sublethal damage between fractions."], ["tế bào dịch chuyển qua các pha chu kỳ tế bào có độ nhạy xạ khác nhau.", "cells move through cell-cycle phases with different radiosensitivities."], ["các tế bào sống sót tăng sinh trở lại.", "surviving cells proliferate again."], ["vùng thiếu oxy có thể được oxy hóa tốt hơn giữa các phân liều.", "hypoxic regions may become better oxygenated between fractions."], ["độ nhạy hoặc tính kháng xạ nội tại của tế bào.", "the intrinsic radiosensitivity or radioresistance of cells."], ["Lưu ý: cách gọi chữ R thứ năm có thể khác giữa tài liệu; Hall & Giaccia nêu intrinsic resistance trong phần tổng kết.", "Note: the fifth R may be named differently across references; Hall & Giaccia use “intrinsic resistance” in their summary."], ["Phân liều gia tốc là cách rút ngắn tổng thời gian của liệu trình xạ trị so với lịch phân liều quy ước.", "Accelerated fractionation shortens the overall duration of a radiotherapy course compared with a conventional fractionation schedule."], ["Mục tiêu sinh học quan trọng là hạn chế thời gian để các tế bào u sống sót tăng sinh trong quá trình điều trị.", "An important biological aim is to limit the time available for surviving tumour cells to repopulate during treatment."], ["Tuy nhiên, rút ngắn thời gian có thể làm phản ứng sớm của mô lành nặng hơn; hiệu quả và độc tính phụ thuộc loại mô, liều mỗi phân liều, tổng liều và lịch điều trị.", "However, shortening treatment time may worsen early reactions in normal tissues; efficacy and toxicity depend on tissue type, dose per fraction, total dose, and schedule."], ["Không thể kết luận mọi khối u đều có lợi như nhau.", "The same benefit cannot be assumed for every tumour type."], ["Sinh học bức xạ là ngành nghiên cứu cách bức xạ ion hóa tác động lên hệ sống, từ phân tử và DNA đến tế bào, mô và cơ quan.", "Radiobiology studies how ionizing radiation affects living systems, from molecules and DNA to cells, tissues, and organs."], ["Trong xạ trị, lĩnh vực này giúp giải thích vì sao khối u và mô lành đáp ứng khác nhau, vì sao chia liều có ý nghĩa, và cách cân nhắc liều mỗi phân liều cùng thời gian điều trị.", "In radiotherapy, it helps explain why tumours and normal tissues respond differently, why fractionation matters, and how dose per fraction and treatment time influence biological response."], ["Nó là nền tảng sinh học để hiểu các mô hình LQ, BED/EQD2 và các yếu tố ảnh hưởng đến đáp ứng xạ trị.", "It provides the biological foundation for understanding the LQ model, BED/EQD2, and factors that influence radiotherapy response."], ["Mô hình tuyến tính–bậc hai (LQ) mô tả đáp ứng sống sót của tế bào theo liều bức xạ:", "The linear–quadratic (LQ) model describes cell-survival response as a function of radiation dose:"], ["biểu diễn thành phần tuyến tính;", "represents the linear component;"], ["là thành phần bậc hai.", "is the quadratic component."], ["Tỷ số α/β liên quan đến mức nhạy của mô với thay đổi liều mỗi phân liều.", "The α/β ratio is related to how sensitive a tissue is to changes in dose per fraction."], ["Trong phân liều, mô hình này là cơ sở để so sánh BED và EQD2.", "In fractionation analysis, this model provides the basis for comparing BED and EQD2."], ["LQ thường được dùng trong vùng liều phân liều thông thường; cần thận trọng khi ngoại suy sang liều mỗi phân liều rất cao.", "The LQ model is commonly used in the conventional fraction-size range; caution is required when extrapolating to very high doses per fraction."], ["EQD2 là tổng liều tương đương nếu toàn bộ liệu trình được phát với 2 Gy mỗi phân liều, theo mô hình LQ.", "EQD2 is the equivalent total dose if the entire course were delivered in 2 Gy fractions, according to the LQ model."], ["EQD2 giúp đưa các lịch phân liều khác nhau về cùng một mốc 2 Gy/phân liều để so sánh, nhưng kết quả phụ thuộc giá trị α/β được chọn và giả định của mô hình.", "EQD2 allows different fractionation schedules to be compared on a common 2 Gy-per-fraction basis, but the result depends on the selected α/β value and model assumptions."], ["BED (liều hiệu dụng sinh học) là đại lượng dùng để so sánh tác dụng sinh học dự đoán của các lịch phân liều khác nhau theo mô hình LQ.", "BED (biologically effective dose) is a quantity used to compare the predicted biological effects of different fractionation schedules under the LQ model."], ["BED không phải liều vật lý được máy xạ trị phát ra.", "BED is not the physical dose delivered by the radiotherapy machine."], ["Khi cần quy đổi về lịch 2 Gy/phân liều, dùng EQD2.", "Use EQD2 when converting to a 2 Gy-per-fraction reference schedule."], ["Nếu xét tái sinh theo thời gian, cần hiệu chỉnh thêm yếu tố thời gian theo mô hình đang áp dụng.", "When time-dependent repopulation is considered, an additional time correction is required according to the model being used."], ["Tỷ số α/β (Gy) trong mô hình LQ phản ánh mức độ đáp ứng của mô đối với thay đổi liều mỗi phân liều.", "The α/β ratio (Gy) in the LQ model reflects a tissue’s response to changes in dose per fraction."], ["Mô có α/β thấp thường nhạy hơn với thay đổi kích thước phân liều; mô có α/β cao ít nhạy hơn tương đối.", "Tissues with a low α/β ratio are generally more sensitive to changes in fraction size; tissues with a high α/β ratio are relatively less sensitive."], ["Các giá trị minh họa thường gặp là khoảng 10 Gy cho một số mô/endpoint đáp ứng sớm và khoảng 3 Gy cho nhiều mô đáp ứng muộn, nhưng giá trị thực tế phụ thuộc mô và endpoint cụ thể; không nên áp dụng máy móc.", "Common illustrative values are around 10 Gy for some early-responding tissues/endpoints and around 3 Gy for many late-responding tissues. Actual values depend on the specific tissue and endpoint and should not be applied indiscriminately."], ["Repair: tế bào khắc phục một phần tổn thương do bức xạ giữa các phân liều; quá trình này có thể làm giảm tổn thương còn tồn lưu.", "Repair: cells repair some radiation-induced damage between fractions; this can reduce residual damage."], ["Repopulation: các tế bào còn khả năng phân chia tăng sinh, làm thay đổi số lượng tế bào trong thời gian điều trị.", "Repopulation: surviving cells that retain the ability to divide proliferate, changing the cell population during treatment."], ["Nói ngắn gọn: repair là phục hồi tổn thương; repopulation là tăng sinh tế bào.", "In short, repair means damage recovery, whereas repopulation means cell proliferation."], ["Cả hai đều có thể ảnh hưởng đến đáp ứng của mô khi chia liều, nhưng cơ chế và cách đưa vào mô hình tính toán không giống nhau.", "Both can affect tissue response to fractionated irradiation, but their mechanisms and their treatment in calculation models are different."], ["Mình là Radiobiology AI Assistant, trợ lý học thuật của website.", "I am the Radiobiology AI Assistant, the website’s academic assistant."], ["Mình hỗ trợ Sinh học bức xạ, Vật lý xạ trị, phân liều và các công cụ tính toán trên trang.", "I can help with radiobiology, radiation therapy physics, fractionation, and the calculation tools on this site."], ["Không có gì nhé! Bạn cứ hỏi tiếp nếu còn phần nào muốn làm rõ.", "You’re welcome! Feel free to ask if you would like anything clarified."], ["Tạm biệt bạn! Chúc bạn học tốt. Khi cần hỗ trợ về Sinh học bức xạ, cứ quay lại nhé.", "Goodbye! Best of luck with your studies. Come back whenever you need help with radiobiology."], ["Mình vẫn hoạt động bình thường và sẵn sàng hỗ trợ bạn. Hôm nay mình cùng học phần nào nhé?", "I am working normally and ready to help. What would you like to study today?"], ["Bạn chỉ cần nhập câu hỏi ở ô phía dưới rồi nhấn Gửi hoặc Enter.", "Type your question in the box below, then press Send or Enter."], ["Mình ưu tiên tra giáo trình và tính toán nội bộ trước; chỉ dùng Gemini khi câu hỏi cần phân tích nâng cao.", "I prioritize textbook retrieval and built-in calculations; Gemini is used only when a question requires advanced analysis."], ["Bạn có thể hỏi lý thuyết, công thức, chọn module hoặc gửi số liệu tính toán.", "You can ask about theory, formulas, module selection, or provide data for calculations."], ["Không nhập dữ liệu định danh hay hồ sơ bệnh nhân nhé!", "Please do not enter personally identifying information or patient records."], ["bướu, đáp ứng sớm", "tumour and early-responding tissue"], ["đáp ứng muộn", "late-responding"], ["với u vú", "for breast tumours"], ["$\\text{BED}_2$ thực tế (Gy)", "$\\text{BED}_2$ actual (Gy)"], ["(không trừ tái sinh vì $", "(no repopulation correction is subtracted because $"], ["và", "and"], ["với", "with"], ["là", "is"], ["của", "of"], ["hoặc", "or"], ["trên", "on"], ["dưới", "below"], ["từ", "from"], ["theo", "according to"], ["khi", "when"], ["cho", "for"], ["một", "a"], ["các", "the"], ["Website này có những chức năng tính toán nào?", "What calculations can this website perform?"], ["Cho tôi một ví dụ tiêu chuẩn để tính BED, trình bày lời giải từng bước.", "Give me a standard BED calculation example with a step-by-step solution."], ["Giải thích ngắn gọn phân liều gia tốc và vai trò của tái sinh.", "Briefly explain accelerated fractionation and the role of repopulation."], ["**Ví dụ minh họa LET bằng số:** giả sử một hạt mang điện truyền trung bình", "**Numerical LET illustration:** suppose a charged particle transfers an average of"],
+  const pairs = [["Kiểm tra kết nối Gemini thực tế", "Test actual Gemini connection"], ["Đã tìm thấy API key được lưu. Trạng thái Gemini chưa được xác minh; hãy nhấn “Kiểm tra kết nối Gemini thực tế”.", "A saved API key was found. Gemini connectivity has not been verified; click “Test actual Gemini connection”."], ["Chưa có Gemini API key. Giáo trình và các phép tính Python nội bộ vẫn dùng được.", "No Gemini API key is configured. The textbooks and built-in Python calculations remain available."], ["Đang gửi một yêu cầu kiểm tra thực tế đến Google Gemini API...", "Sending a live test request to the Google Gemini API..."], ["Đã lưu API key trên máy chủ. Đang kiểm tra khả năng gọi Gemini thực tế...", "The API key has been saved on the server. Testing live Gemini generation..."], ["Đang kiểm tra Gemini...", "Testing Gemini..."], ["Lưu khóa trên máy này", "Save API key on this device"], ["TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG-HCM", "UNIVERSITY OF SCIENCE, VNU-HCM"], ["BỘ MÔN VẬT LÝ HẠT NHÂN – KỸ THUẬT HẠT NHÂN – VẬT LÝ Y KHOA", "DEPARTMENT OF NUCLEAR PHYSICS – NUCLEAR ENGINEERING – MEDICAL PHYSICS"], ["Mở trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "Open the University of Science homepage"], ["Trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "University of Science homepage"], ["Thông tin trường và bộ môn", "University and department information"], ["Accelerated Fractionation — LQ & BED Calculator", "Accelerated Fractionation — LQ & BED Calculator"], ["ĐIỀU HƯỚNG", "NAVIGATION"], ["Tổng quan & Lý thuyết", "Overview & Theory"], ["BED (Không tái sinh)", "BED (Without Repopulation)"], ["BED (Có tái sinh)", "BED (With Repopulation)"], ["Chọn nhanh phác đồ mẫu:", "Load Sample Regimen:"], ["Ví dụ lớp (Vú)", "Classroom Example (Breast)"], ["Chuẩn → CHART", "Standard → CHART"], ["Chuẩn → RTOG HFX", "Standard → RTOG HFX"], ["Chênh lệch BED khi làm tròn", "BED Difference on Rounding"], ["Độc tính mô lành muộn", "Late Normal-Tissue Toxicity"], ["Cảnh báo độc tính mô lành muộn", "Late Normal-Tissue Toxicity Warning"], ["Bảo vệ mô lành đáp ứng muộn", "Late Normal-Tissue Sparing"], ["Hiệu chỉnh theo thời gian điều trị", "Adjust for Overall Treatment Time"], ["(tùy chọn mở rộng)", "(optional extension)"], ["Chuyển đổi phác đồ", "Regimen Conversion"], ["Sửa sai phân liều", "Fractionation Error Correction"], ["Công thức & Tham số", "Formulas & Parameters"], ["Lịch sử tính toán", "Calculation History"], ["Lịch sử", "History"], ["Xóa tất cả", "Clear All"], ["Đăng nhập", "Sign In"], ["Tài khoản lưu lịch sử", "Account for Saving History"], ["Tạo tài khoản", "Create Account"], ["Tên đăng nhập (tối thiểu 4 ký tự)", "Username (at least 4 characters)"], ["Tên hiển thị", "Display Name"], ["Mật khẩu (tối thiểu 4 ký tự)", "Password (at least 4 characters)"], ["Nhập mật khẩu (tối thiểu 4 ký tự)", "Enter password (at least 4 characters)"], ["Khôi phục tài khoản & lịch sử từ tệp sao lưu (.json)", "Restore account & history from a backup file (.json)"], ["Khôi phục (.json)", "Restore (.json)"], ["Sao lưu (.json)", "Back up (.json)"], ["Đăng xuất", "Sign Out"], ["Chuyển giao diện sáng / tối", "Toggle light / dark theme"], ["Sáng / Tối", "Light / Dark"], ["Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị", "A calculation system for biologically effective dose, regimen conversion, and fractionation error correction in radiotherapy"], ["* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.", "* This tool is for educational purposes only. It must not be used to prescribe or make clinical treatment decisions."], ["Công cụ mô phỏng học thuật môn Sinh học Bức xạ — Khoa Vật lý – Vật lý Kỹ thuật (Chuyên ngành Vật lý Y khoa)", "Academic simulation tool for Radiobiology — Faculty of Physics and Engineering Physics (Medical Physics major)"], ["Nhóm thực hiện: Nhóm 8", "Project team: Group 8"], ["Tổng quan đề tài", "Project Overview"], ["Mô hình hóa tác dụng sinh học của phân liều xạ trị dựa trên phương trình Tuyến tính – Bậc hai (LQ)", "Modeling the biological effects of radiotherapy fractionation using the Linear–Quadratic (LQ) model"], ["Trong xạ trị, cùng một tổng liều vật lý", "In radiotherapy, the same total physical dose"], ["nhưng thay đổi số phân liều", "but changing the number of fractions"], ["liều mỗi phân liều", "dose per fraction"], ["và tổng thời gian điều trị", "and overall treatment time"], ["sẽ tạo ra đáp ứng sinh học khác nhau trên", "can produce different biological responses in"], ["mô bướu", "tumour tissue"], ["mô lành", "normal tissue"], ["Website triển khai 4 phần tính toán thống nhất, phát triển từ giáo trình do", "The website provides four integrated calculation functions developed from the course materials provided by"], ["GVHD TS. Nguyễn Thị Cẩm Thu", "advisor Dr. Nguyễn Thị Cẩm Thu"], ["cung cấp.", "."], ["BED không tính đến tái sinh", "BED without repopulation"], ["Tính đồng thời", "Simultaneously calculate"], ["cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:", "for tumour tissue, early-responding normal tissue, and late-responding normal tissue:"], ["BED có tính đến tái sinh", "BED with repopulation"], ["Hiệu chỉnh theo tổng thời gian xạ", "Adjust for overall treatment time"], ["thời gian trì hoãn", "kick-off time"], ["và hệ số tái sinh", "and repopulation factor"], ["Chuyển đổi phác đồ điều trị", "Radiotherapy Regimen Conversion"], ["Chuyển đổi giữa các mức phân liều theo nguyên tắc đẳng hiệu quả, kèm số phân liều lý thuyết và làm tròn nguyên:", "Convert between fractionation schedules using the equieffective principle, including the theoretical number of fractions and integer rounding:"], ["Xác định tổng liều còn lại", "Determine the remaining total dose"], ["liều hiệu chỉnh", "corrected dose per fraction"], ["và số phân liều hiệu chỉnh", "and corrected number of fractions"], ["Đặc biệt, trong chiến lược", "In particular, in the"], ["xạ trị phân liều gia tốc (Accelerated Fractionation)", "accelerated fractionation radiotherapy"], ["cho ung thư đầu – cổ, việc rút ngắn tổng thời gian điều trị", "strategy for head and neck cancer, shortening the overall treatment time"], ["giúp triệt tiêu hiện tượng tái tăng sinh tế bào bướu sau mốc", "helps counteract accelerated tumour-cell repopulation after"], ["từ đó nâng cao tỷ lệ kiểm soát tại chỗ.", "thereby improving local tumour control."], ["hỗ trợ pha tăng cường (Boost) và quy đổi", "supporting a boost phase and"], ["Đây là cơ sở sinh học trực tiếp của", "This is the direct biological rationale for"], ["xạ trị tăng tốc (Accelerated Fractionation)", "accelerated radiotherapy (Accelerated Fractionation)"], ["nhằm ngăn chặn sự tăng sinh bù trừ của tế bào bướu khi kéo dài thời gian điều trị.", "to prevent compensatory tumour-cell proliferation during prolonged treatment."], ["Nền tảng sinh học & toán học cốt lõi", "Core Biological & Mathematical Concepts"], ["6 chữ R trong sinh học xạ trị:", "The 5 Rs of radiobiology:"], ["Repair", "Repair"], ["Reoxygenation", "Reoxygenation"], ["Redistribution", "Redistribution"], ["Repopulation", "Repopulation"], ["Radiosensitivity", "Radiosensitivity"], ["Sửa chữa", "Repair"], ["Tái tạo lại oxy", "Reoxygenation"], ["Tái phân bố", "Redistribution"], ["Tái dân số tế bào", "Repopulation"], ["Sự nhạy xạ", "Radiosensitivity"], ["Tỷ lệ sống sót tế bào (LQ):", "Cell survival fraction (LQ):"], ["phân liều bằng nhau:", "equal fractions:"], ["Liều hiệu dụng sinh học:", "Biologically effective dose:"], ["Công thức, Tham số & Tài liệu", "Formulas, Parameters & References"], ["Chuẩn hóa ký hiệu theo bài giảng trên lớp, Hall & Giaccia và Basic Clinical Radiobiology", "Notation standardized to the course lectures, Hall & Giaccia, and Basic Clinical Radiobiology"], ["Nội dung / Đại lượng", "Item / Quantity"], ["Phương trình toán học", "Mathematical Equation"], ["Ký hiệu & Đơn vị", "Symbols & Units"], ["số phân liều", "number of fractions"], ["liều/phân liều (Gy)", "dose per fraction (Gy)"], ["thời gian xạ", "overall treatment time"], ["thời gian trì hoãn (ngày)", "kick-off time (days)"], ["Chuyển đổi phác đồ", "Regimen Conversion"], ["làm tròn số nguyên và kiểm tra lại", "round to an integer and recalculate"], ["Sửa sai phân liều", "Fractionation Error Correction"], ["kế hoạch", "planned"], ["xạ sai", "incorrectly delivered"], ["hiệu chỉnh", "corrected"], ["Liều tương đương 2 Gy", "Equivalent Dose in 2 Gy Fractions"], ["Hao hụt liều do tái sinh", "Dose Loss Due to Repopulation"], ["Hằng số tái sinh chuẩn:", "Standard repopulation factor:"], ["(xương, mô liên kết);", "(bone, connective tissue);"], ["(tủy sống)", "(spinal cord)"], ["Bảng tham số các phác đồ tăng tốc chuẩn", "Standard Accelerated Fractionation Regimen Parameters"], ["Phác đồ", "Regimen"], ["Chiến lược phân liều", "Fractionation Strategy"], ["Thời gian $T$ (ngày)", "Overall Time $T$ (days)"], ["Các thử nghiệm lâm sàng & hướng dẫn chuẩn:", "Key clinical trials & guidelines:"], ["Bảng tham số minh họa", "Illustrative Parameter Table"], ["Đối tượng mô / Endpoint", "Tissue / Endpoint"], ["Giá trị", "Value"], ["minh họa", "illustrative"], ["Đặc điểm sinh học cần lưu ý", "Relevant Biological Characteristics"], ["Mô bướu", "Tumour"], ["Mô lành đáp ứng sớm", "Early-responding normal tissue"], ["Mô lành đáp ứng muộn", "Late-responding normal tissue"], ["Có thể xuất hiện tái sinh nhanh sau thời gian trì hoãn", "Accelerated repopulation may occur after a kick-off time"], ["Có khả năng tái sinh trong liệu trình", "May repopulate during the treatment course"], ["Không mặc định", "Do not assume"], ["cho mọi mô lành", "for all normal tissues"], ["Nhạy mạnh với liều mỗi phân liều", "Highly sensitive to dose per fraction"], ["Không so sánh trực tiếp BED khác", "BED values with different"], ["Tài liệu tiêu biểu", "Selected References"], ["Slide bài giảng & ghi chép môn Sinh học Bức xạ", "Radiobiology lecture slides and course notes"], ["Chương 6: Mô hình tuyến tính bậc hai và Chương 7: Thời gian, liều, phân liều trong xạ trị", "Chapter 6: The Linear–Quadratic Model; Chapter 7: Time, Dose, and Fractionation in Radiotherapy"], ["Thông số phác đồ xạ trị", "Radiotherapy Schedule Parameters"], ["Thông số phác đồ & thời gian điều trị chung", "Schedule Parameters & Overall Treatment Time"], ["Số phân liều", "Number of Fractions"], ["Số phân liều gốc", "Original Number of Fractions"], ["Số phân liều kế hoạch", "Planned Number of Fractions"], ["Số phân liều sai", "Number of Incorrect Fractions"], ["Số phân liều xạ sai", "Number of Incorrectly Delivered Fractions"], ["Số phân liều hiệu chỉnh", "Corrected Number of Fractions"], ["Liều mỗi phân liều", "Dose per Fraction"], ["Liều mỗi phân liều gốc", "Original Dose per Fraction"], ["Liều mỗi phân liều mới", "New Dose per Fraction"], ["Liều kế hoạch", "Planned Dose"], ["Liều đã phát sai", "Incorrectly Delivered Dose"], ["Tổng liều đối chiếu", "Reference Total Dose"], ["Tổng liều kế hoạch", "Planned Total Dose"], ["Tổng liều còn lại", "Remaining Total Dose"], ["Tổng liều vật lý", "Total Physical Dose"], ["Liều mỗi phân liều", "Dose per Fraction"], ["Tỷ số", "Ratio"], ["theo từng nhóm mô", "by Tissue Type"], ["Mô bướu (Gy)", "Tumour (Gy)"], ["Mô lành đáp ứng sớm (Gy)", "Early-responding Normal Tissue (Gy)"], ["Mô lành đáp ứng muộn (Gy)", "Late-responding Normal Tissue (Gy)"], ["BED Mô bướu", "Tumour BED"], ["BED Mô lành sớm", "Early-responding Normal Tissue BED"], ["BED Mô lành muộn", "Late-responding Normal Tissue BED"], ["Mô lành sớm", "Early-responding normal tissue"], ["Mô lành muộn", "Late-responding normal tissue"], ["niêm mạc, da", "mucosa, skin"], ["tủy sống, xương", "spinal cord, bone"], ["Tỷ số α/β", "α/β Ratio"], ["Tỷ số $\\alpha/\\beta$", "α/β Ratio"], ["Tỷ số \\alpha/\\beta", "α/β Ratio"], ["Thời gian xạ", "Treatment Time"], ["Thời gian xạ T", "Treatment Time T"], ["Thời gian trì hoãn", "Kick-off Time"], ["Hệ số tái sinh", "Repopulation Factor"], ["Chọn nhóm mô cần tính:", "Select Tissue Type(s) to Calculate:"], ["Cả ba", "All Three"], ["1. Mô bướu", "1. Tumour"], ["2. Mô lành đáp ứng sớm", "2. Early-responding Normal Tissue"], ["3. Mô lành đáp ứng muộn", "3. Late-responding Normal Tissue"], ["BED₀", "BED₀"], ["Hao hụt do tái sinh", "BED Loss Due to Repopulation"], ["BED hiệu chỉnh", "Corrected BED"], ["BED hiệu chỉnh (Gy)", "Corrected BED (Gy)"], ["Đối tượng / Endpoint", "Tissue / Endpoint"], ["Đối tượng", "Tissue"], ["Quá trình tính toán", "Calculation Steps"], ["Chi tiết thay số & Đối chiếu BED", "Substitution Details & BED Comparison"], ["Diễn giải & giới hạn:", "Interpretation & Limitations:"], ["Diễn giải & lưu ý học thuật:", "Interpretation & Academic Notes:"], ["Lưu ý kiểm tra", "Consistency Check"], ["Lưu ý kiểm tra $D = n \\times d$:", "Check $D = n \\times d$ consistency:"], ["Biểu đồ cột: So sánh BED giữa các nhóm mô", "Bar Chart: BED Comparison Across Tissue Types"], ["Biểu đồ đường: Sự suy giảm BED", "Line Chart: BED Reduction"], ["Biểu đồ quỹ đạo tích lũy BED qua từng phân liều (Kế hoạch và Sau sửa sai)", "Cumulative BED Across Fractions (Planned vs. Corrected)"], ["Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d", "Equieffective Curve (Iso-effect): Total Dose D vs. Dose per Fraction d"], ["Mọi điểm trên đường cong đều cho cùng", "Every point on the curve has the same"], ["Khi tăng $d$, tổng liều $D$ cần thiết giảm xuống.", "As $d$ increases, the required total dose $D$ decreases."], ["Số phân liều lý thuyết", "Theoretical Number of Fractions"], ["Phương án làm tròn xuống", "Rounded-Down Option"], ["Phương án làm tròn lên", "Rounded-Up Option"], ["Phương án làm tròn số phân liều", "Fraction-Count Rounding Option"], ["Làm tròn xuống", "Round Down"], ["Làm tròn lên", "Round Up"], ["Tổng liều mới", "New Total Dose"], ["Chênh lệch so với", "Difference from"], ["Giai đoạn điều trị", "Treatment Phase"], ["Kế hoạch ban đầu", "Original Plan"], ["Phần đã xạ sai", "Incorrectly Delivered Portion"], ["Phần hiệu chỉnh còn lại", "Remaining Corrected Portion"], ["Tham số đối chiếu BED", "BED Comparison Parameters"], ["Thêm pha tăng cường (Boost)", "Add Boost Phase"], ["Số phân liều pha tăng cường", "Boost Phase Fractions"], ["Liều mỗi phân liều pha tăng cường", "Boost Phase Dose per Fraction"], ["Phác đồ hoàn tất trước mốc tái sinh", "Regimen completed before repopulation kick-off time"], ["bảo toàn 100%", "preserving 100% of"], ["Thời gian điều trị vượt quá", "Treatment time exceeded"], ["do tái sinh tăng tốc.", "due to accelerated repopulation."], ["Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số", "Early-responding normal tissues (mucosa, skin) can also repopulate, so a repopulation factor"], ["khi cần tính tái sinh mô lành.", "can be entered when normal-tissue repopulation is modeled."], ["Tính BED có tái sinh", "Calculate BED with Repopulation"], ["Tình huống sai phân liều mẫu:", "Sample Fractionation Error Scenarios:"], ["Quá liều (Ví dụ lớp)", "Overdose (Classroom Example)"], ["Quá liều nặng", "Severe Overdose"], ["Thiếu liều (Giảm liều nhầm)", "Underdose (Accidental Dose Reduction)"], ["Độ lệch BED sau hiệu chỉnh", "Post-Correction BED Difference"], ["Đối chiếu mô lành đáp ứng muộn", "Late Normal-Tissue Comparison"], ["kiểm tra độ an toàn tủy sống/xương", "spinal cord/bone safety check"], ["Công thức này ưu tiên bảo toàn tổng liều vật lý", "This formula prioritizes preserving total physical dose"], ["và cân bằng", "and balancing"], ["sau đó đối chiếu lại độ lệch BED thực tế.", "then checks the actual BED deviation."], ["Tính hiệu chỉnh phân liều", "Calculate Fractionation Correction"], ["Tính chuyển đổi phác đồ", "Convert Regimen"], ["Nạp nhanh phác đồ thử nghiệm:", "Load Trial Regimen Preset:"], ["Tính BED & EQD2", "Calculate BED & EQD2"], ["Tỷ số điều trị thực tế", "Actual Therapeutic Ratio"], ["Tỷ số tham chiếu chuẩn", "Standard Reference Ratio"], ["Tỷ số điều trị", "Therapeutic Ratio"], ["Tăng lợi thế bảo vệ mô lành muộn", "Increased late normal-tissue sparing advantage"], ["Giảm lợi thế bảo vệ mô lành muộn", "Reduced late normal-tissue sparing advantage"], ["so với chuẩn 2 Gy", "vs. 2 Gy standard"], ["Mốc tham chiếu chuẩn (2.0 Gy)", "Standard reference benchmark (2.0 Gy)"], ["Nhận xét lâm sàng:", "Clinical Note:"], ["Cỡ liều mỗi buổi lớn", "Large dose per fraction"], ["Làm tăng mạnh BED ở mô lành đáp ứng muộn", "Sharply increases BED in late-responding normal tissue"], ["cần thận trọng nguy cơ biến chứng muộn ở tủy sống, xương.", "watch carefully for late complication risks in the spinal cord and bone."], ["Phân liều chuẩn", "Standard fractionation"], ["Mốc tham chiếu cơ bản trong lâm sàng, cân bằng giữa kiểm soát bướu và độc tính mô lành.", "Baseline clinical reference balancing tumour control and normal-tissue toxicity."], ["Cỡ liều nhỏ", "Small dose per fraction"], ["Phát huy hiệu ứng bảo vệ mô lành đáp ứng muộn (sparing effect), giảm đáng kể BED trên tủy sống và xương so với liều chuẩn.", "Enhances late normal-tissue sparing, substantially lowering BED on the spinal cord and bone compared with standard fractionation."], ["Biểu đồ cột: So sánh BED và EQD2 giữa các nhóm mô", "Bar Chart: BED and EQD2 Comparison Across Tissue Types"], ["Liều sinh học (Gy)", "Biological Dose (Gy)"], ["Tính BED", "Calculate BED"], ["Nạp lại ví dụ lớp", "Load Classroom Example"], ["Vui lòng kiểm tra lại các thông số đầu vào.", "Please check the input parameters."], ["Lỗi dữ liệu:", "Input Error:"], ["Tất cả thông số đầu vào phải là số dương (> 0).", "All input parameters must be positive numbers (> 0)."], ["Số phân liều (n) phải là số nguyên dương.", "The number of fractions (n) must be a positive integer."], ["Số phân liều (n) phải là số nguyên dương", "The number of fractions (n) must be a positive integer"], ["Liều mỗi phân liều (d) và thời gian xạ (T) phải là số dương (> 0).", "Dose per fraction (d) and treatment time (T) must be positive (> 0)."], ["Tỷ số α/β phải là số dương (> 0).", "The α/β ratio must be positive (> 0)."], ["Mô bướu (Tumor)", "Tumour"], ["màu cam", "orange"], ["màu xanh ngọc", "teal"], ["để hội tụ về đúng BED mục tiêu.", "to converge to the target BED."], ["Cùng tổng liều vật lý", "At the same total physical dose"], ["nhưng mô đáp ứng muộn", "late-responding tissue"], ["có giá trị", "has a"], ["cao hơn rõ rệt so với mô bướu và mô lành đáp ứng sớm.", "substantially higher value than tumour and early-responding normal tissue."], ["Rút ngắn thời gian", "Shortening the treatment time"], ["(xạ trị tăng tốc) giúp bảo toàn", "(accelerated radiotherapy) helps preserve"], ["Mô lành đáp ứng sớm cũng có thể tái sinh nên cho phép nhập riêng hệ số", "Early-responding normal tissue can also repopulate, so its repopulation factor can be entered separately rather than assuming"], ["thay vì mặc định bằng", "by default."], ["Giả định tổn thương dưới mức gây chết được sửa chữa hoàn toàn giữa các phân liều và chưa xét tái sinh tế bào theo thời gian. Không so sánh trực tiếp giá trị BED giữa hai endpoint có", "Assumes that sublethal damage is fully repaired between fractions and does not account for time-dependent cellular repopulation. Do not directly compare BED values for endpoints with different"], ["khác nhau.", "."], ["Website triển khai", "The website provides"], ["4 phần tính toán thống nhất", "four integrated calculation functions"], ["Số phân liều gốc (n1) phải là số nguyên dương.", "The original number of fractions (n1) must be a positive integer."], ["Số phân liều kế hoạch (n_p) phải là số nguyên dương.", "The planned number of fractions (n_p) must be a positive integer."], ["Số phân liều xạ sai (n_e) phải là số nguyên dương.", "The number of incorrectly delivered fractions (n_e) must be a positive integer."], ["Tổng liều vật lý (D)", "Total Physical Dose (D)"], ["Hao hụt do tái sinh", "BED Loss Due to Repopulation"], ["Biểu đồ đường:", "Line Chart:"], ["Đường cong gãy khúc sau mốc", "The curve changes slope after"], ["độ dốc", "slope"], ["ngày", "days"], ["Gy/ngày", "Gy/day"], ["phân liều", "fractions"], ["buổi", "session"], ["Tính đồng thời", "Calculate simultaneously"], ["Biểu đồ", "Chart"], ["Ví dụ lớp:", "Classroom example:"], ["Ví dụ lớp", "Classroom example"], ["Tính BED", "Calculate BED"], ["Công thức toán học", "Mathematical formula"], ["Mô lành đáp ứng sớm", "Early-responding normal tissue"], ["Mô lành đáp ứng muộn", "Late-responding normal tissue"], ["Tổng liều", "Total Dose"], ["Liều / phân liều", "Dose / Fraction"], ["Liều mỗi phân liều mới", "New Dose per Fraction"], ["Số phân liều mới", "New Number of Fractions"], ["Lượng BED giảm do tái sinh", "BED reduction due to repopulation"], ["Mức phân liều mới", "New Dose per Fraction"], ["Kế hoạch ban đầu (p)", "Original Plan (p)"], ["Phần đã xạ sai (e)", "Incorrectly Delivered Portion (e)"], ["Phần hiệu chỉnh còn lại (c)", "Remaining Corrected Portion (c)"], ["Tham số phác đồ & thời gian điều trị chung", "Schedule Parameters & Overall Treatment Time"], ["Thông số phác đồ & thời gian điều trị chung", "Schedule Parameters & Overall Treatment Time"], ["Phác đồ chuẩn ban đầu (1)", "Original Standard Regimen (1)"], ["Phác đồ mục tiêu (2) & đặc tính mô", "Target Regimen (2) & Tissue Characteristics"], ["Sửa sai phân liều", "Fractionation Error Correction"], ["BED cho mô lành và mô bướu không tính đến tái sinh", "BED for Tumour and Normal Tissues Without Repopulation"], ["BED cho mô lành và mô bướu tính đến tái sinh", "BED for Tumour and Normal Tissues with Repopulation"], ["Chuyển đổi phác đồ điều trị", "Radiotherapy Regimen Conversion"], ["Tỷ số $\\alpha/\\beta$ theo từng nhóm mô", "α/β Ratio by Tissue Type"], ["Nạp lại ví dụ lớp (60 Gy/30F)", "Reload classroom example (60 Gy/30 fractions)"], ["Nạp lại ví dụ lớp (60 Gy/30F, T=39)", "Reload classroom example (60 Gy/30 fractions, T = 39 days)"], ["Nạp lại ví dụ lớp (50 Gy/25F → 3 Gy)", "Reload classroom example (50 Gy/25 fractions → 3 Gy)"], ["Nạp lại ví dụ lớp (30×1,8 Gy, sai 5F×2 Gy)", "Reload classroom example (30 × 1.8 Gy, first 5 fractions incorrectly delivered at 2 Gy)"], ["Tổng liều vật lý (D)", "Total Physical Dose (D)"], ["Đối tượng", "Tissue"], ["Đặc điểm sinh học cần lưu ý", "Relevant Biological Characteristics"], ["Diễn giải học thuật:", "Academic Interpretation:"], ["Không được dùng để kê đơn hay quyết định điều trị lâm sàng.", "Must not be used to prescribe or make clinical treatment decisions."], ["Lưu ý:", "Note:"], ["Trợ lý học thuật Sinh học bức xạ", "Academic Radiobiology Assistant"], ["Chào bạn! Mình có thể hỗ trợ gì?", "Hello! How can I help you?"], ["Hỏi lý thuyết, xin ví dụ có lời giải, mô tả tình huống thực tế, gửi số liệu để tính hoặc nhờ hướng dẫn sử dụng website. Mình dùng giáo trình làm nền tảng, Gemini để phân tích/tổng hợp theo câu hỏi và Python để kiểm tra phép tính.", "Ask about theory, request worked examples, describe real-world scenarios, provide data for calculations, or get help using the website. I use the textbooks as the foundation and call Gemini when a new example or extended analysis is needed."], ["Hỏi Radiobiology AI", "Ask Radiobiology AI"], ["Hỏi trợ lý Sinh học bức xạ", "Ask the Radiobiology Assistant"], ["Mở Radiobiology AI Assistant", "Open Radiobiology AI Assistant"], ["Đóng cửa sổ chat", "Close chat window"], ["Đang truy xuất giáo trình, đối chiếu kiến thức và phân tích câu hỏi...", "Reviewing context and selecting an appropriate response..."], ["Không gửi được câu hỏi. Bạn thử lại nhé.", "Could not send your question. Please try again."], ["Mình chưa tạo được câu trả lời. Bạn thử diễn đạt theo cách khác nhé.", "I could not generate an answer. Please try rephrasing your question."], ["Máy chủ AI mất hơn 160 giây để phản hồi. Bạn kiểm tra kết nối Gemini/quota rồi thử lại; các phép tính trực tiếp bằng Python vẫn hoạt động.", "The AI server is taking too long to respond. Please try again shortly. Basic questions and built-in calculations can still be handled without Gemini."], ["Không kết nối được máy chủ trợ lý. Hãy kiểm tra cửa sổ CMD và kết nối Internet.", "Could not connect to the assistant server. Please check the CMD window and your Internet connection."], ["Kết nối Gemini cho câu hỏi nâng cao (không bắt buộc)", "Connect Gemini for advanced questions (optional)"], ["Khi kết nối API key, các câu hỏi chuyên môn sẽ dùng giáo trình làm nguồn chính và Gemini để tổng hợp, phân tích. Phép tính được kiểm chứng bằng Python. Tạo khóa tại", "Basic questions, textbook lookup, website guidance, and Python calculations work without an API key. Gemini is only used for advanced analysis or synthesis. Create a key at"], ["Không bật Billing nếu bạn chỉ muốn dùng Free Tier.", "Do not enable Billing if you only want to use the Free Tier."], ["Dán Gemini API key từ Google AI Studio", "Paste your Gemini API key from Google AI Studio"], ["Lưu khóa trên máy này", "Save key on this device"], ["Bạn chưa dán Gemini API key.", "You have not pasted a Gemini API key."], ["Đang lưu khóa...", "Saving key..."], ["Không lưu được Gemini API key.", "Could not save the Gemini API key."], ["Đã kết nối Gemini thành công.", "Gemini connected successfully."], ["Mình đã kết nối Gemini. Mình vẫn ưu tiên giáo trình và tính toán nội bộ; khi bạn cần ví dụ mới, ứng dụng thực tế hoặc phân tích chuyên sâu, mình sẽ dùng Gemini để trả lời đầy đủ hơn.", "Gemini is now connected. I will continue to prioritize the textbooks and built-in calculations. When you need a new example, practical application, or in-depth analysis, I will use Gemini to provide a more complete answer."], ["Chưa kết nối Gemini. Giáo trình, tra cứu PubMed và các phép tính nội bộ vẫn dùng được.", "Gemini is not connected. Textbook lookup, PubMed search, and built-in calculations are still available."], ["Không kiểm tra được trạng thái kết nối. Bạn vẫn có thể thử lưu API key.", "Could not check the connection status. You can still try saving your API key."], ["Chưa kết nối", "Not connected"], ["Đã trả lời bằng giáo trình/Python", "Answered using textbooks/Python"], ["Đang xử lý", "Processing"], ["Trợ lý đang suy nghĩ", "The assistant is thinking"], ["Bạn có thể hỏi về khái niệm, cơ chế, công thức, ví dụ học thuật, bài tập tính toán, phân liều gia tốc, đáp ứng mô, DNA, oxy, LQ/BED/EQD2 và cách dùng các chức năng của website.", "You can ask about concepts, mechanisms, formulas, academic examples, calculation exercises, accelerated fractionation, tissue response, DNA, oxygen, LQ/BED/EQD2, and how to use the website."], ["Mình sẽ ưu tiên trả lời nội bộ; chỉ chuyển sang Gemini khi cần phân tích/tổng hợp nâng cao hoặc ví dụ mới chưa có trong kho nội bộ.", "I will prioritize local answers and use Gemini only when advanced analysis, synthesis, or new examples not available in the local knowledge base are needed."], ["Mình hỗ trợ Sinh học bức xạ và Vật lý xạ trị.", "I can help with radiobiology and radiation therapy physics."], ["Bạn hãy nhập câu hỏi trước nhé.", "Please enter a question first."], ["Câu hỏi hơi dài. Bạn vui lòng rút gọn còn tối đa 4.000 ký tự.", "Your question is a little too long. Please shorten it to no more than 4,000 characters."], ["Bạn gửi câu hỏi hơi nhanh. Chờ một chút rồi thử lại nhé.", "You are sending questions too quickly. Please wait a moment and try again."], ["Mình nhận diện được dạng bài nhưng có thông số chưa hợp lệ:", "I recognized the problem type, but one or more parameters are invalid:"], ["Bạn kiểm tra lại giá trị và đơn vị nhé.", "Please check the values and units."], ["Chưa đủ thông tin để kết luận chắc chắn.", "There is not enough information to reach a confident conclusion."], ["Mình không tìm thấy đoạn giáo trình đủ sát để trả lời chắc chắn câu hỏi này.", "I could not find a sufficiently relevant textbook passage to answer this question confidently."], ["Nguồn tham khảo", "References"], ["Tài liệu tham khảo", "References"], ["Tìm kiếm tài liệu", "Search literature"], ["Tra cứu giáo trình", "Search textbooks"], ["Câu hỏi của bạn", "Your question"], ["Câu trả lời", "Answer"], ["Gửi câu hỏi", "Send question"], ["Nhập câu hỏi về Sinh học bức xạ...", "Ask a radiobiology question..."], ["Cài đặt Gemini API", "Gemini API settings"], ["Cài đặt kết nối AI", "AI connection settings"], ["Tạo khóa tại", "Create a key at"], ["Dữ liệu gửi lên Gemini có thể được Google dùng để cải thiện sản phẩm. Không nhập thông tin bệnh nhân hoặc dữ liệu định danh.", "Content sent to Gemini may be used by Google to improve its products. Do not enter patient information or personally identifying data."], ["Công cụ mô phỏng học thuật môn Sinh học Bức xạ", "Academic simulation tool for Radiobiology"], ["Khoa Vật lý – Vật lý Kỹ thuật", "Faculty of Physics and Engineering Physics"], ["Chuyên ngành Vật lý Y khoa", "Medical Physics major"], ["Trong xạ trị", "In radiotherapy"], ["cùng một tổng liều vật lý", "the same total physical dose"], ["tổng thời gian điều trị", "overall treatment time"], ["đáp ứng sinh học", "biological response"], ["trong xạ trị", "in radiotherapy"], ["sinh học bức xạ", "radiobiology"], ["vật lý xạ trị", "radiation therapy physics"], ["phân liều gia tốc", "accelerated fractionation"], ["hiệu chỉnh phân liều", "fractionation correction"], ["tái sinh tế bào", "cellular repopulation"], ["thời gian điều trị", "treatment time"], ["liều mỗi lần chiếu", "dose per fraction"], ["tổng liều vật lý", "total physical dose"], ["đường cong sống sót", "survival curve"], ["tỷ lệ sống sót", "surviving fraction"], ["tổn thương DNA", "DNA damage"], ["sửa chữa DNA", "DNA repair"], ["tái oxy hóa", "reoxygenation"], ["tái phân bố", "redistribution"], ["độ nhạy bức xạ", "radiosensitivity"], ["sửa chữa tổn thương dưới mức gây chết", "sublethal damage repair"], ["hiệu ứng oxy", "oxygen effect"], ["tỷ số tăng cường oxy", "oxygen enhancement ratio"], ["khả năng sống sót", "survival"], ["liều hiệu dụng sinh học", "biologically effective dose"], ["phương trình tuyến tính – bậc hai", "linear–quadratic equation"], ["mô hình tuyến tính – bậc hai", "linear–quadratic model"], ["công thức tính", "calculation formula"], ["ý nghĩa sinh học", "biological significance"], ["đáp ứng mô", "tissue response"], ["mô đáp ứng sớm", "early-responding tissue"], ["mô đáp ứng muộn", "late-responding tissue"], ["tổn thương dưới mức gây chết", "sublethal damage"], ["phân liều bằng nhau", "equal fractions"], ["hệ số tái sinh", "repopulation factor"], ["hệ số sửa chữa", "repair factor"], ["thông số đầu vào", "input parameters"], ["kết quả tính toán", "calculation results"], ["kết quả tính", "calculated result"], ["tổng quan đề tài", "project overview"], ["công thức & tham số", "formulas & parameters"], ["tổng quan & lý thuyết", "overview & theory"], ["đăng nhập", "sign in"], ["đăng xuất", "sign out"], ["tạo tài khoản", "create account"], ["khôi phục", "restore"], ["sao lưu", "back up"], ["thông tin trường và bộ môn", "university and department information"], ["điều hướng", "navigation"], ["tên đăng nhập", "username"], ["tên hiển thị", "display name"], ["mật khẩu", "password"], ["lịch sử tính toán", "calculation history"], ["xóa tất cả", "clear all"], ["hướng dẫn sử dụng", "user guide"], ["hướng dẫn", "guide"], ["chọn nhóm mô cần tính", "select tissue type(s) to calculate"], ["phác đồ điều trị", "treatment regimen"], ["phác đồ gốc", "original regimen"], ["phác đồ mới", "new regimen"], ["số phân liều mới", "new number of fractions"], ["liều mới mỗi phân liều", "new dose per fraction"], ["liều còn lại", "remaining dose"], ["sửa sai", "correction"], ["cảnh báo", "warning"], ["lưu ý", "note"], ["lưu ý học thuật", "academic note"], ["giải thích", "explanation"], ["tham số", "parameters"], ["đơn vị", "units"], ["giờ", "hours"], ["phút", "minutes"], ["Logo Bộ môn Vật lý Hạt nhân - Kỹ thuật Hạt nhân - Vật lý Y khoa", "Department of Nuclear Physics, Nuclear Engineering and Medical Physics logo"], ["Logo Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "University of Science, VNU-HCM logo"], ["Mở trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "Open the University of Science homepage"], ["Trang chủ Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM", "University of Science homepage"], ["Mở trang chủ Bộ môn Vật lý Hạt nhân – Kỹ thuật Hạt nhân – Vật lý Y khoa", "Open the Department of Nuclear Physics, Nuclear Engineering and Medical Physics homepage"], ["Trang chủ Bộ môn Vật lý Hạt nhân – Kỹ thuật Hạt nhân – Vật lý Y khoa", "Department of Nuclear Physics, Nuclear Engineering and Medical Physics homepage"], ["Nhập câu hỏi", "Enter your question"], ["Ví dụ: nhom8", "Example: group8"], ["Ví dụ: abc", "Example: abc"], ["Đóng", "Close"], ["Gửi", "Send"], ["Với phác đồ 6 tuần trên lớp", "For the 6-week classroom regimen"], ["Hiển thị độ lệch BED trong", "Display the BED difference during"], ["(Chương 9–12 & Chương 16).", "(Chapters 9–12 & Chapter 16)."], ["(Chương 3 & Chương 23).", "(Chapters 3 & Chapter 23)."], ["Đối chiếu BED", "BED comparison"], ["BED₀ (Không tái sinh)", "BED₀ (Without Repopulation)"], ["Đường đẳng hiệu quả", "Equieffective curve"], ["Đường đẳng hiệu quả (BED =", "Equieffective curve (BED ="], ["BED thực tế", "Actual BED"], ["BED mục tiêu", "Target BED"], ["Liều hiệu dụng sinh học (BED)", "Biologically Effective Dose (BED)"], ["Đây là website học tập và hỗ trợ tính toán về Sinh học bức xạ, Vật lý xạ trị, tập trung vào phân liều xạ trị và mô hình LQ/BED.", "This website is an educational platform for radiobiology and radiation therapy physics, with a focus on radiotherapy fractionation and the LQ/BED models."], ["Website có 4 chức năng tính toán chính:", "The website provides four main calculation functions:"], ["BED/EQD2 cơ bản; BED có hiệu chỉnh tái sinh theo thời gian; chuyển đổi phác đồ theo nguyên tắc đẳng hiệu quả BED; và tính phần liều hiệu chỉnh khi có sai khác phân liều.", "basic BED/EQD2; BED adjusted for time-dependent repopulation; regimen conversion based on BED equivalence; and calculation of dose corrections when delivered fractions differ from the planned schedule."], ["Ngoài ra còn có phần công thức, tham số và lý thuyết tham khảo.", "It also includes formulas, parameters, and reference theory."], ["Bạn có thể chọn chức năng ở thanh bên trái hoặc hỏi mình để được hướng dẫn chọn đúng chức năng.", "Select a function from the left navigation panel, or ask me to help you choose the appropriate tool."], ["Các kết quả chỉ phục vụ học tập, không dùng để quyết định điều trị lâm sàng.", "The results are for educational purposes only and must not be used to make clinical treatment decisions."], ["Website hiện có 4 nhóm tính toán:", "The website currently provides four calculation functions:"], ["BED cơ bản (Module 1):", "Basic BED (Module 1):"], ["tính BED và EQD2 từ số phân liều n, liều mỗi phân liều d và α/β; chưa xét tái sinh.", "calculates BED and EQD2 from the number of fractions n, dose per fraction d, and α/β; repopulation is not included."], ["BED có tái sinh (Module 2):", "BED with repopulation (Module 2):"], ["tính BED sau hiệu chỉnh theo tổng thời gian điều trị T, thời điểm bắt đầu tái sinh Tk và hệ số K.", "calculates BED after adjustment for overall treatment time T, repopulation kick-off time Tk, and factor K."], ["Chuyển đổi phác đồ (Module 3):", "Regimen conversion (Module 3):"], ["tìm số phân liều của phác đồ mới để đạt BED tương đương, sau đó so sánh phương án làm tròn.", "determines the number of fractions in a new regimen to achieve an equivalent BED, then compares integer-rounding options."], ["Sửa sai phân liều (Module 4):", "Fractionation error correction (Module 4):"], ["tính phần liều còn lại và liều mỗi phân liều hiệu chỉnh khi liều đã phát khác kế hoạch.", "calculates the remaining dose and corrected dose per fraction when the delivered dose differs from the plan."], ["Website còn có trang công thức/tham số và phần lý thuyết tổng quan.", "The website also includes a formulas/parameters page and an overview of the underlying theory."], ["Nếu bạn gửi mục tiêu cùng số liệu, mình sẽ chỉ module phù hợp và nói rõ còn thiếu thông số nào.", "If you provide your goal and available data, I can recommend the appropriate module and identify any missing parameters."], ["Bạn dùng website như sau:", "Use the website as follows:"], ["Chọn một chức năng ở thanh điều hướng bên trái.", "Select a function from the left navigation panel."], ["Nhập các thông số vào biểu mẫu (đọc đơn vị Gy, ngày và α/β ở nhãn từng ô).", "Enter the parameters in the form (check the units Gy, days, and α/β shown beside each field)."], ["Nhấn Tính toán để xem kết quả, bảng đối chiếu và đồ thị.", "Click Calculate to view the results, comparison table, and charts."], ["Chưa biết chọn chức năng nào? Hãy nói bạn muốn tính gì hoặc gửi nguyên đề bài; mình sẽ chỉ đúng module và liệt kê dữ liệu cần nhập.", "Not sure which function to choose? Tell me what you want to calculate or send the full problem; I will identify the correct module and list the required inputs."], ["Bạn chọn chức năng theo mục tiêu như sau:", "Choose a function based on your goal:"], ["Bạn gửi mục tiêu tính cùng các thông số đang có, mình sẽ chỉ chính xác module và dữ liệu còn thiếu.", "Share your calculation goal and the parameters you have; I will identify the appropriate module and any missing data."], ["Mình chỉ hỗ trợ các nội dung thuộc Sinh học bức xạ, Vật lý xạ trị và phân liều xạ trị.", "I can only help with topics related to radiobiology, radiation therapy physics, and radiotherapy fractionation."], ["Vì vậy, mình không thể trả lời câu hỏi không liên quan đến những chủ đề này nhé!", "I’m therefore unable to answer questions outside these subjects."], ["Các chữ R mô tả những yếu tố ảnh hưởng đến đáp ứng khi chia liều:", "The Rs describe factors that influence the response to fractionated irradiation:"], ["sửa chữa tổn thương dưới mức gây chết giữa các lần chiếu.", "repair of sublethal damage between fractions."], ["tế bào dịch chuyển qua các pha chu kỳ tế bào có độ nhạy xạ khác nhau.", "cells move through cell-cycle phases with different radiosensitivities."], ["các tế bào sống sót tăng sinh trở lại.", "surviving cells proliferate again."], ["vùng thiếu oxy có thể được oxy hóa tốt hơn giữa các phân liều.", "hypoxic regions may become better oxygenated between fractions."], ["độ nhạy hoặc tính kháng xạ nội tại của tế bào.", "the intrinsic radiosensitivity or radioresistance of cells."], ["Lưu ý: cách gọi chữ R thứ năm có thể khác giữa tài liệu; Hall & Giaccia nêu intrinsic resistance trong phần tổng kết.", "Note: the fifth R may be named differently across references; Hall & Giaccia use “intrinsic resistance” in their summary."], ["Phân liều gia tốc là cách rút ngắn tổng thời gian của liệu trình xạ trị so với lịch phân liều quy ước.", "Accelerated fractionation shortens the overall duration of a radiotherapy course compared with a conventional fractionation schedule."], ["Mục tiêu sinh học quan trọng là hạn chế thời gian để các tế bào u sống sót tăng sinh trong quá trình điều trị.", "An important biological aim is to limit the time available for surviving tumour cells to repopulate during treatment."], ["Tuy nhiên, rút ngắn thời gian có thể làm phản ứng sớm của mô lành nặng hơn; hiệu quả và độc tính phụ thuộc loại mô, liều mỗi phân liều, tổng liều và lịch điều trị.", "However, shortening treatment time may worsen early reactions in normal tissues; efficacy and toxicity depend on tissue type, dose per fraction, total dose, and schedule."], ["Không thể kết luận mọi khối u đều có lợi như nhau.", "The same benefit cannot be assumed for every tumour type."], ["Sinh học bức xạ là ngành nghiên cứu cách bức xạ ion hóa tác động lên hệ sống, từ phân tử và DNA đến tế bào, mô và cơ quan.", "Radiobiology studies how ionizing radiation affects living systems, from molecules and DNA to cells, tissues, and organs."], ["Trong xạ trị, lĩnh vực này giúp giải thích vì sao khối u và mô lành đáp ứng khác nhau, vì sao chia liều có ý nghĩa, và cách cân nhắc liều mỗi phân liều cùng thời gian điều trị.", "In radiotherapy, it helps explain why tumours and normal tissues respond differently, why fractionation matters, and how dose per fraction and treatment time influence biological response."], ["Nó là nền tảng sinh học để hiểu các mô hình LQ, BED/EQD2 và các yếu tố ảnh hưởng đến đáp ứng xạ trị.", "It provides the biological foundation for understanding the LQ model, BED/EQD2, and factors that influence radiotherapy response."], ["Mô hình tuyến tính–bậc hai (LQ) mô tả đáp ứng sống sót của tế bào theo liều bức xạ:", "The linear–quadratic (LQ) model describes cell-survival response as a function of radiation dose:"], ["biểu diễn thành phần tuyến tính;", "represents the linear component;"], ["là thành phần bậc hai.", "is the quadratic component."], ["Tỷ số α/β liên quan đến mức nhạy của mô với thay đổi liều mỗi phân liều.", "The α/β ratio is related to how sensitive a tissue is to changes in dose per fraction."], ["Trong phân liều, mô hình này là cơ sở để so sánh BED và EQD2.", "In fractionation analysis, this model provides the basis for comparing BED and EQD2."], ["LQ thường được dùng trong vùng liều phân liều thông thường; cần thận trọng khi ngoại suy sang liều mỗi phân liều rất cao.", "The LQ model is commonly used in the conventional fraction-size range; caution is required when extrapolating to very high doses per fraction."], ["EQD2 là tổng liều tương đương nếu toàn bộ liệu trình được phát với 2 Gy mỗi phân liều, theo mô hình LQ.", "EQD2 is the equivalent total dose if the entire course were delivered in 2 Gy fractions, according to the LQ model."], ["EQD2 giúp đưa các lịch phân liều khác nhau về cùng một mốc 2 Gy/phân liều để so sánh, nhưng kết quả phụ thuộc giá trị α/β được chọn và giả định của mô hình.", "EQD2 allows different fractionation schedules to be compared on a common 2 Gy-per-fraction basis, but the result depends on the selected α/β value and model assumptions."], ["BED (liều hiệu dụng sinh học) là đại lượng dùng để so sánh tác dụng sinh học dự đoán của các lịch phân liều khác nhau theo mô hình LQ.", "BED (biologically effective dose) is a quantity used to compare the predicted biological effects of different fractionation schedules under the LQ model."], ["BED không phải liều vật lý được máy xạ trị phát ra.", "BED is not the physical dose delivered by the radiotherapy machine."], ["Khi cần quy đổi về lịch 2 Gy/phân liều, dùng EQD2.", "Use EQD2 when converting to a 2 Gy-per-fraction reference schedule."], ["Nếu xét tái sinh theo thời gian, cần hiệu chỉnh thêm yếu tố thời gian theo mô hình đang áp dụng.", "When time-dependent repopulation is considered, an additional time correction is required according to the model being used."], ["Tỷ số α/β (Gy) trong mô hình LQ phản ánh mức độ đáp ứng của mô đối với thay đổi liều mỗi phân liều.", "The α/β ratio (Gy) in the LQ model reflects a tissue’s response to changes in dose per fraction."], ["Mô có α/β thấp thường nhạy hơn với thay đổi kích thước phân liều; mô có α/β cao ít nhạy hơn tương đối.", "Tissues with a low α/β ratio are generally more sensitive to changes in fraction size; tissues with a high α/β ratio are relatively less sensitive."], ["Các giá trị minh họa thường gặp là khoảng 10 Gy cho một số mô/endpoint đáp ứng sớm và khoảng 3 Gy cho nhiều mô đáp ứng muộn, nhưng giá trị thực tế phụ thuộc mô và endpoint cụ thể; không nên áp dụng máy móc.", "Common illustrative values are around 10 Gy for some early-responding tissues/endpoints and around 3 Gy for many late-responding tissues. Actual values depend on the specific tissue and endpoint and should not be applied indiscriminately."], ["Repair: tế bào khắc phục một phần tổn thương do bức xạ giữa các phân liều; quá trình này có thể làm giảm tổn thương còn tồn lưu.", "Repair: cells repair some radiation-induced damage between fractions; this can reduce residual damage."], ["Repopulation: các tế bào còn khả năng phân chia tăng sinh, làm thay đổi số lượng tế bào trong thời gian điều trị.", "Repopulation: surviving cells that retain the ability to divide proliferate, changing the cell population during treatment."], ["Nói ngắn gọn: repair là phục hồi tổn thương; repopulation là tăng sinh tế bào.", "In short, repair means damage recovery, whereas repopulation means cell proliferation."], ["Cả hai đều có thể ảnh hưởng đến đáp ứng của mô khi chia liều, nhưng cơ chế và cách đưa vào mô hình tính toán không giống nhau.", "Both can affect tissue response to fractionated irradiation, but their mechanisms and their treatment in calculation models are different."], ["Mình là Radiobiology AI Assistant, trợ lý học thuật của website.", "I am the Radiobiology AI Assistant, the website’s academic assistant."], ["Mình hỗ trợ Sinh học bức xạ, Vật lý xạ trị, phân liều và các công cụ tính toán trên trang.", "I can help with radiobiology, radiation therapy physics, fractionation, and the calculation tools on this site."], ["Không có gì nhé! Bạn cứ hỏi tiếp nếu còn phần nào muốn làm rõ.", "You’re welcome! Feel free to ask if you would like anything clarified."], ["Tạm biệt bạn! Chúc bạn học tốt. Khi cần hỗ trợ về Sinh học bức xạ, cứ quay lại nhé.", "Goodbye! Best of luck with your studies. Come back whenever you need help with radiobiology."], ["Mình vẫn hoạt động bình thường và sẵn sàng hỗ trợ bạn. Hôm nay mình cùng học phần nào nhé?", "I am working normally and ready to help. What would you like to study today?"], ["Bạn chỉ cần nhập câu hỏi ở ô phía dưới rồi nhấn Gửi hoặc Enter.", "Type your question in the box below, then press Send or Enter."], ["Mình ưu tiên tra giáo trình và tính toán nội bộ trước; chỉ dùng Gemini khi câu hỏi cần phân tích nâng cao.", "I prioritize textbook retrieval and built-in calculations; Gemini is used only when a question requires advanced analysis."], ["Bạn có thể hỏi lý thuyết, công thức, chọn module hoặc gửi số liệu tính toán.", "You can ask about theory, formulas, module selection, or provide data for calculations."], ["Không nhập dữ liệu định danh hay hồ sơ bệnh nhân nhé!", "Please do not enter personally identifying information or patient records."], ["bướu, đáp ứng sớm", "tumour and early-responding tissue"], ["đáp ứng muộn", "late-responding"], ["với u vú", "for breast tumours"], ["$\\text{BED}_2$ thực tế (Gy)", "$\\text{BED}_2$ actual (Gy)"], ["(không trừ tái sinh vì $", "(no repopulation correction is subtracted because $"], ["và", "and"], ["với", "with"], ["là", "is"], ["của", "of"], ["hoặc", "or"], ["trên", "on"], ["dưới", "below"], ["từ", "from"], ["theo", "according to"], ["khi", "when"], ["cho", "for"], ["một", "a"], ["các", "the"], ["Website này có những chức năng tính toán nào?", "What calculations can this website perform?"], ["Cho tôi một ví dụ tiêu chuẩn để tính BED, trình bày lời giải từng bước.", "Give me a standard BED calculation example with a step-by-step solution."], ["Giải thích ngắn gọn phân liều gia tốc và vai trò của tái sinh.", "Briefly explain accelerated fractionation and the role of repopulation."], ["**Ví dụ minh họa LET bằng số:** giả sử một hạt mang điện truyền trung bình", "**Numerical LET illustration:** suppose a charged particle transfers an average of"],
 ["cho môi trường dọc theo quãng đường", "to the medium along a path length of"],
 ["LET trung bình trong ví dụ đơn giản này là:", "The average LET in this simple example is:"],
 ["Đây là số liệu giả định để minh họa phép chia năng lượng cho chiều dài đường đi, không đại diện cho một chùm tia lâm sàng cụ thể.", "These are assumed values to illustrate energy transferred per unit path length; they do not represent a specific clinical beam."],
@@ -3893,7 +3902,7 @@ BASE_HTML = """
     ["Chưa kết nối Gemini.", "Gemini is not connected."],
     ["Bạn chưa dán Gemini API key.", "You have not pasted a Gemini API key."],
     ["Đang lưu khóa...", "Saving key..."],
-    ["Nạp lại ví dụ lớp (30×1.8 Gy, sai 5F×2 Gy)", "Reload classroom example (30 × 1.8 Gy, first 5 fractions incorrectly delivered at 2 Gy)"],
+    ["Nạp lại ví dụ lớp (30×1,8 Gy, sai 5F×2 Gy)", "Reload classroom example (30 × 1.8 Gy, first 5 fractions incorrectly delivered at 2 Gy)"],
     ["mô đáp ứng muộn", "late-responding tissue"],
     ["thực tế", "actual"],
     ["lý thuyết", "theoretical"],
@@ -3967,7 +3976,10 @@ BASE_HTML = """
     ["Công thức & Tham số", "Formulas & Parameters"],
     ["Hệ thống tính toán Liều hiệu dụng sinh học, Chuyển đổi phác đồ và Sửa sai phân liều trong xạ trị", "A system for calculating biologically effective dose, converting treatment regimens, and correcting fractionation errors in radiotherapy"],
     ["* Công cụ phục vụ cho mục đích học tập, không được dùng để kê đơn hay quyết định điều trị lâm sàng.", "* This tool is for educational purposes only and must not be used for prescribing or clinical treatment decisions."],
-    ["RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED", "RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED"],
+    ["SINH HỌC BỨC XẠ · MÔ HÌNH TUYẾN TÍNH – BẬC HAI & BED", "RADIOBIOLOGY · LINEAR-QUADRATIC MODEL & BED"],
+    ["SINH HỌC BỨC XẠ · MÔ HÌNH LQ & BED", "RADIOBIOLOGY · LQ MODEL & BED"],
+    ["Phân Liều Gia Tốc", "Accelerated Fractionation"],
+    ["& Mô hình hóa BED", "& BED Modeling"],
     ["Công cụ mô phỏng học thuật môn Sinh học Bức xạ — Khoa Vật lý – Vật lý Kỹ thuật (Chuyên ngành Vật lý Y khoa)", "Academic simulation tool for Radiation Biology — Faculty of Physics and Engineering Physics (Medical Physics major)"],
     ["Nhóm thực hiện: Nhóm 8", "Project team: Group 8"],
     ["Tài khoản lưu lịch sử", "Account for saving history"],
@@ -4186,7 +4198,7 @@ BASE_HTML = """
       try { window.MathJax.typesetClear(mathSources); } catch(_e) {}
     }
     translateElement(document.body,lang);
-    document.title = lang==='en' ? 'Accelerated Fractionation — LQ & BED Calculator' : 'Accelerated Fractionation — LQ & BED Calculator';
+    document.title = lang==='en' ? 'Accelerated Fractionation — LQ & BED Calculator' : 'Phân Liều Gia Tốc — Mô hình LQ & Tính toán BED';
     if(window.MathJax && typeof window.MathJax.typesetPromise === 'function' && mathSources.length){
       window.MathJax.typesetPromise(mathSources).catch(()=>{});
     }
@@ -4241,6 +4253,22 @@ BASE_HTML = """
 """
 
 
+def fmt_vn(val, decimals=None, signed=False):
+    if decimals is None:
+        s = f"{val:+g}" if signed else f"{val:g}"
+    else:
+        s = f"{val:+.{decimals}f}" if signed else f"{val:.{decimals}f}"
+    return s.replace(".", ",")
+
+
+def fmt_tex(val, decimals=None, signed=False):
+    if decimals is None:
+        s = f"{val:+g}" if signed else f"{val:g}"
+    else:
+        s = f"{val:+.{decimals}f}" if signed else f"{val:.{decimals}f}"
+    return s.replace(".", "{,}")
+
+
 def _repop_math_line(label, bed0, k_val, total_time, tk_val, bed_corr):
     """Tạo chuỗi công thức thay số MathJax đẹp (phân số, dấu nhân, không dùng max(0,...))."""
     if total_time > tk_val and k_val > 0:
@@ -4248,15 +4276,15 @@ def _repop_math_line(label, bed0, k_val, total_time, tk_val, bed_corr):
             f"<li><strong>{label}:</strong><br>"
             f"<span class=\"math-pill\">"
             f"$\\text{{BED}} = \\text{{BED}}_0 - K \\times (T - T_k) "
-            f"= {bed0:.4f} - {k_val:g} \\times ({total_time:g} - {tk_val:g}) "
-            f"= {bed_corr:.4f}\\text{{ Gy}}$"
+            f"= {fmt_tex(bed0, 4)} - {fmt_tex(k_val)} \\times ({fmt_tex(total_time)} - {fmt_tex(tk_val)}) "
+            f"= {fmt_tex(bed_corr, 4)}\\text{{ Gy}}$"
             f"</span></li>"
         )
-    reason = "K = 0" if k_val == 0 else f"T = {total_time:g} \\le T_k = {tk_val:g}"
+    reason = "K = 0" if k_val == 0 else f"T = {fmt_tex(total_time)} \\le T_k = {fmt_tex(tk_val)}"
     return (
         f"<li><strong>{label}:</strong><br>"
         f"<span class=\"math-pill\">"
-        f"$\\text{{BED}} = \\text{{BED}}_0 = {bed_corr:.4f}\\text{{ Gy}}$ "
+        f"$\\text{{BED}} = \\text{{BED}}_0 = {fmt_tex(bed_corr, 4)}\\text{{ Gy}}$ "
         f"<span style=\"font-size:12.5px;color:var(--muted);\">(không trừ tái sinh vì ${reason}$)</span>"
         f"</span></li>"
     )
@@ -4280,8 +4308,9 @@ def home():
     <div class="grid-2" style="margin-top:18px;">
       <div class="sub-panel">
         <h4>BED không tính đến tái sinh</h4>
-        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:</p>
+        <p style="margin:0;font-size:13.5px;">Tính đồng thời $\\text{BED}$, $\\text{EQD}_2$ cho mô bướu, mô lành đáp ứng sớm và mô lành đáp ứng muộn:</p>
         <div class="mini-eq">$\\text{BED} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$</div>
+        <div class="mini-eq" style="margin-top:8px;">$\\text{EQD}_2 = \\dfrac{\\text{BED}}{1 + \\frac{2}{\\alpha/\\beta}}$</div>
       </div>
       <div class="sub-panel">
         <h4>BED có tính đến tái sinh</h4>
@@ -4305,17 +4334,20 @@ def home():
       <h4>Nền tảng sinh học & toán học cốt lõi</h4>
       <ul>
         <li>
-          <strong>5 chữ R trong sinh học xạ trị:</strong>
+          <strong>6 chữ R trong sinh học xạ trị:</strong>
           <ul class="r5-list">
             <li><em>Repair</em><span class="r5-vi-gloss"> (Sửa chữa)</span></li>
             <li><em>Reoxygenation</em><span class="r5-vi-gloss"> (Tái tạo lại oxy)</span></li>
             <li><em>Redistribution</em><span class="r5-vi-gloss"> (Tái phân bố)</span></li>
-            <li><strong><em>Repopulation</em><span class="r5-vi-gloss"> (Tái dân số tế bào)</span></strong></li>
+            <li>
+              <strong><em>Repopulation</em><span class="r5-vi-gloss"> (Tái dân số tế bào)</span></strong>
+              <span style="display:block;margin-top:4px;font-size:13.3px;color:var(--muted);">Đây là cơ sở sinh học trực tiếp của <strong>xạ trị tăng tốc (Accelerated Fractionation)</strong> nhằm ngăn chặn sự tăng sinh bù trừ của tế bào bướu khi kéo dài thời gian điều trị.</span>
+            </li>
             <li><em>Radiosensitivity</em><span class="r5-vi-gloss"> (Sự nhạy xạ)</span></li>
+            <li><em>Reactivation / Immune Reactivation</em><span class="r5-vi-gloss"> (Tái kích hoạt miễn dịch)</span></li>
           </ul>
-          <p style="margin:8px 0 0 0;font-size:13.3px;color:var(--muted);">Đây là cơ sở sinh học trực tiếp của <strong>xạ trị tăng tốc (Accelerated Fractionation)</strong> nhằm ngăn chặn sự tăng sinh bù trừ của tế bào bướu khi kéo dài thời gian điều trị.</p>
         </li>
-        <li><strong>Tỷ lệ sống sót tế bào (LQ):</strong> <span class="nobr">$S(D) = e^{-(\\alpha D + \\beta D^{2})}$;</span> với $n$ phân liều bằng nhau: <span class="nobr">$S_n = e^{-n(\\alpha d + \\beta d^{2})}$.</span></li>
+        <li><strong>Tỷ lệ sống sót tế bào (LQ):</strong> <span class="nobr">$S(D) = e^{-(\\alpha D + \\beta D^{2})}$;</span> với $n$ phân liều bằng nhau <span class="nobr">$S_n = e^{-n(\\alpha d + \\beta d^{2})}$.</span></li>
         <li><strong>Liều hiệu dụng sinh học:</strong> <span class="nobr">$\\text{BED} = -\\dfrac{\\ln S}{\\alpha} = n \\times d\\left(1 + \\dfrac{d}{\\alpha/\\beta}\\right)$.</span></li>
       </ul>
     </div>
@@ -4344,8 +4376,8 @@ def references():
       </tr>
       <tr>
         <td>Liều tương đương 2 Gy ($\text{EQD}_2$) &amp; Tỷ số điều trị</td>
-        <td>$\text{EQD}_2 = \dfrac{\text{BED}}{1 + \frac{2}{\alpha/\beta}} \quad ; \quad \text{Tỷ số điều trị} = \dfrac{\text{BED}_{\text{bướu}}}{\text{BED}_{\text{mô lành muộn}}}$</td>
-        <td>$R_{\text{chuẩn}}$ tại $d = 2{,}0\text{ Gy}$<br>(so sánh lợi thế bảo vệ mô lành muộn)</td>
+        <td>$\text{EQD}_2 = \dfrac{\text{BED}}{1 + \frac{2}{\alpha/\beta}} \quad ; \quad R = \dfrac{\text{BED}_{\text{bướu}}}{\text{BED}_{\text{mô lành muộn}}}$</td>
+        <td>$R$: tỷ số điều trị<br>$R_{\text{chuẩn}}$ tại $d = 2{,}0\text{ Gy}$<br>(so sánh lợi thế bảo vệ mô lành muộn)</td>
       </tr>
       <tr>
         <td>BED (Có tái sinh)</td>
@@ -4407,32 +4439,32 @@ def references():
         <td><strong>RTOG SFX</strong></td>
         <td>Phân liều chuẩn (Nhóm đối chứng)</td>
         <td>35</td>
-        <td>2.0</td>
-        <td>70.0</td>
+        <td>2,0</td>
+        <td>70,0</td>
         <td>47</td>
       </tr>
       <tr>
         <td><strong>RTOG HFX</strong></td>
         <td>Tăng phân liều (Hyperfractionation)</td>
         <td>68</td>
-        <td>1.2</td>
-        <td>81.6</td>
+        <td>1,2</td>
+        <td>81,6</td>
         <td>47</td>
       </tr>
       <tr>
         <td><strong>DAHANCA 6&amp;7</strong></td>
         <td>Tăng tốc 6 buổi/tuần</td>
         <td>33</td>
-        <td>2.0</td>
-        <td>66.0</td>
+        <td>2,0</td>
+        <td>66,0</td>
         <td>39</td>
       </tr>
       <tr>
         <td><strong>CHART 54Gy</strong></td>
         <td>Tăng tốc liên tục (Continuous Accelerated)</td>
         <td>36</td>
-        <td>1.5</td>
-        <td>54.0</td>
+        <td>1,5</td>
+        <td>54,0</td>
         <td>12</td>
       </tr>
     </table>
@@ -4440,7 +4472,7 @@ def references():
     <div class="formula-box">
       <h4>Tài liệu tiêu biểu</h4>
       <ul>
-        <li><strong>Thử nghiệm RTOG 9003</strong> (Phác đồ chuẩn SFX 70 Gy/35F, HFX 81.6 Gy/68F, và AFX-C 72 Gy/42F): Fu KK, Pajak TF, Trotti A, et al. — <em>A Radiation Therapy Oncology Group (RTOG) phase III randomized study to compare hyperfractionation and two variants of accelerated fractionation to standard fractionation radiotherapy for head and neck squamous cell carcinomas: first report of RTOG 9003</em> (Int J Radiat Oncol Biol Phys, 2000; 48(1): 7–16).</li>
+        <li><strong>Thử nghiệm RTOG 9003</strong> (Phác đồ chuẩn SFX 70 Gy/35F, HFX 81,6 Gy/68F, và AFX-C 72 Gy/42F): Fu KK, Pajak TF, Trotti A, et al. — <em>A Radiation Therapy Oncology Group (RTOG) phase III randomized study to compare hyperfractionation and two variants of accelerated fractionation to standard fractionation radiotherapy for head and neck squamous cell carcinomas: first report of RTOG 9003</em> (Int J Radiat Oncol Biol Phys, 2000; 48(1): 7–16).</li>
         <li><strong>Thử nghiệm DAHANCA 6&amp;7</strong> (Phác đồ tăng tốc 6 buổi/tuần 66–68 Gy/33–34F): Overgaard J, Hansen HS, Specht L, et al. — <em>Five compared with six fractions per week of conventional radiotherapy of squamous-cell carcinoma of head and neck: DAHANCA 6 and 7 randomised controlled trial</em> (The Lancet, 2003; 362(9388): 933–940).</li>
         <li><strong>Thử nghiệm CHART</strong> (Phác đồ tăng tốc liên tục 54 Gy/36F trong 12 ngày): Dische S, Saunders M, Barrett A, et al. — <em>A randomised multicentre trial of CHART versus conventional radiotherapy in head and neck cancer</em> (Radiother Oncol, 1997; 44(2): 123–136).</li>
         <li><strong>Hướng dẫn xử lý gián đoạn điều trị &amp; tham số $\alpha/\beta, T_k, K$</strong>: The Royal College of Radiologists (RCR) — <em>The timely delivery of radical radiotherapy: guidelines for the management of unscheduled treatment interruptions</em> (4th edition, 2019).</li>
@@ -4458,10 +4490,14 @@ def module1():
     n, d = 30, 2.0
     ab_tumor, ab_early, ab_late = 10.0, 10.0, 3.0
     d_total_in = 60.0
+    active_preset = ""
+    active_preset = ""
     res = None
     error_msg = None
 
     if request.method == "POST":
+        active_preset = request.form.get("active_preset", "").strip()
+        active_preset = request.form.get("active_preset", "").strip()
         try:
             raw_n = request.form.get("n", "").strip()
             if not raw_n or float(raw_n) <= 0 or not float(raw_n).is_integer():
@@ -4498,19 +4534,19 @@ def module1():
         if r_actual > r_std + 1e-6:
             ratio_badge_html = (
                 f'<div class="ratio-badge ratio-badge-good">'
-                f'▲ Tăng lợi thế bảo vệ mô lành muộn (+{diff_pct:.1f}% so với chuẩn 2 Gy)'
+                f'▲ Tăng lợi thế bảo vệ mô lành muộn (+{fmt_vn(diff_pct, 1)}% so với chuẩn 2 Gy)'
                 f'</div>'
             )
         elif r_actual < r_std - 1e-6:
             ratio_badge_html = (
                 f'<div class="ratio-badge ratio-badge-warn">'
-                f'▼ Giảm lợi thế bảo vệ mô lành muộn ({diff_pct:.1f}% so với chuẩn 2 Gy)'
+                f'▼ Giảm lợi thế bảo vệ mô lành muộn ({fmt_vn(diff_pct, 1)}% so với chuẩn 2 Gy)'
                 f'</div>'
             )
         else:
             ratio_badge_html = (
                 '<div class="ratio-badge ratio-badge-neutral">'
-                '● Mốc tham chiếu chuẩn (2.0 Gy)'
+                '● Mốc tham chiếu chuẩn (2,0 Gy)'
                 '</div>'
             )
 
@@ -4525,7 +4561,7 @@ def module1():
         elif abs(d - 2.0) <= 1e-9:
             clinical_note_html = (
                 '<div class="clinical-note clinical-note-info">'
-                'ℹ️ <strong>Nhận xét lâm sàng:</strong> Phân liều chuẩn ($d = 2.0\\text{ Gy}$): '
+                'ℹ️ <strong>Nhận xét lâm sàng:</strong> Phân liều chuẩn ($d = 2{,}0\\text{ Gy}$): '
                 'Mốc tham chiếu cơ bản trong lâm sàng, cân bằng giữa kiểm soát bướu và độc tính mô lành.'
                 '</div>'
             )
@@ -4544,19 +4580,19 @@ def module1():
           <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-label">Tổng liều vật lý (D)</div>
-              <div class="kpi-value">{res['dose_total']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['dose_total'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">BED Mô bướu</div>
-              <div class="kpi-value">{res['tumor']['bed']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['tumor']['bed'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">BED Mô lành sớm</div>
-              <div class="kpi-value">{res['early']['bed']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['early']['bed'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">BED Mô lành muộn</div>
-              <div class="kpi-value">{res['late']['bed']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['late']['bed'], 2)} Gy</div>
             </div>
           </div>
 
@@ -4569,21 +4605,21 @@ def module1():
             </tr>
             <tr>
               <td>Mô bướu (Tumor)</td>
-              <td>{res['tumor']['alpha_beta']:g}</td>
-              <td><strong>{res['tumor']['bed']:.4f} Gy</strong></td>
-              <td><strong>{eqd2_tumor:.4f} Gy</strong></td>
+              <td>{fmt_vn(res['tumor']['alpha_beta'])}</td>
+              <td><strong>{fmt_vn(res['tumor']['bed'], 4)} Gy</strong></td>
+              <td><strong>{fmt_vn(eqd2_tumor, 4)} Gy</strong></td>
             </tr>
             <tr>
               <td>Mô lành đáp ứng sớm (niêm mạc, da)</td>
-              <td>{res['early']['alpha_beta']:g}</td>
-              <td><strong>{res['early']['bed']:.4f} Gy</strong></td>
-              <td><strong>{eqd2_early:.4f} Gy</strong></td>
+              <td>{fmt_vn(res['early']['alpha_beta'])}</td>
+              <td><strong>{fmt_vn(res['early']['bed'], 4)} Gy</strong></td>
+              <td><strong>{fmt_vn(eqd2_early, 4)} Gy</strong></td>
             </tr>
             <tr>
               <td>Mô lành đáp ứng muộn (tủy sống, xương)</td>
-              <td>{res['late']['alpha_beta']:g}</td>
-              <td><strong>{res['late']['bed']:.4f} Gy</strong></td>
-              <td><strong>{eqd2_late:.4f} Gy</strong></td>
+              <td>{fmt_vn(res['late']['alpha_beta'])}</td>
+              <td><strong>{fmt_vn(res['late']['bed'], 4)} Gy</strong></td>
+              <td><strong>{fmt_vn(eqd2_late, 4)} Gy</strong></td>
             </tr>
           </table>
 
@@ -4592,11 +4628,11 @@ def module1():
             <div class="ratio-metrics">
               <div class="ratio-metric-item">
                 <div class="ratio-metric-label">Tỷ số điều trị thực tế ($R_{{\\text{{thực}}}}$)</div>
-                <div class="ratio-metric-val">{r_actual:.2f} <span style="font-size:12.5px;font-weight:500;color:var(--muted);">({r_actual:.4f})</span></div>
+                <div class="ratio-metric-val">{fmt_vn(r_actual, 2)} <span style="font-size:12.5px;font-weight:500;color:var(--muted);">({fmt_vn(r_actual, 4)})</span></div>
               </div>
               <div class="ratio-metric-item">
-                <div class="ratio-metric-label">Tỷ số tham chiếu chuẩn ($R_{{\\text{{chuẩn}}}}$ tại $d = 2.0\\text{{ Gy}}$)</div>
-                <div class="ratio-metric-val">{r_std:.2f} <span style="font-size:12.5px;font-weight:500;color:var(--muted);">({r_std:.4f})</span></div>
+                <div class="ratio-metric-label">Tỷ số tham chiếu chuẩn ($R_{{\\text{{chuẩn}}}}$ tại $d = 2{{,}}0\\text{{ Gy}}$)</div>
+                <div class="ratio-metric-val">{fmt_vn(r_std, 2)} <span style="font-size:12.5px;font-weight:500;color:var(--muted);">({fmt_vn(r_std, 4)})</span></div>
               </div>
             </div>
             {ratio_badge_html}
@@ -4606,20 +4642,20 @@ def module1():
             <h4>Quá trình tính toán</h4>
             <ul>
               <li>
-                <strong>Mô bướu ($\\alpha/\\beta = {res['tumor']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
-                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['tumor']['alpha_beta']:g}}}\\right) = {res['tumor']['bed']:.4f}\\text{{ Gy}}$ &nbsp;;&nbsp; $\\text{{EQD}}_2 = \\dfrac{{{res['tumor']['bed']:.4f}}}{{1 + \\frac{{2}}{{{res['tumor']['alpha_beta']:g}}}}} = {eqd2_tumor:.4f}\\text{{ Gy}}$</span>
+                <strong>Mô bướu ($\\alpha/\\beta = {fmt_tex(res['tumor']['alpha_beta'])}\\text{{ Gy}}$):</strong><br>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {fmt_tex(d)} \\left(1 + \\dfrac{{{fmt_tex(d)}}}{{{fmt_tex(res['tumor']['alpha_beta'])}}}\\right) = {fmt_tex(res['tumor']['bed'], 4)}\\text{{ Gy}}$ &nbsp;;&nbsp; $\\text{{EQD}}_2 = \\dfrac{{{fmt_tex(res['tumor']['bed'], 4)}}}{{1 + \\frac{{2}}{{{fmt_tex(res['tumor']['alpha_beta'])}}}}} = {fmt_tex(eqd2_tumor, 4)}\\text{{ Gy}}$</span>
               </li>
               <li>
-                <strong>Mô lành đáp ứng sớm ($\\alpha/\\beta = {res['early']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
-                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['early']['alpha_beta']:g}}}\\right) = {res['early']['bed']:.4f}\\text{{ Gy}}$ &nbsp;;&nbsp; $\\text{{EQD}}_2 = \\dfrac{{{res['early']['bed']:.4f}}}{{1 + \\frac{{2}}{{{res['early']['alpha_beta']:g}}}}} = {eqd2_early:.4f}\\text{{ Gy}}$</span>
+                <strong>Mô lành đáp ứng sớm ($\\alpha/\\beta = {fmt_tex(res['early']['alpha_beta'])}\\text{{ Gy}}$):</strong><br>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {fmt_tex(d)} \\left(1 + \\dfrac{{{fmt_tex(d)}}}{{{fmt_tex(res['early']['alpha_beta'])}}}\\right) = {fmt_tex(res['early']['bed'], 4)}\\text{{ Gy}}$ &nbsp;;&nbsp; $\\text{{EQD}}_2 = \\dfrac{{{fmt_tex(res['early']['bed'], 4)}}}{{1 + \\frac{{2}}{{{fmt_tex(res['early']['alpha_beta'])}}}}} = {fmt_tex(eqd2_early, 4)}\\text{{ Gy}}$</span>
               </li>
               <li>
-                <strong>Mô lành đáp ứng muộn ($\\alpha/\\beta = {res['late']['alpha_beta']:g}\\text{{ Gy}}$):</strong><br>
-                <span class="math-pill">$\\text{{BED}} = {n} \\times {d:g} \\left(1 + \\dfrac{{{d:g}}}{{{res['late']['alpha_beta']:g}}}\\right) = {res['late']['bed']:.4f}\\text{{ Gy}}$ &nbsp;;&nbsp; $\\text{{EQD}}_2 = \\dfrac{{{res['late']['bed']:.4f}}}{{1 + \\frac{{2}}{{{res['late']['alpha_beta']:g}}}}} = {eqd2_late:.4f}\\text{{ Gy}}$</span>
+                <strong>Mô lành đáp ứng muộn ($\\alpha/\\beta = {fmt_tex(res['late']['alpha_beta'])}\\text{{ Gy}}$):</strong><br>
+                <span class="math-pill">$\\text{{BED}} = {n} \\times {fmt_tex(d)} \\left(1 + \\dfrac{{{fmt_tex(d)}}}{{{fmt_tex(res['late']['alpha_beta'])}}}\\right) = {fmt_tex(res['late']['bed'], 4)}\\text{{ Gy}}$ &nbsp;;&nbsp; $\\text{{EQD}}_2 = \\dfrac{{{fmt_tex(res['late']['bed'], 4)}}}{{1 + \\frac{{2}}{{{fmt_tex(res['late']['alpha_beta'])}}}}} = {fmt_tex(eqd2_late, 4)}\\text{{ Gy}}$</span>
               </li>
               <li>
                 <strong>Tỷ số điều trị:</strong><br>
-                <span class="math-pill">$R_{{\\text{{thực}}}} = \\dfrac{{{res['tumor']['bed']:.4f}}}{{{res['late']['bed']:.4f}}} = {r_actual:.4f}$ &nbsp;;&nbsp; $R_{{\\text{{chuẩn}}}} = \\dfrac{{1 + \\frac{{2.0}}{{{res['tumor']['alpha_beta']:g}}}}}{{1 + \\frac{{2.0}}{{{res['late']['alpha_beta']:g}}}}} = {r_std:.4f}$</span>
+                <span class="math-pill">$R_{{\\text{{thực}}}} = \\dfrac{{{fmt_tex(res['tumor']['bed'], 4)}}}{{{fmt_tex(res['late']['bed'], 4)}}} = {fmt_tex(r_actual, 4)}$ &nbsp;;&nbsp; $R_{{\\text{{chuẩn}}}} = \\dfrac{{1 + \\frac{{2{{,}}0}}{{{fmt_tex(res['tumor']['alpha_beta'])}}}}}{{1 + \\frac{{2{{,}}0}}{{{fmt_tex(res['late']['alpha_beta'])}}}}} = {fmt_tex(r_std, 4)}$</span>
               </li>
             </ul>
           </div>
@@ -4627,7 +4663,7 @@ def module1():
           <!-- ĐỒ THỊ: Cột so sánh BED và EQD2 giữa các nhóm mô -->
           <div class="chart-box">
             <h4>Biểu đồ cột: So sánh BED và EQD2 giữa các nhóm mô</h4>
-            <p class="chart-sub">Cùng tổng liều vật lý $D = {res['dose_total']:.2f}\\text{{ Gy}}$ nhưng mô đáp ứng muộn ($\\alpha/\\beta$ nhỏ) có giá trị $\\text{{BED}}$ và $\\text{{EQD}}_2$ chênh lệch rõ rệt so với mô bướu và mô lành đáp ứng sớm.</p>
+            <p class="chart-sub">Cùng tổng liều vật lý $D = {fmt_tex(res['dose_total'], 2)}\\text{{ Gy}}$ nhưng mô đáp ứng muộn ($\\alpha/\\beta$ nhỏ) có giá trị $\\text{{BED}}$ và $\\text{{EQD}}_2$ chênh lệch rõ rệt so với mô bướu và mô lành đáp ứng sớm.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM1"></canvas>
             </div>
@@ -4640,7 +4676,7 @@ def module1():
               new Chart(document.getElementById('chartM1'), {{
                   type: 'bar',
                   data: {{
-                      labels: ['Mô bướu (α/β={res['tumor']['alpha_beta']:g})', 'Mô lành sớm (α/β={res['early']['alpha_beta']:g})', 'Mô lành muộn (α/β={res['late']['alpha_beta']:g})'],
+                      labels: ['Mô bướu (α/β={fmt_vn(res['tumor']['alpha_beta'])})', 'Mô lành sớm (α/β={fmt_vn(res['early']['alpha_beta'])})', 'Mô lành muộn (α/β={fmt_vn(res['late']['alpha_beta'])})'],
                       datasets: [
                           {{
                               label: 'BED (Gy)',
@@ -4696,16 +4732,17 @@ def module1():
       <div class="preset-regimen-head">
         <span class="preset-regimen-label">Nạp nhanh phác đồ thử nghiệm:</span>
         <div class="preset-pills">
-          <button type="button" class="preset-pill" data-n="35" data-d="2.0" data-total="70.0" data-desc="<strong>RTOG: SFX — Phân liều chuẩn (35 × 2.0 Gy = 70.0 Gy):</strong> Mốc chuẩn kinh điển (1 buổi/ngày, 5 ngày/tuần). Cho ra BED₁₀ = 84.0 Gy và BED₃ = 116.7 Gy.">RTOG: SFX</button>
-          <button type="button" class="preset-pill" data-n="68" data-d="1.2" data-total="81.6" data-desc="<strong>RTOG: HFX — Tăng phân liều (68 × 1.2 Gy = 81.6 Gy):</strong> Chia nhỏ liều mỗi buổi (2 lần/ngày) để nâng tổng liều vật lý lên 81.6 Gy mà BED mô lành muộn vẫn giữ ở mức an toàn (BED₃ = 114.2 Gy).">RTOG: HFX</button>
-          <button type="button" class="preset-pill" data-n="36" data-d="1.5" data-total="54.0" data-desc="<strong>CHART 54Gy — Tăng tốc liên tục (36 × 1.5 Gy = 54.0 Gy):</strong> Giảm mạnh liều mỗi buổi (1.5 Gy × 3 lần/ngày), giúp BED mô lành đáp ứng muộn giảm sâu xuống còn 81.0 Gy₃ (bảo vệ tủy sống, xương hàm).">CHART 54Gy</button>
-          <button type="button" class="preset-pill" data-n="33" data-d="2.0" data-total="66.0" data-desc="<strong>DAHANCA 6&amp;7 — Tăng tốc 6 buổi/tuần (33 × 2.0 Gy = 66.0 Gy):</strong> Giữ nguyên cỡ liều 2.0 Gy nhưng chiếu 6 buổi/tuần (rút ngắn 1 tuần). Khi bỏ qua yếu tố thời gian ở Module 1, BED₁₀ = 79.2 Gy sẽ thấp hơn SFX — tạo cầu nối để chuyển sang Module 2 (Có tái sinh) chứng minh vai trò của thời gian T.">DAHANCA 6&amp;7</button>
+          <button type="button" class="preset-pill" data-n="35" data-d="2.0" data-total="70.0" data-desc="<strong>RTOG: SFX — Phân liều chuẩn (35 × 2,0 Gy = 70,0 Gy):</strong> Mốc chuẩn kinh điển (1 buổi/ngày, 5 ngày/tuần). Cho ra BED₁₀ = 84,0 Gy và BED₃ = 116,7 Gy.">RTOG: SFX</button>
+          <button type="button" class="preset-pill" data-n="68" data-d="1.2" data-total="81.6" data-desc="<strong>RTOG: HFX — Tăng phân liều (68 × 1,2 Gy = 81,6 Gy):</strong> Chia nhỏ liều mỗi buổi (2 lần/ngày) để nâng tổng liều vật lý lên 81,6 Gy mà BED mô lành muộn vẫn giữ ở mức an toàn (BED₃ = 114,2 Gy).">RTOG: HFX</button>
+          <button type="button" class="preset-pill" data-n="36" data-d="1.5" data-total="54.0" data-desc="<strong>CHART 54Gy — Tăng tốc liên tục (36 × 1,5 Gy = 54,0 Gy):</strong> Giảm mạnh liều mỗi buổi (1,5 Gy × 3 lần/ngày), giúp BED mô lành đáp ứng muộn giảm sâu xuống còn 81,0 Gy₃ (bảo vệ tủy sống, xương hàm).">CHART 54Gy</button>
+          <button type="button" class="preset-pill" data-n="33" data-d="2.0" data-total="66.0" data-desc="<strong>DAHANCA 6&amp;7 — Tăng tốc 6 buổi/tuần (33 × 2,0 Gy = 66,0 Gy):</strong> Giữ nguyên cỡ liều 2,0 Gy nhưng chiếu 6 buổi/tuần (rút ngắn 1 tuần). Khi bỏ qua yếu tố thời gian ở Module 1, BED₁₀ = 79,2 Gy sẽ thấp hơn SFX — tạo cầu nối để chuyển sang Module 2 (Có tái sinh) chứng minh vai trò của thời gian T.">DAHANCA 6&amp;7</button>
         </div>
       </div>
       <div class="preset-meaning" id="m1PresetMeaning"></div>
     </div>
 
     <form method="post" action="/module1" id="m1Form" novalidate>
+      <input type="hidden" name="active_preset" id="m1ActivePreset" value="{active_preset}">
       <div class="grid-2">
         <div class="sub-panel">
           <h4>Thông số phác đồ xạ trị</h4>
@@ -4735,21 +4772,40 @@ def module1():
         var nInput = form.querySelector('input[name="n"]');
         var dInput = form.querySelector('input[name="d"]');
         var totalInput = form.querySelector('input[name="d_total"]');
+        var activeInput = document.getElementById('m1ActivePreset');
         var pills = bar.querySelectorAll('.preset-pill');
+        function activatePill(btn) {{
+          pills.forEach(function(p) {{ p.classList.remove('active'); }});
+          btn.classList.add('active');
+          if (activeInput) activeInput.value = btn.textContent.trim();
+          if (meaning) {{
+            meaning.innerHTML = btn.getAttribute('data-desc') || '';
+            meaning.classList.add('is-visible');
+          }}
+        }}
+        if (activeInput && activeInput.value) {{
+          pills.forEach(function(btn) {{
+            if (btn.textContent.trim() === activeInput.value) activatePill(btn);
+          }});
+        }}
+        [nInput, dInput, totalInput].forEach(function(inp) {{
+          if (!inp) return;
+          inp.addEventListener('input', function(e) {{
+            if (!e.isTrusted) return;
+            pills.forEach(function(p) {{ p.classList.remove('active'); }});
+            if (activeInput) activeInput.value = '';
+            if (meaning) meaning.classList.remove('is-visible');
+          }});
+        }});
         pills.forEach(function(btn) {{
           btn.addEventListener('click', function() {{
-            pills.forEach(function(p) {{ p.classList.remove('active'); }});
-            btn.classList.add('active');
+            activatePill(btn);
             if (nInput) nInput.value = btn.getAttribute('data-n') || '';
             if (dInput) dInput.value = btn.getAttribute('data-d') || '';
             if (totalInput) totalInput.value = btn.getAttribute('data-total') || '';
             [nInput, dInput, totalInput].forEach(function(inp) {{
               if (inp) inp.dispatchEvent(new Event('input', {{ bubbles: true }}));
             }});
-            if (meaning) {{
-              meaning.innerHTML = btn.getAttribute('data-desc') || '';
-              meaning.classList.add('is-visible');
-            }}
           }});
         }});
       }});
@@ -4768,11 +4824,13 @@ def module2():
     e_ab, e_tk, e_k, e_dp = 10.0, 28.0, 0.0, 0.0
     l_ab, l_tk, l_k, l_dp = 3.0, 28.0, 0.0, 0.0
     tissue_mode = "tumor"
+    active_preset = ""
 
     res = None
     error_msg = None
 
     if request.method == "POST":
+        active_preset = request.form.get("active_preset", "").strip()
         try:
             tissue_mode = request.form.get("tissue_mode", "tumor").strip()
             if tissue_mode not in ("tumor", "early", "late", "all"):
@@ -4868,21 +4926,21 @@ def module2():
             rows_html += f"""
             <tr>
               <td>{lbl}</td>
-              <td>{ab_v:g}</td>
-              <td>{tk_v:g} ngày</td>
-              <td>{k_v:g}</td>
-              <td>{r_v['bed_0']:.4f}</td>
-              <td><strong>{r_v['bed_corrected']:.4f} Gy</strong></td>
-              <td><strong>{eqd2_v:.4f} Gy</strong></td>
+              <td>{fmt_vn(ab_v)}</td>
+              <td>{fmt_vn(tk_v)} ngày</td>
+              <td>{fmt_vn(k_v)}</td>
+              <td>{fmt_vn(r_v['bed_0'], 4)}</td>
+              <td><strong>{fmt_vn(r_v['bed_corrected'], 4)} Gy</strong></td>
+              <td><strong>{fmt_vn(eqd2_v, 4)} Gy</strong></td>
             </tr>"""
             if use_boost:
                 bed0_p1 = n * d * (1.0 + d / ab_v)
                 bed0_p2 = n2 * d2 * (1.0 + d2 / ab_v)
                 boost_line = (
                     f"<span class=\"math-pill\" style=\"margin-bottom:6px;\">"
-                    f"$\\text{{BED}}_0 = {n} \\times {d:g}\\left(1 + \\dfrac{{{d:g}}}{{{ab_v:g}}}\\right) "
-                    f"+ {n2} \\times {d2:g}\\left(1 + \\dfrac{{{d2:g}}}{{{ab_v:g}}}\\right) "
-                    f"= {bed0_p1:.4f} + {bed0_p2:.4f} = {r_v['bed_0']:.4f}\\text{{ Gy}}$"
+                    f"$\\text{{BED}}_0 = {n} \\times {fmt_tex(d)}\\left(1 + \\dfrac{{{fmt_tex(d)}}}{{{fmt_tex(ab_v)}}}\\right) "
+                    f"+ {n2} \\times {fmt_tex(d2)}\\left(1 + \\dfrac{{{fmt_tex(d2)}}}{{{fmt_tex(ab_v)}}}\\right) "
+                    f"= {fmt_tex(bed0_p1, 4)} + {fmt_tex(bed0_p2, 4)} = {fmt_tex(r_v['bed_0'], 4)}\\text{{ Gy}}$"
                     f"</span><br>"
                 )
             else:
@@ -4892,18 +4950,18 @@ def module2():
                 repop_line = (
                     f"<span class=\"math-pill\">"
                     f"$\\text{{BED}} = \\text{{BED}}_0 - K \\times (T - T_k) "
-                    f"= {r_v['bed_0']:.4f} - {k_v:g} \\times ({total_time:g} - {tk_v:g}) "
-                    f"= {r_v['bed_corrected']:.4f}\\text{{ Gy}}$ "
-                    f"&nbsp;;&nbsp; $\\text{{EQD}}_{{2,\\text{{hiệu chỉnh}}}} = \\dfrac{{{r_v['bed_corrected']:.4f}}}{{1 + \\frac{{2}}{{{ab_v:g}}}}} = {eqd2_v:.4f}\\text{{ Gy}}$"
+                    f"= {fmt_tex(r_v['bed_0'], 4)} - {fmt_tex(k_v)} \\times ({fmt_tex(total_time)} - {fmt_tex(tk_v)}) "
+                    f"= {fmt_tex(r_v['bed_corrected'], 4)}\\text{{ Gy}}$ "
+                    f"&nbsp;;&nbsp; $\\text{{EQD}}_{{2,\\text{{hiệu chỉnh}}}} = \\dfrac{{{fmt_tex(r_v['bed_corrected'], 4)}}}{{1 + \\frac{{2}}{{{fmt_tex(ab_v)}}}}} = {fmt_tex(eqd2_v, 4)}\\text{{ Gy}}$"
                     f"</span>"
                 )
             else:
-                reason = "K = 0" if k_v == 0 else f"T = {total_time:g} \\le T_k = {tk_v:g}"
+                reason = "K = 0" if k_v == 0 else f"T = {fmt_tex(total_time)} \\le T_k = {fmt_tex(tk_v)}"
                 repop_line = (
                     f"<span class=\"math-pill\">"
-                    f"$\\text{{BED}} = \\text{{BED}}_0 = {r_v['bed_corrected']:.4f}\\text{{ Gy}}$ "
+                    f"$\\text{{BED}} = \\text{{BED}}_0 = {fmt_tex(r_v['bed_corrected'], 4)}\\text{{ Gy}}$ "
                     f"<span style=\"font-size:12.5px;color:var(--muted);\">(không trừ tái sinh vì ${reason}$)</span> "
-                    f"&nbsp;;&nbsp; $\\text{{EQD}}_{{2,\\text{{hiệu chỉnh}}}} = \\dfrac{{{r_v['bed_corrected']:.4f}}}{{1 + \\frac{{2}}{{{ab_v:g}}}}} = {eqd2_v:.4f}\\text{{ Gy}}$"
+                    f"&nbsp;;&nbsp; $\\text{{EQD}}_{{2,\\text{{hiệu chỉnh}}}} = \\dfrac{{{fmt_tex(r_v['bed_corrected'], 4)}}}{{1 + \\frac{{2}}{{{fmt_tex(ab_v)}}}}} = {fmt_tex(eqd2_v, 4)}\\text{{ Gy}}$"
                     f"</span>"
                 )
             formulas_html += f"<li><strong>{lbl}:</strong><br>{boost_line}{repop_line}</li>"
@@ -4911,7 +4969,7 @@ def module2():
         if total_time <= p_tk:
             m2_note_html = (
                 f'<div class="clinical-note clinical-note-good">'
-                f'✅ <strong>Diễn giải học thuật:</strong> Phác đồ hoàn tất trước mốc tái sinh $T_k$ ($T = {total_time:g} \\le T_k = {p_tk:g}$ ngày), bảo toàn 100% $\\text{{BED}}_0$ ({p_res["bed_0"]:.2f} Gy).'
+                f'✅ <strong>Diễn giải học thuật:</strong> Phác đồ hoàn tất trước mốc tái sinh $T_k$ ($T = {fmt_tex(total_time)} \\le T_k = {fmt_tex(p_tk)}$ ngày), bảo toàn 100% $\\text{{BED}}_0$ ({fmt_vn(p_res["bed_0"], 2)} Gy).'
                 f'<div style="margin-top:8px;font-size:13px;opacity:0.92;"><strong>Lưu ý học thuật:</strong> Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số $K > 0$ khi cần tính tái sinh mô lành.</div>'
                 f'</div>'
             )
@@ -4919,7 +4977,7 @@ def module2():
             over_days = total_time - p_tk
             m2_note_html = (
                 f'<div class="clinical-note clinical-note-warn">'
-                f'⚠️ <strong>Diễn giải học thuật:</strong> Thời gian điều trị vượt quá $T_k$ thêm {over_days:g} ngày ($T = {total_time:g} > T_k = {p_tk:g}$), làm hao hụt $\\text{{BED}}_{{\\text{{lost}}}} = {p_res["repop_loss_bed"]:.2f}\\text{{ Gy}}$ do tái sinh tăng tốc.'
+                f'⚠️ <strong>Diễn giải học thuật:</strong> Thời gian điều trị vượt quá $T_k$ thêm {fmt_vn(over_days)} ngày ($T = {fmt_tex(total_time)} > T_k = {fmt_tex(p_tk)}$), làm hao hụt $\\text{{BED}}_{{\\text{{lost}}}} = {fmt_tex(p_res["repop_loss_bed"], 2)}\\text{{ Gy}}$ do tái sinh tăng tốc.'
                 f'<div style="margin-top:8px;font-size:13px;opacity:0.92;"><strong>Lưu ý học thuật:</strong> Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số $K > 0$ khi cần tính tái sinh mô lành.</div>'
                 f'</div>'
             )
@@ -4929,20 +4987,20 @@ def module2():
           <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-label">Thời gian xạ <span class="var-paren">(<em>T</em>)</span></div>
-              <div class="kpi-value">{res['total_time']:g} ngày</div>
+              <div class="kpi-value">{fmt_vn(res['total_time'])} ngày</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">BED₀ {p_label}</div>
-              <div class="kpi-value">{p_res['bed_0']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(p_res['bed_0'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Hao hụt do tái sinh</div>
-              <div class="kpi-value">-{p_res['repop_loss_bed']:.2f} Gy</div>
+              <div class="kpi-value">-{fmt_vn(p_res['repop_loss_bed'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">BED {p_label} (hiệu chỉnh)</div>
-              <div class="kpi-value">{p_res['bed_corrected']:.2f} Gy</div>
-              <div style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:600;">EQD₂ hiệu chỉnh: {p_eqd2_corr:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(p_res['bed_corrected'], 2)} Gy</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:600;">EQD₂ hiệu chỉnh: {fmt_vn(p_eqd2_corr, 2)} Gy</div>
             </div>
           </div>
 
@@ -4954,7 +5012,7 @@ def module2():
               <th>$K$ (Gy/ngày)</th>
               <th>$\\text{{BED}}_0$ (Gy)</th>
               <th>$\\text{{BED}}$ hiệu chỉnh (Gy)</th>
-              <th>$\\text{{EQD}}_{{2,\\text{{hiệu chỉnh}}}}$ (Gy)</th>
+              <th>$\\text{{EQD}}_2$ hiệu chỉnh (Gy)</th>
             </tr>
             {rows_html}
           </table>
@@ -4969,7 +5027,7 @@ def module2():
           <!-- ĐỒ THỊ: Đường cong suy giảm BED theo tổng thời gian điều trị T -->
           <div class="chart-box">
             <h4>Biểu đồ đường: Sự suy giảm BED {p_label.lower()} theo tổng thời gian điều trị T</h4>
-            <p class="chart-sub">Khi $T \\le T_k$: $\\text{{BED}}(T) = \\text{{BED}}_0$ (nằm ngang); khi $T > T_k = {p_tk:g}\\text{{ ngày}}$: $\\text{{BED}}(T) = \\text{{BED}}_0 - K \\times (T - T_k)$ (dốc xuống với độ dốc $-{p_k:g}\\text{{ Gy/ngày}}$).</p>
+            <p class="chart-sub">Khi $T \\le T_k$: $\\text{{BED}}(T) = \\text{{BED}}_0$ (nằm ngang); khi $T > T_k = {fmt_tex(p_tk)}\\text{{ ngày}}$: $\\text{{BED}}(T) = \\text{{BED}}_0 - K \\times (T - T_k)$ (dốc xuống với độ dốc $-{fmt_tex(p_k)}\\text{{ Gy/ngày}}$).</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM2"></canvas>
             </div>
@@ -5051,7 +5109,7 @@ def module2():
                               fill: true
                           }},
                           {{
-                              label: 'Phác đồ đang tính (T = {res['total_time']:g} ngày)',
+                              label: 'Phác đồ đang tính (T = {fmt_vn(res['total_time'])} ngày)',
                               data: [{{ x: curT, y: curBed }}],
                               borderColor: '#e5484d',
                               backgroundColor: '#e5484d',
@@ -5105,10 +5163,10 @@ def module2():
       <div class="preset-regimen-head">
         <span class="preset-regimen-label">Nạp nhanh phác đồ thử nghiệm:</span>
         <div class="preset-pills">
-          <button type="button" class="preset-pill" data-n="35" data-d="2.0" data-time="47" data-boost="0" data-desc="<strong>RTOG: SFX (35 × 2.0 Gy, T = 47 ngày):</strong> Phân liều chuẩn đối chứng kéo dài gần 7 tuần.">RTOG: SFX</button>
-          <button type="button" class="preset-pill" data-n="33" data-d="2.0" data-time="39" data-boost="0" data-desc="<strong>DAHANCA 6&amp;7 (33 × 2.0 Gy, T = 39 ngày):</strong> Chiếu 6 buổi/tuần giúp rút ngắn thời gian T từ 47 xuống 39 ngày để hạn chế tái sinh tăng tốc.">DAHANCA 6&amp;7</button>
-          <button type="button" class="preset-pill" data-n="36" data-d="1.5" data-time="12" data-boost="0" data-desc="<strong>CHART 54Gy (36 × 1.5 Gy, T = 12 ngày):</strong> Tăng tốc liên tục 12 ngày, hoàn tất trước mốc kích hoạt tái sinh T_k = 28 ngày nên bảo toàn 100% BED₀.">CHART 54Gy</button>
-          <button type="button" class="preset-pill" data-n="30" data-d="1.8" data-time="40" data-boost="1" data-n2="12" data-d2="1.5" data-desc="<strong>RTOG: AFX-C (Pha 1: 30 × 1.8 Gy + Pha 2 Boost: 12 × 1.5 Gy, T = 40 ngày):</strong> Kết hợp pha tăng cường (concomitant boost) để rút ngắn tổng thời gian điều trị.">RTOG: AFX-C</button>
+          <button type="button" class="preset-pill" data-n="35" data-d="2.0" data-time="47" data-boost="0" data-desc="<strong>RTOG: SFX (35 × 2,0 Gy, T = 47 ngày):</strong> Phân liều chuẩn đối chứng kéo dài gần 7 tuần.">RTOG: SFX</button>
+          <button type="button" class="preset-pill" data-n="33" data-d="2.0" data-time="39" data-boost="0" data-desc="<strong>DAHANCA 6&amp;7 (33 × 2,0 Gy, T = 39 ngày):</strong> Chiếu 6 buổi/tuần giúp rút ngắn thời gian T từ 47 xuống 39 ngày để hạn chế tái sinh tăng tốc.">DAHANCA 6&amp;7</button>
+          <button type="button" class="preset-pill" data-n="36" data-d="1.5" data-time="12" data-boost="0" data-desc="<strong>CHART 54Gy (36 × 1,5 Gy, T = 12 ngày):</strong> Tăng tốc liên tục 12 ngày, hoàn tất trước mốc kích hoạt tái sinh T_k = 28 ngày nên bảo toàn 100% BED₀.">CHART 54Gy</button>
+          <button type="button" class="preset-pill" data-n="30" data-d="1.8" data-time="40" data-boost="1" data-n2="12" data-d2="1.5" data-desc="<strong>RTOG: AFX-C (Pha 1: 30 × 1,8 Gy + Pha 2 Boost: 12 × 1,5 Gy, T = 40 ngày):</strong> Kết hợp pha tăng cường (concomitant boost) để rút ngắn tổng thời gian điều trị.">RTOG: AFX-C</button>
         </div>
       </div>
       <div class="preset-meaning" id="m2PresetMeaning"></div>
@@ -5116,6 +5174,7 @@ def module2():
 
     <form method="post" action="/module2" id="m2Form" novalidate>
       <input type="hidden" name="tissue_mode" id="tissueModeInput" value="{tissue_mode}">
+      <input type="hidden" name="active_preset" id="m2ActivePreset" value="{active_preset}">
 
       <div class="sub-panel" style="margin-bottom:16px;">
         <h4>Thông số phác đồ & thời gian điều trị chung</h4>
@@ -5215,11 +5274,34 @@ def module2():
           var nInput = form.querySelector('input[name="n"]');
           var dInput = form.querySelector('input[name="d"]');
           var tInput = form.querySelector('input[name="total_time"]');
+          var activeInput = document.getElementById('m2ActivePreset');
           var pills = bar.querySelectorAll('.preset-pill');
+          function activatePill(btn) {{
+            pills.forEach(function(p) {{ p.classList.remove('active'); }});
+            btn.classList.add('active');
+            if (activeInput) activeInput.value = btn.textContent.trim();
+            if (meaning) {{
+              meaning.innerHTML = btn.getAttribute('data-desc') || '';
+              meaning.classList.add('is-visible');
+            }}
+          }}
+          if (activeInput && activeInput.value) {{
+            pills.forEach(function(btn) {{
+              if (btn.textContent.trim() === activeInput.value) activatePill(btn);
+            }});
+          }}
+          [nInput, dInput, tInput, n2Input, d2Input].forEach(function(inp) {{
+            if (!inp) return;
+            inp.addEventListener('input', function(e) {{
+              if (!e.isTrusted) return;
+              pills.forEach(function(p) {{ p.classList.remove('active'); }});
+              if (activeInput) activeInput.value = '';
+              if (meaning) meaning.classList.remove('is-visible');
+            }});
+          }});
           pills.forEach(function(btn) {{
             btn.addEventListener('click', function() {{
-              pills.forEach(function(p) {{ p.classList.remove('active'); }});
-              btn.classList.add('active');
+              activatePill(btn);
               if (nInput) nInput.value = btn.getAttribute('data-n') || '';
               if (dInput) dInput.value = btn.getAttribute('data-d') || '';
               if (tInput) tInput.value = btn.getAttribute('data-time') || '';
@@ -5235,10 +5317,6 @@ def module2():
               [nInput, dInput, tInput, n2Input, d2Input].forEach(function(inp) {{
                 if (inp) inp.dispatchEvent(new Event('input', {{ bubbles: true }}));
               }});
-              if (meaning) {{
-                meaning.innerHTML = btn.getAttribute('data-desc') || '';
-                meaning.classList.add('is-visible');
-              }}
             }});
           }});
         }}
@@ -5256,8 +5334,10 @@ def module3():
     t1, t2, tk, k_val = 47.0, 12.0, 28.0, 0.9
     res = None
     error_msg = None
+    active_preset = ""
 
     if request.method == "POST":
+        active_preset = request.form.get("active_preset", "").strip()
         try:
             raw_n1 = request.form.get("n1", "").strip()
             if not raw_n1 or float(raw_n1) <= 0 or not float(raw_n1).is_integer():
@@ -5336,16 +5416,16 @@ def module3():
             late_warn_html = (
                 f'<div class="clinical-note clinical-note-warn">'
                 f'⚠️ <strong>Cảnh báo độc tính mô lành muộn ($\\alpha/\\beta = 3\\text{{ Gy}}$):</strong> '
-                f'Khi tăng cỡ liều mỗi phân liều ($d_2 = {d2:g} > d_1 = {d1:g}\\text{{ Gy}}$), dù giữ nguyên $\\text{{BED}}$ mục tiêu, '
-                f'$\\text{{BED}}_{{\\text{{muộn}}}}$ tăng từ {bed1_late:.2f} Gy (gốc) lên {bed2_late_floor:.2f} Gy (làm tròn xuống) / {bed2_late_ceil:.2f} Gy (làm tròn lên).'
+                f'Khi tăng cỡ liều mỗi phân liều ($d_2 = {fmt_tex(d2)} > d_1 = {fmt_tex(d1)}\\text{{ Gy}}$), dù giữ nguyên $\\text{{BED}}$ mục tiêu, '
+                f'$\\text{{BED}}_{{\\text{{muộn}}}}$ tăng từ {fmt_vn(bed1_late, 2)} Gy (gốc) lên {fmt_vn(bed2_late_floor, 2)} Gy (làm tròn xuống) / {fmt_vn(bed2_late_ceil, 2)} Gy (làm tròn lên).'
                 f'</div>'
             )
         elif d2 < d1 - 1e-9:
             late_warn_html = (
                 f'<div class="clinical-note clinical-note-good">'
                 f'✅ <strong>Bảo vệ mô lành đáp ứng muộn ($\\alpha/\\beta = 3\\text{{ Gy}}$):</strong> '
-                f'Khi giảm cỡ liều ($d_2 = {d2:g} < d_1 = {d1:g}\\text{{ Gy}}$), $\\text{{BED}}_{{\\text{{muộn}}}}$ giảm từ {bed1_late:.2f} Gy (gốc) xuống '
-                f'{bed2_late_floor:.2f} Gy (làm tròn xuống) / {bed2_late_ceil:.2f} Gy (làm tròn lên).'
+                f'Khi giảm cỡ liều ($d_2 = {fmt_tex(d2)} < d_1 = {fmt_tex(d1)}\\text{{ Gy}}$), $\\text{{BED}}_{{\\text{{muộn}}}}$ giảm từ {fmt_vn(bed1_late, 2)} Gy (gốc) xuống '
+                f'{fmt_vn(bed2_late_floor, 2)} Gy (làm tròn xuống) / {fmt_vn(bed2_late_ceil, 2)} Gy (làm tròn lên).'
                 f'</div>'
             )
         else:
@@ -5354,23 +5434,23 @@ def module3():
         if use_time:
             calc_steps_html = f"""
               <li>
-                <strong>BED hiệu chỉnh thời gian phác đồ gốc ($T_1 = {t1:g}$ ngày, $T_k = {tk:g}$ ngày, $K = {k_val:g}$ Gy/ngày):</strong><br>
-                <span class="math-pill">$\\text{{BED}}_1 = {n1} \\times {d1:g}\\left(1 + \\dfrac{{{d1:g}}}{{{ab:g}}}\\right) - {res['loss1']:.4f} = {res['bed1']:.4f}\\text{{ Gy}}$</span>
+                <strong>BED hiệu chỉnh thời gian phác đồ gốc ($T_1 = {fmt_tex(t1)}$ ngày, $T_k = {fmt_tex(tk)}$ ngày, $K = {fmt_tex(k_val)}$ Gy/ngày):</strong><br>
+                <span class="math-pill">$\\text{{BED}}_1 = {n1} \\times {fmt_tex(d1)}\\left(1 + \\dfrac{{{fmt_tex(d1)}}}{{{fmt_tex(ab)}}}\\right) - {fmt_tex(res['loss1'], 4)} = {fmt_tex(res['bed1'], 4)}\\text{{ Gy}}$</span>
               </li>
               <li>
-                <strong>Số phân liều lý thuyết $n_2$ có hiệu chỉnh thời gian ($T_2 = {t2:g}$ ngày):</strong><br>
-                <span class="math-pill">$n_2 = \\dfrac{{\\text{{BED}}_1 + K \\times \\max(0, T_2 - T_k)}}{{d_2\\left(1 + \\dfrac{{d_2}}{{\\alpha/\\beta}}\\right)}} = \\dfrac{{{res['bed1']:.4f} + {res['loss2']:.4f}}}{{{res['d2']:g}\\left(1 + \\dfrac{{{res['d2']:g}}}{{{ab:g}}}\\right)}} = {res['n2_exact']:.4f}\\text{{ phân liều}}$</span>
+                <strong>Số phân liều lý thuyết $n_2$ có hiệu chỉnh thời gian ($T_2 = {fmt_tex(t2)}$ ngày):</strong><br>
+                <span class="math-pill">$n_2 = \\dfrac{{\\text{{BED}}_1 + K \\times \\max(0, T_2 - T_k)}}{{d_2\\left(1 + \\dfrac{{d_2}}{{\\alpha/\\beta}}\\right)}} = \\dfrac{{{fmt_tex(res['bed1'], 4)} + {fmt_tex(res['loss2'], 4)}}}{{{fmt_tex(res['d2'])}\\left(1 + \\dfrac{{{fmt_tex(res['d2'])}}}{{{fmt_tex(ab)}}}\\right)}} = {fmt_tex(res['n2_exact'], 4)}\\text{{ phân liều}}$</span>
               </li>
             """
         else:
             calc_steps_html = f"""
               <li>
                 <strong>BED phác đồ gốc:</strong><br>
-                <span class="math-pill">$\\text{{BED}}_1 = {n1} \\times {d1:g} \\left(1 + \\dfrac{{{d1:g}}}{{{ab:g}}}\\right) = {res['bed1']:.4f}\\text{{ Gy}}$</span>
+                <span class="math-pill">$\\text{{BED}}_1 = {n1} \\times {fmt_tex(d1)} \\left(1 + \\dfrac{{{fmt_tex(d1)}}}{{{fmt_tex(ab)}}}\\right) = {fmt_tex(res['bed1'], 4)}\\text{{ Gy}}$</span>
               </li>
               <li>
                 <strong>Số phân liều lý thuyết $n_2$ (từ $\\text{{BED}}_2 = \\text{{BED}}_1$):</strong><br>
-                <span class="math-pill">$n_2 = \\dfrac{{\\text{{BED}}_1}}{{d_2\\left(1 + \\dfrac{{d_2}}{{\\alpha/\\beta}}\\right)}} = \\dfrac{{{res['bed1']:.4f}}}{{{res['d2']:g}\\left(1 + \\dfrac{{{res['d2']:g}}}{{{ab:g}}}\\right)}} = {res['n2_exact']:.4f}\\text{{ phân liều}}$</span>
+                <span class="math-pill">$n_2 = \\dfrac{{\\text{{BED}}_1}}{{d_2\\left(1 + \\dfrac{{d_2}}{{\\alpha/\\beta}}\\right)}} = \\dfrac{{{fmt_tex(res['bed1'], 4)}}}{{{fmt_tex(res['d2'])}\\left(1 + \\dfrac{{{fmt_tex(res['d2'])}}}{{{fmt_tex(ab)}}}\\right)}} = {fmt_tex(res['n2_exact'], 4)}\\text{{ phân liều}}$</span>
               </li>
             """
 
@@ -5379,11 +5459,11 @@ def module3():
           <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-label">BED phác đồ gốc</div>
-              <div class="kpi-value">{res['bed1']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['bed1'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Số phân liều lý thuyết <span class="var-paren">(<em>n</em><sub>2</sub>)</span></div>
-              <div class="kpi-value">{res['n2_exact']:.2f} F</div>
+              <div class="kpi-value">{fmt_vn(res['n2_exact'], 2)} F</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Phương án làm tròn xuống</div>
@@ -5395,7 +5475,7 @@ def module3():
             </div>
             <div class="kpi">
               <div class="kpi-label">Chênh lệch BED khi làm tròn</div>
-              <div class="kpi-value" data-no-count="true" style="font-size:1.12rem;line-height:1.35;">{diff_floor:+.2f} Gy / {diff_ceil:+.2f} Gy</div>
+              <div class="kpi-value" data-no-count="true" style="font-size:1.12rem;line-height:1.35;">{fmt_vn(diff_floor, 2, signed=True)} Gy / {fmt_vn(diff_ceil, 2, signed=True)} Gy</div>
             </div>
           </div>
 
@@ -5406,23 +5486,23 @@ def module3():
               <th>Tổng liều mới ($n_2 \\times d_2$)</th>
               <th>$\\text{{BED}}_2$ thực tế (Gy)</th>
               <th>Chênh lệch so với $\\text{{BED}}_1$</th>
-              <th>Độc tính mô lành muộn ($\\alpha/\\beta=3$, gốc: {bed1_late:.2f} Gy)</th>
+              <th>Độc tính mô lành muộn ($\\alpha/\\beta=3$, gốc: {fmt_vn(bed1_late, 2)} Gy)</th>
             </tr>
             <tr>
               <td>Làm tròn xuống</td>
               <td><strong>{res['n2_floor']} phân liều</strong></td>
-              <td>{res['n2_floor'] * res['d2']:.2f} Gy</td>
-              <td>{res['bed2_floor']:.4f} Gy</td>
-              <td>{diff_floor:+.4f} Gy</td>
-              <td><strong>{bed2_late_floor:.2f} Gy</strong> ({late_diff_floor:+.2f} Gy)</td>
+              <td>{fmt_vn(res['n2_floor'] * res['d2'], 2)} Gy</td>
+              <td>{fmt_vn(res['bed2_floor'], 4)} Gy</td>
+              <td>{fmt_vn(diff_floor, 4, signed=True)} Gy</td>
+              <td><strong>{fmt_vn(bed2_late_floor, 2)} Gy</strong> ({fmt_vn(late_diff_floor, 2, signed=True)} Gy)</td>
             </tr>
             <tr>
               <td>Làm tròn lên</td>
               <td><strong>{res['n2_ceil']} phân liều</strong></td>
-              <td>{res['n2_ceil'] * res['d2']:.2f} Gy</td>
-              <td>{res['bed2_ceil']:.4f} Gy</td>
-              <td>{diff_ceil:+.4f} Gy</td>
-              <td><strong>{bed2_late_ceil:.2f} Gy</strong> ({late_diff_ceil:+.2f} Gy)</td>
+              <td>{fmt_vn(res['n2_ceil'] * res['d2'], 2)} Gy</td>
+              <td>{fmt_vn(res['bed2_ceil'], 4)} Gy</td>
+              <td>{fmt_vn(diff_ceil, 4, signed=True)} Gy</td>
+              <td><strong>{fmt_vn(bed2_late_ceil, 2)} Gy</strong> ({fmt_vn(late_diff_ceil, 2, signed=True)} Gy)</td>
             </tr>
           </table>
 
@@ -5438,7 +5518,7 @@ def module3():
           <!-- ĐỒ THỊ: Đường cong Đẳng hiệu quả (Iso-effect Curve) -->
           <div class="chart-box">
             <h4>Đường cong Đẳng hiệu quả (Iso-effect): Tổng liều D theo liều mỗi phân liều d</h4>
-            <p class="chart-sub">Mọi điểm trên đường cong đều cho cùng $\\text{{BED}} = {res['bed1']:.2f}\\text{{ Gy}}$ (với $\\alpha/\\beta = {ab:g}\\text{{ Gy}}$). Khi tăng $d$, tổng liều $D$ cần thiết giảm xuống.</p>
+            <p class="chart-sub">Mọi điểm trên đường cong đều cho cùng $\\text{{BED}} = {fmt_tex(res['bed1'], 2)}\\text{{ Gy}}$ (với $\\alpha/\\beta = {fmt_tex(ab)}\\text{{ Gy}}$). Khi tăng $d$, tổng liều $D$ cần thiết giảm xuống.</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM3"></canvas>
             </div>
@@ -5470,7 +5550,7 @@ def module3():
                   data: {{
                       datasets: [
                           {{
-                              label: 'Đường đẳng hiệu quả (BED = {res['bed1']:.2f} Gy)',
+                              label: 'Đường đẳng hiệu quả (BED = {fmt_vn(res['bed1'], 2)} Gy)',
                               data: isoPts,
                               borderColor: '#0284c7',
                               backgroundColor: 'rgba(2, 132, 199, 0.10)',
@@ -5481,7 +5561,7 @@ def module3():
                               fill: true
                           }},
                           {{
-                              label: 'Phác đồ gốc ({n1}×{d1:g} Gy = {n1 * d1:.1f} Gy)',
+                              label: 'Phác đồ gốc ({n1}×{fmt_vn(d1)} Gy = {fmt_vn(n1 * d1, 1)} Gy)',
                               data: [{{ x: d1Val, y: D1Val }}],
                               borderColor: '#2f5bff',
                               backgroundColor: '#2f5bff',
@@ -5491,7 +5571,7 @@ def module3():
                               showLine: false
                           }},
                           {{
-                              label: 'Làm tròn xuống ({res['n2_floor']}×{res['d2']:g} Gy = {res['n2_floor'] * res['d2']:.1f} Gy)',
+                              label: 'Làm tròn xuống ({res['n2_floor']}×{fmt_vn(res['d2'])} Gy = {fmt_vn(res['n2_floor'] * res['d2'], 1)} Gy)',
                               data: [{{ x: d2Val, y: D2Floor }}],
                               borderColor: '#f5a524',
                               backgroundColor: '#f5a524',
@@ -5501,7 +5581,7 @@ def module3():
                               showLine: false
                           }},
                           {{
-                              label: 'Làm tròn lên ({res['n2_ceil']}×{res['d2']:g} Gy = {res['n2_ceil'] * res['d2']:.1f} Gy)',
+                              label: 'Làm tròn lên ({res['n2_ceil']}×{fmt_vn(res['d2'])} Gy = {fmt_vn(res['n2_ceil'] * res['d2'], 1)} Gy)',
                               data: [{{ x: d2Val, y: D2Ceil }}],
                               borderColor: '#10b981',
                               backgroundColor: '#10b981',
@@ -5557,15 +5637,16 @@ def module3():
       <div class="preset-regimen-head">
         <span class="preset-regimen-label">Chọn nhanh phác đồ mẫu:</span>
         <div class="preset-pills">
-          <button type="button" class="preset-pill" data-n1="25" data-d1="2.0" data-d2="3.0" data-ab="4.5" data-desc="<strong>Ví dụ lớp (Vú):</strong> $n_1 = 25, d_1 = 2.0\\text{{ Gy}} \\rightarrow d_2 = 3.0\\text{{ Gy}}$ ($\\alpha/\\beta = 4.5\\text{{ Gy}}$).">Ví dụ lớp (Vú)</button>
-          <button type="button" class="preset-pill" data-n1="35" data-d1="2.0" data-d2="1.5" data-ab="10" data-desc="<strong>Chuẩn → CHART:</strong> $n_1 = 35, d_1 = 2.0\\text{{ Gy}} \\rightarrow d_2 = 1.5\\text{{ Gy}}$ ($\\alpha/\\beta = 10\\text{{ Gy}}$).">Chuẩn → CHART</button>
-          <button type="button" class="preset-pill" data-n1="35" data-d1="2.0" data-d2="1.2" data-ab="10" data-desc="<strong>Chuẩn → RTOG HFX:</strong> $n_1 = 35, d_1 = 2.0\\text{{ Gy}} \\rightarrow d_2 = 1.2\\text{{ Gy}}$ ($\\alpha/\\beta = 10\\text{{ Gy}}$).">Chuẩn → RTOG HFX</button>
+          <button type="button" class="preset-pill" data-n1="25" data-d1="2.0" data-d2="3.0" data-ab="4.5" data-desc="<strong>Ví dụ lớp (Vú):</strong> $n_1 = 25, d_1 = 2{{,}}0\\text{{ Gy}} \\rightarrow d_2 = 3{{,}}0\\text{{ Gy}}$ ($\\alpha/\\beta = 4{{,}}5\\text{{ Gy}}$).">Ví dụ lớp (Vú)</button>
+          <button type="button" class="preset-pill" data-n1="35" data-d1="2.0" data-d2="1.5" data-ab="10" data-desc="<strong>Chuẩn → CHART:</strong> $n_1 = 35, d_1 = 2{{,}}0\\text{{ Gy}} \\rightarrow d_2 = 1{{,}}5\\text{{ Gy}}$ ($\\alpha/\\beta = 10\\text{{ Gy}}$).">Chuẩn → CHART</button>
+          <button type="button" class="preset-pill" data-n1="35" data-d1="2.0" data-d2="1.2" data-ab="10" data-desc="<strong>Chuẩn → RTOG HFX:</strong> $n_1 = 35, d_1 = 2{{,}}0\\text{{ Gy}} \\rightarrow d_2 = 1{{,}}2\\text{{ Gy}}$ ($\\alpha/\\beta = 10\\text{{ Gy}}$).">Chuẩn → RTOG HFX</button>
         </div>
       </div>
       <div class="preset-meaning" id="m3PresetMeaning"></div>
     </div>
 
     <form method="post" action="/module3" id="m3Form" novalidate>
+      <input type="hidden" name="active_preset" id="m3ActivePreset" value="{active_preset}">
       <div class="grid-2">
         <div class="sub-panel">
           <h4>Phác đồ chuẩn ban đầu (1)</h4>
@@ -5642,11 +5723,34 @@ def module3():
           var d1Input = form.querySelector('input[name="d1"]');
           var d2Input = form.querySelector('input[name="d2"]');
           var abInput = form.querySelector('input[name="ab"]');
+          var activeInput = document.getElementById('m3ActivePreset');
           var pills = bar.querySelectorAll('.preset-pill');
+          function activatePill(btn) {{
+            pills.forEach(function(p) {{ p.classList.remove('active'); }});
+            btn.classList.add('active');
+            if (activeInput) activeInput.value = btn.textContent.trim();
+            if (meaning) {{
+              meaning.innerHTML = btn.getAttribute('data-desc') || '';
+              meaning.classList.add('is-visible');
+            }}
+          }}
+          if (activeInput && activeInput.value) {{
+            pills.forEach(function(btn) {{
+              if (btn.textContent.trim() === activeInput.value) activatePill(btn);
+            }});
+          }}
+          [n1Input, d1Input, d2Input, abInput].forEach(function(inp) {{
+            if (!inp) return;
+            inp.addEventListener('input', function(e) {{
+              if (!e.isTrusted) return;
+              pills.forEach(function(p) {{ p.classList.remove('active'); }});
+              if (activeInput) activeInput.value = '';
+              if (meaning) meaning.classList.remove('is-visible');
+            }});
+          }});
           pills.forEach(function(btn) {{
             btn.addEventListener('click', function() {{
-              pills.forEach(function(p) {{ p.classList.remove('active'); }});
-              btn.classList.add('active');
+              activatePill(btn);
               if (n1Input) n1Input.value = btn.getAttribute('data-n1') || '';
               if (d1Input) d1Input.value = btn.getAttribute('data-d1') || '';
               if (d2Input) d2Input.value = btn.getAttribute('data-d2') || '';
@@ -5654,10 +5758,6 @@ def module3():
               [n1Input, d1Input, d2Input, abInput].forEach(function(inp) {{
                 if (inp) inp.dispatchEvent(new Event('input', {{ bubbles: true }}));
               }});
-              if (meaning) {{
-                meaning.innerHTML = btn.getAttribute('data-desc') || '';
-                meaning.classList.add('is-visible');
-              }}
             }});
           }});
         }}
@@ -5671,10 +5771,12 @@ def module3():
 @app.route("/module4", methods=["GET", "POST"])
 def module4():
     n_p, d_p, n_e, d_e, ab = 30, 1.8, 5, 2.0, 10.0
+    active_preset = ""
     res = None
     error_msg = None
 
     if request.method == "POST":
+        active_preset = request.form.get("active_preset", "").strip()
         try:
             raw_np = request.form.get("n_p", "").strip()
             raw_ne = request.form.get("n_e", "").strip()
@@ -5710,23 +5812,23 @@ def module4():
           <div class="kpi-grid">
             <div class="kpi">
               <div class="kpi-label">Tổng liều kế hoạch <span class="var-paren">(<em>D</em><sub>p</sub>)</span></div>
-              <div class="kpi-value">{res['d_p_total']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['d_p_total'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Tổng liều còn lại <span class="var-paren">(<em>D</em><sub>c</sub>)</span></div>
-              <div class="kpi-value">{res['d_c_total']:.2f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['d_c_total'], 2)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Mức phân liều mới <span class="var-paren">(<em>d</em><sub>c</sub>)</span></div>
-              <div class="kpi-value">{res['d_c']:.4f} Gy</div>
+              <div class="kpi-value">{fmt_vn(res['d_c'], 4)} Gy</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Số phân liều hiệu chỉnh <span class="var-paren">(<em>n</em><sub>c</sub>)</span></div>
-              <div class="kpi-value">{res['n_c_round']} F ({res['n_c_exact']:.2f})</div>
+              <div class="kpi-value">{res['n_c_round']} F ({fmt_vn(res['n_c_exact'], 2)})</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">Độ lệch BED sau hiệu chỉnh</div>
-              <div class="kpi-value">{bed_diff:+.4f} Gy</div>
+              <div class="kpi-value">{fmt_vn(bed_diff, 4, signed=True)} Gy</div>
             </div>
           </div>
 
@@ -5740,20 +5842,20 @@ def module4():
             <tr>
               <td>Kế hoạch ban đầu ($p$)</td>
               <td>{res['n_p']}</td>
-              <td>{res['d_p']:.4f} Gy</td>
-              <td>{res['d_p_total']:.2f} Gy</td>
+              <td>{fmt_vn(res['d_p'], 4)} Gy</td>
+              <td>{fmt_vn(res['d_p_total'], 2)} Gy</td>
             </tr>
             <tr>
               <td>Phần đã xạ sai ($e$)</td>
               <td>{res['n_e']}</td>
-              <td>{res['d_e']:.4f} Gy</td>
-              <td>{res['d_e_total']:.2f} Gy</td>
+              <td>{fmt_vn(res['d_e'], 4)} Gy</td>
+              <td>{fmt_vn(res['d_e_total'], 2)} Gy</td>
             </tr>
             <tr>
               <td>Phần hiệu chỉnh còn lại ($c$)</td>
-              <td><strong>{res['n_c_round']}</strong> (lý thuyết {res['n_c_exact']:.2f})</td>
-              <td><strong>{res['d_c']:.4f} Gy</strong></td>
-              <td><strong>{res['d_c_total']:.2f} Gy</strong></td>
+              <td><strong>{res['n_c_round']}</strong> (lý thuyết {fmt_vn(res['n_c_exact'], 2)})</td>
+              <td><strong>{fmt_vn(res['d_c'], 4)} Gy</strong></td>
+              <td><strong>{fmt_vn(res['d_c_total'], 2)} Gy</strong></td>
             </tr>
           </table>
 
@@ -5762,21 +5864,21 @@ def module4():
             <ul>
               <li>
                 <strong>Tổng liều còn lại $D_c$:</strong><br>
-                <span class="math-pill">$D_c = D_p - D_e = {res['d_p_total']:.2f} - {res['d_e_total']:.2f} = {res['d_c_total']:.2f}\\text{{ Gy}}$</span>
+                <span class="math-pill">$D_c = D_p - D_e = {fmt_tex(res['d_p_total'], 2)} - {fmt_tex(res['d_e_total'], 2)} = {fmt_tex(res['d_c_total'], 2)}\\text{{ Gy}}$</span>
               </li>
               <li>
                 <strong>Liều hiệu chỉnh $d_c$ và số phân liều $n_c$:</strong><br>
-                <span class="math-pill">$d_c = \\dfrac{{D_p \\times d_p - D_e \\times d_e}}{{D_p - D_e}} = \\dfrac{{{res['d_p_total']:.2f} \\times {res['d_p']:g} - {res['d_e_total']:.2f} \\times {res['d_e']:g}}}{{{res['d_p_total']:.2f} - {res['d_e_total']:.2f}}} = {res['d_c']:.4f}\\text{{ Gy}} \\quad ; \\quad n_c = \\dfrac{{D_c}}{{d_c}} = \\dfrac{{{res['d_c_total']:.2f}}}{{{res['d_c']:.4f}}} = {res['n_c_exact']:.2f} \\approx {res['n_c_round']}\\text{{ phân liều}}$</span>
+                <span class="math-pill">$d_c = \\dfrac{{D_p \\times d_p - D_e \\times d_e}}{{D_p - D_e}} = \\dfrac{{{fmt_tex(res['d_p_total'], 2)} \\times {fmt_tex(res['d_p'])} - {fmt_tex(res['d_e_total'], 2)} \\times {fmt_tex(res['d_e'])}}}{{{fmt_tex(res['d_p_total'], 2)} - {fmt_tex(res['d_e_total'], 2)}}} = {fmt_tex(res['d_c'], 4)}\\text{{ Gy}} \\quad ; \\quad n_c = \\dfrac{{D_c}}{{d_c}} = \\dfrac{{{fmt_tex(res['d_c_total'], 2)}}}{{{fmt_tex(res['d_c'], 4)}}} = {fmt_tex(res['n_c_exact'], 2)} \\approx {res['n_c_round']}\\text{{ phân liều}}$</span>
               </li>
               <li>
-                <strong>Đối chiếu BED ($\\alpha/\\beta = {ab:g}\\text{{ Gy}}$):</strong>
-                $\\text{{BED}}_{{\\text{{kế hoạch}}}} = {res['bed_plan']:.4f}\\text{{ Gy}}$ &nbsp;|&nbsp;
-                $\\text{{BED}}_{{\\text{{sau sửa}}}} = {res['bed_actual_after_repair']:.4f}\\text{{ Gy}}$ <span class="nobr">(chênh lệch ${bed_diff:+.4f}\\text{{ Gy}}$).</span>
+                <strong>Đối chiếu BED ($\\alpha/\\beta = {fmt_tex(ab)}\\text{{ Gy}}$):</strong>
+                $\\text{{BED}}_{{\\text{{kế hoạch}}}} = {fmt_tex(res['bed_plan'], 4)}\\text{{ Gy}}$ &nbsp;|&nbsp;
+                $\\text{{BED}}_{{\\text{{sau sửa}}}} = {fmt_tex(res['bed_actual_after_repair'], 4)}\\text{{ Gy}}$ <span class="nobr">(chênh lệch ${fmt_tex(bed_diff, 4, signed=True)}\\text{{ Gy}}$).</span>
               </li>
               <li>
                 <strong>Đối chiếu mô lành đáp ứng muộn ($\\alpha/\\beta = 3\\text{{ Gy}}$):</strong>
-                $\\text{{BED}}_{{\\text{{kế hoạch}}}} = {bed3_plan:.4f}\\text{{ Gy}}$ &nbsp;|&nbsp;
-                $\\text{{BED}}_{{\\text{{sau sửa}}}} = {bed3_after:.4f}\\text{{ Gy}}$ <span class="nobr">(chênh lệch ${bed3_diff:+.4f}\\text{{ Gy}}$ — kiểm tra độ an toàn tủy sống/xương).</span>
+                $\\text{{BED}}_{{\\text{{kế hoạch}}}} = {fmt_tex(bed3_plan, 4)}\\text{{ Gy}}$ &nbsp;|&nbsp;
+                $\\text{{BED}}_{{\\text{{sau sửa}}}} = {fmt_tex(bed3_after, 4)}\\text{{ Gy}}$ <span class="nobr">(chênh lệch ${fmt_tex(bed3_diff, 4, signed=True)}\\text{{ Gy}}$ — kiểm tra độ an toàn tủy sống/xương).</span>
               </li>
             </ul>
           </div>
@@ -5829,7 +5931,7 @@ def module4():
                   data: {{
                       datasets: [
                           {{
-                              label: 'Kế hoạch ban đầu ({res['n_p']}×{res['d_p']:g} Gy)',
+                              label: 'Kế hoạch ban đầu ({res['n_p']}×{fmt_vn(res['d_p'])} Gy)',
                               data: planPts,
                               borderColor: 'rgba(47, 91, 255, 0.85)',
                               borderDash: [6, 5],
@@ -5839,7 +5941,7 @@ def module4():
                               fill: false
                           }},
                           {{
-                              label: 'Giai đoạn xạ sai ({res['n_e']}×{res['d_e']:g} Gy)',
+                              label: 'Giai đoạn xạ sai ({res['n_e']}×{fmt_vn(res['d_e'])} Gy)',
                               data: errPts,
                               borderColor: '#f59e0b',
                               backgroundColor: 'rgba(245, 158, 11, 0.14)',
@@ -5850,7 +5952,7 @@ def module4():
                               fill: false
                           }},
                           {{
-                              label: 'Giai đoạn hiệu chỉnh ({res['n_c_round']}×{res['d_c']:.2f} Gy)',
+                              label: 'Giai đoạn hiệu chỉnh ({res['n_c_round']}×{fmt_vn(res['d_c'], 2)} Gy)',
                               data: corrPts,
                               borderColor: '#10b981',
                               backgroundColor: 'rgba(16, 185, 129, 0.12)',
@@ -5904,15 +6006,16 @@ def module4():
       <div class="preset-regimen-head">
         <span class="preset-regimen-label">Tình huống sai phân liều mẫu:</span>
         <div class="preset-pills">
-          <button type="button" class="preset-pill" data-np="30" data-dp="1.8" data-ne="5" data-de="2.0" data-ab="10" data-desc="<strong>Quá liều (Ví dụ lớp):</strong> Kế hoạch 30 × 1.8 Gy, sai 5F × 2.0 Gy (α/β = 10 Gy) → d_c ≈ 1.7545 Gy, n_c = 25F.">Quá liều (Ví dụ lớp)</button>
-          <button type="button" class="preset-pill" data-np="35" data-dp="2.0" data-ne="3" data-de="3.0" data-ab="10" data-desc="<strong>Quá liều nặng:</strong> Kế hoạch 35 × 2.0 Gy, sai 3F × 3.0 Gy (α/β = 10 Gy).">Quá liều nặng</button>
-          <button type="button" class="preset-pill" data-np="35" data-dp="2.0" data-ne="4" data-de="1.5" data-ab="10" data-desc="<strong>Thiếu liều (Giảm liều nhầm):</strong> Kế hoạch 35 × 2.0 Gy, sai 4F × 1.5 Gy (α/β = 10 Gy).">Thiếu liều (Giảm liều nhầm)</button>
+          <button type="button" class="preset-pill" data-np="30" data-dp="1.8" data-ne="5" data-de="2.0" data-ab="10" data-desc="<strong>Quá liều (Ví dụ lớp):</strong> Kế hoạch 30 × 1,8 Gy, sai 5F × 2,0 Gy (α/β = 10 Gy) → d_c ≈ 1,7545 Gy, n_c = 25F.">Quá liều (Ví dụ lớp)</button>
+          <button type="button" class="preset-pill" data-np="35" data-dp="2.0" data-ne="3" data-de="3.0" data-ab="10" data-desc="<strong>Quá liều nặng:</strong> Kế hoạch 35 × 2,0 Gy, sai 3F × 3,0 Gy (α/β = 10 Gy).">Quá liều nặng</button>
+          <button type="button" class="preset-pill" data-np="35" data-dp="2.0" data-ne="4" data-de="1.5" data-ab="10" data-desc="<strong>Thiếu liều (Giảm liều nhầm):</strong> Kế hoạch 35 × 2,0 Gy, sai 4F × 1,5 Gy (α/β = 10 Gy).">Thiếu liều (Giảm liều nhầm)</button>
         </div>
       </div>
       <div class="preset-meaning" id="m4PresetMeaning"></div>
     </div>
 
     <form method="post" action="/module4" id="m4Form" novalidate>
+      <input type="hidden" name="active_preset" id="m4ActivePreset" value="{active_preset}">
       <div class="grid-3">
         <div class="sub-panel">
           <h4>Kế hoạch ban đầu (p)</h4>
@@ -5931,7 +6034,7 @@ def module4():
       </div>
       <div class="btn-row">
         <button type="submit" class="btn-primary">Tính hiệu chỉnh phân liều</button>
-        <a href="/module4?reset=1" class="btn-secondary">Nạp lại ví dụ lớp (30×1.8 Gy, sai 5F×2 Gy)</a>
+        <a href="/module4?reset=1" class="btn-secondary">Nạp lại ví dụ lớp (30×1,8 Gy, sai 5F×2 Gy)</a>
       </div>
       <div class="form-error-banner" role="alert"><span class="form-error-dot">!</span><span>Vui lòng kiểm tra lại các thông số đầu vào.</span></div>
     </form>
@@ -5946,11 +6049,34 @@ def module4():
         var neIn = form.querySelector('input[name="n_e"]');
         var deIn = form.querySelector('input[name="d_e"]');
         var abIn = form.querySelector('input[name="ab"]');
+        var activeInput = document.getElementById('m4ActivePreset');
         var pills = bar.querySelectorAll('.preset-pill');
+        function activatePill(btn) {{
+          pills.forEach(function(p) {{ p.classList.remove('active'); }});
+          btn.classList.add('active');
+          if (activeInput) activeInput.value = btn.textContent.trim();
+          if (meaning) {{
+            meaning.innerHTML = btn.getAttribute('data-desc') || '';
+            meaning.classList.add('is-visible');
+          }}
+        }}
+        if (activeInput && activeInput.value) {{
+          pills.forEach(function(btn) {{
+            if (btn.textContent.trim() === activeInput.value) activatePill(btn);
+          }});
+        }}
+        [npIn, dpIn, neIn, deIn, abIn].forEach(function(inp) {{
+          if (!inp) return;
+          inp.addEventListener('input', function(e) {{
+            if (!e.isTrusted) return;
+            pills.forEach(function(p) {{ p.classList.remove('active'); }});
+            if (activeInput) activeInput.value = '';
+            if (meaning) meaning.classList.remove('is-visible');
+          }});
+        }});
         pills.forEach(function(btn) {{
           btn.addEventListener('click', function() {{
-            pills.forEach(function(p) {{ p.classList.remove('active'); }});
-            btn.classList.add('active');
+            activatePill(btn);
             if (npIn) npIn.value = btn.getAttribute('data-np') || '';
             if (dpIn) dpIn.value = btn.getAttribute('data-dp') || '';
             if (neIn) neIn.value = btn.getAttribute('data-ne') || '';
@@ -5959,10 +6085,6 @@ def module4():
             [npIn, dpIn, neIn, deIn, abIn].forEach(function(inp) {{
               if (inp) inp.dispatchEvent(new Event('input', {{ bubbles: true }}));
             }});
-            if (meaning) {{
-              meaning.innerHTML = btn.getAttribute('data-desc') || '';
-              meaning.classList.add('is-visible');
-            }}
           }});
         }});
       }});
