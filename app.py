@@ -2162,12 +2162,12 @@ BASE_HTML = """
     /* Danh sách 5 chữ R dạng gạch đầu dòng */
     .r5-list {
       margin: 8px 0 2px;
-      padding-left: 18px;
-      list-style: disc !important;
+      padding-left: 14px;
+      list-style: none !important;
       display: grid !important;
-      gap: 5px !important;
+      gap: 6px !important;
     }
-    .r5-list li { padding-left: 2px !important; }
+    .r5-list li { padding-left: 0 !important; }
     .r5-list li::before { display: none !important; }
     /* In English mode, keep the canonical English names only.
        Vietnamese glosses remain visible exactly as before in VIE mode. */
@@ -4393,7 +4393,7 @@ def references():
         <td>$n$: số phân liều<br>$d$: liều/phân liều (Gy)<br>$\alpha/\beta$ (Gy)</td>
       </tr>
       <tr>
-        <td>Liều tương đương 2 Gy ($\text{EQD}_2$) &amp; Tỷ số điều trị</td>
+        <td>Liều tương đương 2 Gy <span class="nobr">($\text{EQD}_2$)</span> &amp; Tỷ số điều trị</td>
         <td>$\text{EQD}_2 = \dfrac{\text{BED}}{1 + \frac{2}{\alpha/\beta}} \quad ; \quad R = \dfrac{\text{BED}_{\text{bướu}}}{\text{BED}_{\text{mô lành muộn}}}$</td>
         <td>$R$: tỷ số điều trị<br>$R_{\text{chuẩn}}$ tại $d = 2{,}0\text{ Gy}$<br>(so sánh lợi thế bảo vệ mô lành muộn)</td>
       </tr>
@@ -4403,7 +4403,7 @@ def references():
         <td>$T$: thời gian xạ<br>$T_k$: thời gian trì hoãn (ngày)<br>$K$ (Gy/ngày)</td>
       </tr>
       <tr>
-        <td>Hao hụt liều do tái sinh ($\text{BED}_{\text{lost}}$)</td>
+        <td>Hao hụt liều do tái sinh <span class="nobr">($\text{BED}_{\text{lost}}$)</span></td>
         <td>$\text{BED}_{\text{lost}} = K \times \max(0, T - T_k)$</td>
         <td>$\text{BED}_{\text{lost}} = 0$ khi $T \le T_k$<br>(bảo toàn $100\%$ $\text{BED}_0$)</td>
       </tr>
@@ -4642,10 +4642,10 @@ def module1():
           </table>
 
           <div class="ratio-card">
-            <h4>Tỷ số điều trị ($R = \\dfrac{{\\text{{BED}}_{{\\text{{bướu}}}}}}{{\\text{{BED}}_{{\\text{{mô lành muộn}}}}}}$)</h4>
+            <h4>Tỷ số điều trị <span class="nobr">($R = \\dfrac{{\\text{{BED}}_{{\\text{{bướu}}}}}}{{\\text{{BED}}_{{\\text{{mô lành muộn}}}}}}$)</span></h4>
             <div class="ratio-metrics">
               <div class="ratio-metric-item">
-                <div class="ratio-metric-label">Tỷ số điều trị thực tế ($R_{{\\text{{thực}}}}$)</div>
+                <div class="ratio-metric-label">Tỷ số điều trị thực tế <span class="nobr">($R_{{\\text{{thực}}}}$)</span></div>
                 <div class="ratio-metric-val">{fmt_vn(r_actual, 2)} <span style="font-size:12.5px;font-weight:500;color:var(--muted);">({fmt_vn(r_actual, 4)})</span></div>
               </div>
               <div class="ratio-metric-item">
@@ -5500,8 +5500,8 @@ def module3():
           <table>
             <tr>
               <th>Phương án làm tròn số phân liều</th>
-              <th>Số phân liều ($n_2$)</th>
-              <th>Tổng liều mới ($n_2 \\times d_2$)</th>
+              <th>Số phân liều <span class="nobr">($n_2$)</span></th>
+              <th>Tổng liều mới <span class="nobr">($n_2 \\times d_2$)</span></th>
               <th>$\\text{{BED}}_2$ thực tế (Gy)</th>
               <th>Chênh lệch so với $\\text{{BED}}_1$</th>
               <th>Độc tính mô lành muộn ($\\alpha/\\beta=3$, gốc: {fmt_vn(bed1_late, 2)} Gy)</th>
@@ -5853,24 +5853,24 @@ def module4():
           <table>
             <tr>
               <th>Giai đoạn điều trị</th>
-              <th>Số phân liều ($n$)</th>
-              <th>Liều / phân liều ($d$)</th>
-              <th>Tổng liều ($D$)</th>
+              <th>Số phân liều <span class="nobr">($n$)</span></th>
+              <th>Liều / phân liều <span class="nobr">($d$)</span></th>
+              <th>Tổng liều <span class="nobr">($D$)</span></th>
             </tr>
             <tr>
-              <td>Kế hoạch ban đầu ($p$)</td>
+              <td>Kế hoạch ban đầu <span class="nobr">($p$)</span></td>
               <td>{res['n_p']}</td>
               <td>{fmt_vn(res['d_p'], 4)} Gy</td>
               <td>{fmt_vn(res['d_p_total'], 2)} Gy</td>
             </tr>
             <tr>
-              <td>Phần đã xạ sai ($e$)</td>
+              <td>Phần đã xạ sai <span class="nobr">($e$)</span></td>
               <td>{res['n_e']}</td>
               <td>{fmt_vn(res['d_e'], 4)} Gy</td>
               <td>{fmt_vn(res['d_e_total'], 2)} Gy</td>
             </tr>
             <tr>
-              <td>Phần hiệu chỉnh còn lại ($c$)</td>
+              <td>Phần hiệu chỉnh còn lại <span class="nobr">($c$)</span></td>
               <td><strong>{res['n_c_round']}</strong> (lý thuyết {fmt_vn(res['n_c_exact'], 2)})</td>
               <td><strong>{fmt_vn(res['d_c'], 4)} Gy</strong></td>
               <td><strong>{fmt_vn(res['d_c_total'], 2)} Gy</strong></td>
