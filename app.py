@@ -4571,7 +4571,7 @@ def module1():
         if d > 2.0 + 1e-9:
             clinical_note_html = (
                 '<div class="clinical-note clinical-note-warn">'
-                '⚠️ <strong>Nhận xét lâm sàng:</strong> Cỡ liều mỗi buổi lớn ($d > 2\\text{ Gy}$): '
+                '⚠️ <strong>Nhận xét lâm sàng:</strong> Cỡ liều mỗi buổi lớn ($d \gt 2\\text{ Gy}$): '
                 'Làm tăng mạnh BED ở mô lành đáp ứng muộn ($\\alpha/\\beta = 3\\text{ Gy}$), '
                 'cần thận trọng nguy cơ biến chứng muộn ở tủy sống, xương.'
                 '</div>'
@@ -4586,7 +4586,7 @@ def module1():
         else:
             clinical_note_html = (
                 '<div class="clinical-note clinical-note-good">'
-                '✅ <strong>Nhận xét lâm sàng:</strong> Cỡ liều nhỏ ($d < 2\\text{ Gy}$): '
+                '✅ <strong>Nhận xét lâm sàng:</strong> Cỡ liều nhỏ ($d \lt 2\\text{ Gy}$): '
                 'Phát huy hiệu ứng bảo vệ mô lành đáp ứng muộn (sparing effect), '
                 'giảm đáng kể BED trên tủy sống và xương so với liều chuẩn.'
                 '</div>'
@@ -4988,15 +4988,15 @@ def module2():
             m2_note_html = (
                 f'<div class="clinical-note clinical-note-good">'
                 f'✅ <strong>Diễn giải học thuật:</strong> Phác đồ hoàn tất trước mốc tái sinh $T_k$ ($T = {fmt_tex(total_time)} \\le T_k = {fmt_tex(p_tk)}$ ngày), bảo toàn 100% $\\text{{BED}}_0$ ({fmt_vn(p_res["bed_0"], 2)} Gy).'
-                f'<div style="margin-top:8px;font-size:13px;opacity:0.92;"><strong>Lưu ý học thuật:</strong> Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số $K > 0$ khi cần tính tái sinh mô lành.</div>'
+                f'<div style="margin-top:8px;font-size:13px;opacity:0.92;"><strong>Lưu ý học thuật:</strong> Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số $K \gt 0$ khi cần tính tái sinh mô lành.</div>'
                 f'</div>'
             )
         else:
             over_days = total_time - p_tk
             m2_note_html = (
                 f'<div class="clinical-note clinical-note-warn">'
-                f'⚠️ <strong>Diễn giải học thuật:</strong> Thời gian điều trị vượt quá $T_k$ thêm {fmt_vn(over_days)} ngày ($T = {fmt_tex(total_time)} > T_k = {fmt_tex(p_tk)}$), làm hao hụt $\\text{{BED}}_{{\\text{{lost}}}} = {fmt_tex(p_res["repop_loss_bed"], 2)}\\text{{ Gy}}$ do tái sinh tăng tốc.'
-                f'<div style="margin-top:8px;font-size:13px;opacity:0.92;"><strong>Lưu ý học thuật:</strong> Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số $K > 0$ khi cần tính tái sinh mô lành.</div>'
+                f'⚠️ <strong>Diễn giải học thuật:</strong> Thời gian điều trị vượt quá $T_k$ thêm {fmt_vn(over_days)} ngày ($T = {fmt_tex(total_time)} \gt T_k = {fmt_tex(p_tk)}$), làm hao hụt $\\text{{BED}}_{{\\text{{lost}}}} = {fmt_tex(p_res["repop_loss_bed"], 2)}\\text{{ Gy}}$ do tái sinh tăng tốc.'
+                f'<div style="margin-top:8px;font-size:13px;opacity:0.92;"><strong>Lưu ý học thuật:</strong> Mô lành đáp ứng sớm (niêm mạc, da) cũng có thể tái sinh nên cho phép nhập hệ số $K \gt 0$ khi cần tính tái sinh mô lành.</div>'
                 f'</div>'
             )
 
@@ -5045,7 +5045,7 @@ def module2():
           <!-- ĐỒ THỊ: Đường cong suy giảm BED theo tổng thời gian điều trị T -->
           <div class="chart-box">
             <h4>Biểu đồ đường: Sự suy giảm BED {p_label.lower()} theo tổng thời gian điều trị T</h4>
-            <p class="chart-sub">Khi $T \\le T_k$: $\\text{{BED}}(T) = \\text{{BED}}_0$ (nằm ngang); khi $T > T_k = {fmt_tex(p_tk)}\\text{{ ngày}}$: $\\text{{BED}}(T) = \\text{{BED}}_0 - K \\times (T - T_k)$ (dốc xuống với độ dốc $-{fmt_tex(p_k)}\\text{{ Gy/ngày}}$).</p>
+            <p class="chart-sub">Khi $T \\le T_k$: $\\text{{BED}}(T) = \\text{{BED}}_0$ (nằm ngang); khi $T \gt T_k = {fmt_tex(p_tk)}\\text{{ ngày}}$: $\\text{{BED}}(T) = \\text{{BED}}_0 - K \\times (T - T_k)$ (dốc xuống với độ dốc $-{fmt_tex(p_k)}\\text{{ Gy/ngày}}$).</p>
             <div class="chart-canvas-wrap">
               <canvas id="chartM2"></canvas>
             </div>
@@ -5433,16 +5433,16 @@ def module3():
         if d2 > d1 + 1e-9 and (bed2_late_floor > bed1_late + 1e-6 or bed2_late_ceil > bed1_late + 1e-6):
             late_warn_html = (
                 f'<div class="clinical-note clinical-note-warn">'
-                f'⚠️ <strong>Cảnh báo độc tính mô lành muộn ($\\alpha/\\beta = 3\\text{{ Gy}}$):</strong> '
-                f'Khi tăng cỡ liều mỗi phân liều ($d_2 = {fmt_tex(d2)} > d_1 = {fmt_tex(d1)}\\text{{ Gy}}$), dù giữ nguyên $\\text{{BED}}$ mục tiêu, '
-                f'$\\text{{BED}}_{{\\text{{muộn}}}}$ tăng từ {fmt_vn(bed1_late, 2)} Gy (gốc) lên {fmt_vn(bed2_late_floor, 2)} Gy (làm tròn xuống) / {fmt_vn(bed2_late_ceil, 2)} Gy (làm tròn lên).'
+                f'⚠️ <strong>Cảnh báo độc tính mô lành muộn (<i>α/β</i> = 3 Gy):</strong> '
+                f'Khi tăng cỡ liều mỗi phân liều (<i>d</i><sub>2</sub> = {fmt_vn(d2)} &gt; <i>d</i><sub>1</sub> = {fmt_vn(d1)} Gy), dù giữ nguyên BED mục tiêu, '
+                f'BED<sub>muộn</sub> tăng từ {fmt_vn(bed1_late, 2)} Gy (gốc) lên {fmt_vn(bed2_late_floor, 2)} Gy (làm tròn xuống) / {fmt_vn(bed2_late_ceil, 2)} Gy (làm tròn lên).'
                 f'</div>'
             )
         elif d2 < d1 - 1e-9:
             late_warn_html = (
                 f'<div class="clinical-note clinical-note-good">'
-                f'✅ <strong>Bảo vệ mô lành đáp ứng muộn ($\\alpha/\\beta = 3\\text{{ Gy}}$):</strong> '
-                f'Khi giảm cỡ liều ($d_2 = {fmt_tex(d2)} < d_1 = {fmt_tex(d1)}\\text{{ Gy}}$), $\\text{{BED}}_{{\\text{{muộn}}}}$ giảm từ {fmt_vn(bed1_late, 2)} Gy (gốc) xuống '
+                f'✅ <strong>Bảo vệ mô lành đáp ứng muộn (<i>α/β</i> = 3 Gy):</strong> '
+                f'Khi giảm cỡ liều (<i>d</i><sub>2</sub> = {fmt_vn(d2)} &lt; <i>d</i><sub>1</sub> = {fmt_vn(d1)} Gy), BED<sub>muộn</sub> giảm từ {fmt_vn(bed1_late, 2)} Gy (gốc) xuống '
                 f'{fmt_vn(bed2_late_floor, 2)} Gy (làm tròn xuống) / {fmt_vn(bed2_late_ceil, 2)} Gy (làm tròn lên).'
                 f'</div>'
             )
